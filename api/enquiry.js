@@ -1,0 +1,120 @@
+// Vercel serverless function: POST /api/enquiry
+// All secrets live in Vercel environment variables, never in the frontend.
+const crypto = require('crypto');
+
+const EDU = ['Class 10 or below', 'Class 11–12', 'Diploma', 'Undergraduate', 'Postgraduate', 'Working professional', 'Other'];
+const AUD = ['Student', 'Parent', 'Working Professional'];
+const SVC = ['Career Counselling', 'College Admissions', 'Both', 'Not sure yet'];
+
+const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+
+// Optional: email you when a lead arrives (set RESEND_API_KEY, NOTIFY_EMAIL, FROM_EMAIL).
+async function notify(lead) {
+  const { RESEND_API_KEY, NOTIFY_EMAIL, FROM_EMAIL } = process.env;
+  if (!RESEND_API_KEY || !NOTIFY_EMAIL || !FROM_EMAIL) return;
+  const text = [
+    `New enquiry: ${lead.full_name}`,
+    `Phone: ${lead.phone}`,
+    `Email: ${lead.email}`,
+    `I am a: ${lead.audience_type}`,
+    `Education: ${lead.education_level}`,
+    `Service: ${lead.service_required}`,
+    `Course: ${lead.preferred_course || '-'}`,
+    `Message: ${lead.message || '-'}`,
+  ].join('\n');
+  await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: FROM_EMAIL, to: NOTIFY_EMAIL, reply_to: lead.email, subject: `New lead: ${lead.full_name} (${lead.service_required})`, text }),
+  });
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+
+  let b = req.body;
+  if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
+  b = b || {};
+
+  // Spam protection 1: honeypot. Bots fill the hidden field; pretend success.
+  if (b.website) return res.status(200).json({ ok: true });
+  // Spam protection 2: submitted faster than a human can fill the form.
+  if (!(Number(b.elapsed) >= 2500)) return res.status(400).json({ error: 'Please try again.' });
+  // The visitor must tick the consent box; we store that they did.
+  if (b.consent !== true) return res.status(400).json({ error: 'Please agree to be contacted.' });
+
+  const lead = {
+    full_name: clean(b.name, 100),
+    phone: clean(b.phone, 20),
+    email: clean(b.email, 120).toLowerCase(),
+    education_level: clean(b.education, 40),
+    audience_type: clean(b.audience, 30),
+    preferred_course: clean(b.course, 120) || null,
+    service_required: clean(b.service, 40),
+    message: clean(b.message, 1000) || null,
+    consent: true,
+  };
+
+  // Server-side validation (never trust the browser).
+  const bad =
+    lead.full_name.length < 2 ||
+    !/^\+?[0-9\s-]{10,15}$/.test(lead.phone) ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email) ||
+    !EDU.includes(lead.education_level) ||
+    !AUD.includes(lead.audience_type) ||
+    !SVC.includes(lead.service_required);
+  if (bad) return res.status(400).json({ error: 'Invalid form data.' });
+
+  const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, IP_SALT, TURNSTILE_SECRET } = process.env;
+  // Fail closed: without a secret salt the stored IP hashes could be reversed.
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !IP_SALT) {
+    console.error('Missing SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY or IP_SALT');
+    return res.status(500).json({ error: 'Server not configured.' });
+  }
+
+  // Prefer the platform-set client IP; fall back to the first X-Forwarded-For entry.
+  const hdr = req.headers || {};
+  const ip = String(hdr['x-real-ip'] || String(hdr['x-forwarded-for'] || '').split(',')[0]).trim() || 'unknown';
+  lead.ip_hash = crypto.createHash('sha256').update(ip + IP_SALT).digest('hex');
+  lead.user_agent = clean(req.headers && req.headers['user-agent'], 200);
+
+  // Spam protection 3 (optional): Cloudflare Turnstile.
+  if (TURNSTILE_SECRET) {
+    try {
+      const v = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ secret: TURNSTILE_SECRET, response: String(b.turnstileToken || ''), remoteip: ip }),
+      }).then(r => r.json());
+      if (!v.success) return res.status(400).json({ error: 'Verification failed.' });
+    } catch { return res.status(502).json({ error: 'Verification unavailable.' }); }
+  }
+
+  const H = { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` };
+
+  try {
+    // Spam protection 4: max 5 enquiries per IP per hour.
+    const since = new Date(Date.now() - 3600 * 1000).toISOString();
+    const q = await fetch(
+      `${SUPABASE_URL}/rest/v1/leads?select=id&ip_hash=eq.${lead.ip_hash}&created_at=gte.${since}`,
+      { headers: { ...H, Prefer: 'count=exact', Range: '0-0' } }
+    );
+    const total = Number((q.headers.get('content-range') || '').split('/')[1] || 0);
+    if (total >= 5) return res.status(429).json({ error: 'Too many requests.' });
+
+    const ins = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
+      method: 'POST',
+      headers: { ...H, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(lead),
+    });
+    if (!ins.ok) { console.error('Supabase insert failed', ins.status, await ins.text()); return res.status(500).json({ error: 'Could not save.' }); }
+
+    // The lead is saved. A failed email must never fail the visitor's request.
+    try { await notify(lead); } catch (e) { console.error('Notification failed', e.message); }
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    console.error(e);
+    return res.status(500).json({ error: 'Server error.' });
+  }
+};
