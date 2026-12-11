@@ -12,6 +12,11 @@ DOMAIN = 'https://admissionaxis.com'
 PHONE_LINK = 'https://wa.me/919185159516'
 BY = {g['slug']: g for g in G}
 
+import hashlib
+def ver(rel):
+    # Content hash used as ?v= so browsers and the CDN fetch a fresh file whenever it changes.
+    return hashlib.md5(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:8]
+
 def slugify(t):
     return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
@@ -43,10 +48,10 @@ def head(title, desc, path, extra_ld, robots=None):
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap"></noscript>
-<link rel="stylesheet" href="/guides/guide.css">
+<link rel="stylesheet" href="/guides/guide.css?v={ver('guides/guide.css')}">
 {ld}<!-- Consent manager: loads optional tools (incl. Vercel Speed Insights) only after the visitor allows them -->
-<script defer src="/assets/consent.js?v=2"></script>
-<script defer src="/assets/helper.js?v=1"></script>
+<script defer src="/assets/consent.js?v={ver('assets/consent.js')}"></script>
+<script defer src="/assets/helper.js?v={ver('assets/helper.js')}"></script>
 </head>
 <body id="top">
 <header class="top"><div class="wrap">
@@ -255,7 +260,7 @@ def build_privacy_centre():
     <p>Choose “Submit a privacy grievance” above and we will acknowledge and answer it as described in the <a href="/privacy-policy#grievance">Privacy Policy</a>. If you are not satisfied after that, you may approach the <a href="https://www.dpb.gov.in" target="_blank" rel="noopener">Data Protection Board of India</a>.</p>
   </section>
 </main>
-<script defer src="/assets/privacy-centre.js?v=1"></script>
+<script defer src="/assets/privacy-centre.js?v={ver('assets/privacy-centre.js')}"></script>
 """
     out += FOOT
     os.makedirs(os.path.join(ROOT, 'privacy-centre'), exist_ok=True)
@@ -322,7 +327,7 @@ def build_stream(pg):
 <div class="wrap sp-body">{sections}
 <section class="sp-cta"><h2>Not sure where to start?</h2><p>Message us on WhatsApp or <a href="/#contact">use the full enquiry form</a>. We reply with honest, official-source guidance.</p><a class="btn" href="{PHONE_LINK}" target="_blank" rel="noopener">Chat on WhatsApp</a></section>
 </div></main>
-<script defer src="/assets/stream-form.js?v=1"></script>
+<script defer src="/assets/stream-form.js?v={ver('assets/stream-form.js')}"></script>
 """
     out += FOOT
     os.makedirs(os.path.join(ROOT, pg['slug']), exist_ok=True)
