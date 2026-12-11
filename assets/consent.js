@@ -64,15 +64,16 @@
   }
 
   // 3. UI ------------------------------------------------------------------
-  var css = '.aac,.aac *{box-sizing:border-box}.aac{font:400 14px/1.55 Inter,system-ui,sans-serif;color:#334155}' +
-    '.aac-bar{position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;max-width:760px;margin:0 auto;background:#fff;border:1px solid #E5E9F0;border-radius:20px;box-shadow:0 20px 60px -20px rgba(18,23,38,.35);padding:18px 20px}' +
-    '.aac h2{font:600 16px Poppins,system-ui,sans-serif;color:#121726;margin:0 0 6px}.aac p{margin:0 0 12px}.aac a{color:#D92D35}' +
-    '.aac-row{display:flex;flex-wrap:wrap;gap:10px}.aac-b{flex:1 1 150px;min-height:44px;border-radius:999px;border:1.5px solid #121726;background:#fff;color:#121726;font:500 14px Poppins,system-ui,sans-serif;cursor:pointer;padding:10px 16px}' +
+  var css = '.aac,.aac *{box-sizing:border-box}.aac{font:400 13px/1.5 Inter,system-ui,sans-serif!important;color:#334155}' +
+    '.aac-bar{position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;max-width:720px;margin:0 auto;background:#fff;border:1px solid #E5E9F0;border-radius:16px;box-shadow:0 12px 40px -12px rgba(18,23,38,.35);padding:14px 16px}' +
+    '.aac h2{font:600 14px/1.3 Poppins,system-ui,sans-serif!important;color:#121726!important;margin:0 0 4px!important;padding:0!important;letter-spacing:0!important}' +
+    '.aac p{font-size:13px!important;line-height:1.5!important;margin:0 0 10px!important;color:#334155!important}.aac a{color:#D92D35!important;text-decoration:underline}' +
+    '.aac-row{display:flex;flex-wrap:wrap;gap:8px}.aac-b{flex:1 1 120px;min-height:40px;border-radius:999px;border:1.5px solid #121726;background:#fff;color:#121726;font:500 13px Poppins,system-ui,sans-serif!important;cursor:pointer;padding:8px 12px;margin:0}' +
     '.aac-b:hover{background:#F6F8FC}.aac-b:focus-visible,.aac-sw input:focus-visible{outline:3px solid #EF3A42;outline-offset:2px}' +
     '.aac-ov{position:fixed;inset:0;z-index:2147483001;background:rgba(18,23,38,.55);display:flex;align-items:center;justify-content:center;padding:12px}' +
-    '.aac-dlg{background:#fff;border-radius:24px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:24px}' +
-    '.aac-cat{border:1px solid #E5E9F0;border-radius:16px;padding:14px 16px;margin:0 0 10px}.aac-cat b{color:#121726;font-weight:600}.aac-cat p{margin:4px 0 0;font-size:13px}' +
-    '.aac-sw{display:flex;justify-content:space-between;align-items:center;gap:12px}.aac-sw input{width:22px;height:22px;accent-color:#EF3A42}' +
+    '.aac-dlg{background:#fff;border-radius:20px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:20px}' +
+    '.aac-cat{border:1px solid #E5E9F0;border-radius:14px;padding:10px 14px;margin:0 0 8px}.aac-cat b{color:#121726;font-weight:600;font-size:13px}.aac-cat p{margin:3px 0 0!important;font-size:12px!important}' +
+    '.aac-sw{display:flex;justify-content:space-between;align-items:center;gap:12px}.aac-sw input{width:20px;height:20px;accent-color:#EF3A42}' +
     '@media(prefers-reduced-motion:no-preference){.aac-bar{animation:aacup .25s ease-out}@keyframes aacup{from{opacity:0;transform:translateY(12px)}}}' +
     '@media print{.aac-bar,.aac-ov{display:none!important}}';
   var CATS = [
@@ -91,7 +92,7 @@
   function showBar() {
     ensureStyle(); if (bar) return;
     bar = el('div', { class: 'aac aac-bar', role: 'region', 'aria-label': 'Cookie consent' },
-      '<h2>Your privacy choices</h2><p>We use essential storage to run this site. With your permission we also use analytics to measure site performance. We never load optional tools until you allow them. See our <a href="/privacy-policy#cookies">Privacy Policy</a>.</p>' +
+      '<h2>We value your privacy</h2><p>We use essential storage to run this site. With your permission we also measure site performance. Nothing optional loads until you allow it. <a href="/privacy-policy#cookies">Privacy Policy</a></p>' +
       '<div class="aac-row"><button type="button" class="aac-b" data-a="reject">Reject non-essential</button><button type="button" class="aac-b" data-a="manage">Manage preferences</button><button type="button" class="aac-b" data-a="accept">Accept all</button></div>');
     bar.addEventListener('click', function (e) {
       var a = e.target.getAttribute && e.target.getAttribute('data-a');

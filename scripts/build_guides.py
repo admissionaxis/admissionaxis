@@ -44,7 +44,7 @@ def head(title, desc, path, extra_ld, robots=None):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/guides/guide.css">
 {ld}<!-- Consent manager: loads optional tools (incl. Vercel Speed Insights) only after the visitor allows them -->
-<script defer src="/assets/consent.js?v=1"></script>
+<script defer src="/assets/consent.js?v=2"></script>
 </head>
 <body id="top">
 <header class="top"><div class="wrap">
