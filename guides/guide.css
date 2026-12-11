@@ -215,3 +215,11 @@ button.btn:disabled{opacity:.6;cursor:wait}
 }
 .layout>*{min-width:0}
 .policy,.psec{overflow-wrap:anywhere}
+
+/* Final polish */
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+::selection{background:#EF3A42;color:#fff}
+.btn{transition:transform .2s ease,filter .2s ease}.btn:active{transform:scale(.97)}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(18,23,38,.35)}}
+@media(prefers-reduced-motion:reduce){.btn,.card{transition:none}.card:hover{transform:none}}
