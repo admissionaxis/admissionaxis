@@ -329,6 +329,7 @@ def build_stream(pg):
 <div class="wrap sp-body">{sections}
 <section class="sp-cta"><h2>Not sure where to start?</h2><p>Message us on WhatsApp or <a href="/#contact">use the full enquiry form</a>. We reply with honest, official-source guidance.</p><a class="btn" href="{PHONE_LINK}" target="_blank" rel="noopener">Chat on WhatsApp</a></section>
 </div></main>
+<script defer src="/assets/thanks.js?v={ver('assets/thanks.js')}"></script>
 <script defer src="/assets/stream-form.js?v={ver('assets/stream-form.js')}"></script>
 """
     out += FOOT
