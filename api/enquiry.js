@@ -38,11 +38,11 @@ module.exports = async (req, res) => {
   b = b || {};
 
   // Spam protection 1: honeypot. Bots fill the hidden field; pretend success.
-  if (b.website) return res.status(200).json({ ok: true });
+  if (b.website) { console.warn('Enquiry not saved: honeypot field was filled'); return res.status(200).json({ ok: true }); }
   // Spam protection 2: submitted faster than a human can fill the form.
-  if (!(Number(b.elapsed) >= 2500)) return res.status(400).json({ error: 'Please try again.' });
+  if (!(Number(b.elapsed) >= 2500)) { console.warn('Enquiry rejected: submitted too fast'); return res.status(400).json({ error: 'Please try again.' }); }
   // The visitor must tick the consent box; we store that they did.
-  if (b.consent !== true) return res.status(400).json({ error: 'Please agree to be contacted.' });
+  if (b.consent !== true) { console.warn('Enquiry rejected: consent missing'); return res.status(400).json({ error: 'Please agree to be contacted.' }); }
 
   // Age and guardian rules. Under-18 enquiries must come from a parent/guardian: we collect no child
   // details directly, and a call-back to the guardian is required before we process anything further.
@@ -77,7 +77,7 @@ module.exports = async (req, res) => {
     !EDU.includes(lead.education_level) ||
     !AUD.includes(lead.audience_type) ||
     !SVC.includes(lead.service_required);
-  if (bad) return res.status(400).json({ error: 'Invalid form data.' });
+  if (bad) { console.warn('Enquiry rejected: field validation failed'); return res.status(400).json({ error: 'Invalid form data.' }); }
 
   const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, IP_SALT, TURNSTILE_SECRET } = process.env;
   // Fail closed: without a secret salt the stored IP hashes could be reversed.
@@ -114,7 +114,7 @@ module.exports = async (req, res) => {
       { headers: { ...H, Prefer: 'count=exact', Range: '0-0' } }
     );
     const total = Number((q.headers.get('content-range') || '').split('/')[1] || 0);
-    if (total >= 5) return res.status(429).json({ error: 'Too many requests.' });
+    if (total >= 5) { console.warn('Enquiry rejected: rate limit'); return res.status(429).json({ error: 'Too many requests.' }); }
 
     const ins = await insert(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, 'leads', lead);
     if (!ins.ok) { console.error('Supabase insert failed', ins.status, await ins.text()); return res.status(500).json({ error: 'Could not save.' }); }
