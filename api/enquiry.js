@@ -1,6 +1,7 @@
 // Vercel serverless function: POST /api/enquiry
 // All secrets live in Vercel environment variables, never in the frontend.
 const crypto = require('crypto');
+const { NOTICE_VERSION, insert } = require('./_lib');
 
 const EDU = ['Class 10 or below', 'Class 11–12', 'Diploma', 'Undergraduate', 'Postgraduate', 'Working professional', 'Other'];
 const AUD = ['Student', 'Parent', 'Working Professional'];
@@ -19,6 +20,8 @@ async function notify(lead) {
     `I am a: ${lead.audience_type}`,
     `Education: ${lead.education_level}`,
     `Service: ${lead.service_required}`,
+    `Age group: ${lead.age_group}${lead.parental_status === 'pending_callback' ? ' (PARENT/GUARDIAN CALL-BACK REQUIRED BEFORE ANY FURTHER PROCESSING)' : ''}`,
+    `Marketing consent: ${lead.marketing_consent ? 'yes' : 'no'}`,
     `Course: ${lead.preferred_course || '-'}`,
     `Message: ${lead.message || '-'}`,
   ].join('\n');
@@ -44,7 +47,20 @@ module.exports = async (req, res) => {
   // The visitor must tick the consent box; we store that they did.
   if (b.consent !== true) return res.status(400).json({ error: 'Please agree to be contacted.' });
 
+  // Age and guardian rules. Under-18 enquiries must come from a parent/guardian: we collect no child
+  // details directly, and a call-back to the guardian is required before we process anything further.
+  const minor = b.age_group === 'under_18';
+  if (b.age_group !== '18_or_above' && !minor) return res.status(400).json({ error: 'Invalid form data.' });
+  if (minor && (b.guardian !== true || b.audience !== 'Parent')) {
+    return res.status(400).json({ error: 'A parent or guardian must submit this enquiry.' });
+  }
+
   const lead = {
+    id: crypto.randomUUID(),
+    age_group: b.age_group,
+    marketing_consent: b.marketing === true,
+    notice_version: NOTICE_VERSION,
+    parental_status: minor ? 'pending_callback' : 'not_applicable',
     full_name: clean(b.name, 100),
     phone: clean(b.phone, 20),
     email: clean(b.email, 120).toLowerCase(),
@@ -103,12 +119,19 @@ module.exports = async (req, res) => {
     const total = Number((q.headers.get('content-range') || '').split('/')[1] || 0);
     if (total >= 5) return res.status(429).json({ error: 'Too many requests.' });
 
-    const ins = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
-      method: 'POST',
-      headers: { ...H, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify(lead),
-    });
+    const ins = await insert(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, 'leads', lead);
     if (!ins.ok) { console.error('Supabase insert failed', ins.status, await ins.text()); return res.status(500).json({ error: 'Could not save.' }); }
+
+    // Consent ledger (no personal data, only the lead id). A ledger failure is logged; the lead row
+    // itself also carries consent, marketing_consent and notice_version.
+    try {
+      const base = { lead_id: lead.id, notice_version: NOTICE_VERSION, source: 'website_enquiry_form', parental_status: lead.parental_status };
+      const led = await insert(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, 'consent_records', [
+        { ...base, purpose: 'counselling', status: 'granted' },
+        { ...base, purpose: 'marketing', status: lead.marketing_consent ? 'granted' : 'declined' },
+      ]);
+      if (!led.ok) console.error('Consent ledger insert failed', led.status);
+    } catch (e) { console.error('Consent ledger error', e.message); }
 
     // The lead is saved. A failed email must never fail the visitor's request.
     try { await notify(lead); } catch (e) { console.error('Notification failed', e.message); }

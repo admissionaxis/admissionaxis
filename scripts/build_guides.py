@@ -4,6 +4,7 @@ Run from anywhere:  python3 scripts/build_guides.py
 import json, os, re, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 from guides_content import G, REVIEWED, REVIEWED_ISO
+import privacy_content as PC
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # site folder
 DOMAIN = 'https://admissionaxis.com'
@@ -13,7 +14,8 @@ BY = {g['slug']: g for g in G}
 def slugify(t):
     return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
-def head(title, desc, path, extra_ld):
+def head(title, desc, path, extra_ld, robots=None):
+    robots_tag = '<meta name="robots" content="%s">' % robots if robots else ''
     ld = ''.join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in extra_ld)
     return f'''<!doctype html>
 <html lang="en-IN">
@@ -23,6 +25,7 @@ def head(title, desc, path, extra_ld):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{DOMAIN}{path}">
+{robots_tag}
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Admission Axis">
@@ -40,11 +43,10 @@ def head(title, desc, path, extra_ld):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/guides/guide.css">
-{ld}<!-- Vercel Speed Insights (HTML version; enable Speed Insights in the Vercel project first) -->
-<script>window.si=window.si||function(){{(window.siq=window.siq||[]).push(arguments)}};</script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
+{ld}<!-- Consent manager: loads optional tools (incl. Vercel Speed Insights) only after the visitor allows them -->
+<script defer src="/assets/consent.js?v=1"></script>
 </head>
-<body>
+<body id="top">
 <header class="top"><div class="wrap">
   <a href="/" aria-label="Admission Axis home"><img src="/assets/logo-header.png" alt="Admission Axis" width="200" height="129"></a>
   <nav aria-label="Main"><a href="/">Home</a><a href="/#career">Career Counselling</a><a href="/#admissions">College Admissions</a><a href="/guides/">Guides</a><a href="/#contact">Contact</a></nav>
@@ -54,7 +56,7 @@ def head(title, desc, path, extra_ld):
 
 FOOT = f'''<footer><div class="wrap">
   <p>© 2026 Admission Axis. Your Future. Your Direction.<br>Admission decisions are made only by institutes and official counselling authorities.</p>
-  <p><a href="/guides/">All guides</a> · <a href="/#contact">Contact</a> · <a href="/privacy/">Privacy Policy</a><br>+91 91851 59516 · contact.admissionaxis@gmail.com</p>
+  <p><a href="/guides/">All guides</a> · <a href="/#contact">Contact Us</a><br><a href="/privacy-policy">Privacy Policy</a> · <a href="/privacy-centre">Privacy Centre</a> · <a href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a><br>+91 91851 59516 · contact.admissionaxis@gmail.com</p>
 </div></footer>
 </body>
 </html>
@@ -146,36 +148,110 @@ def build_hub():
     open(os.path.join(ROOT, 'guides', 'index.html'), 'w', encoding='utf-8').write(out)
     return path
 
-def build_privacy():
-    path = '/privacy/'
-    desc = 'How Admission Axis collects, uses and protects the personal information you share through our enquiry form, phone, WhatsApp and email.'
-    out = head('Privacy Policy | Admission Axis', desc, path, [crumbs_ld([('Home', '/'), ('Privacy Policy', path)])]).replace('content="article"', 'content="website"')
-    out += f'''<main class="wrap" style="max-width:820px">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>Privacy Policy</span></nav>
-  <h1>Privacy Policy</h1>
-  <p class="byline"><span>Last updated {REVIEWED}</span></p>
-  <p>This policy explains what information Admission Axis collects when you contact us, why we collect it and how we protect it. If you have any questions, email <a href="mailto:contact.admissionaxis@gmail.com">contact.admissionaxis@gmail.com</a>.</p>
-  <h2>What we collect</h2>
-  <ul><li>Details you enter in the enquiry form: name, phone number, email address, whether you are a student, parent or working professional, education level, the service you need, a preferred course and your message.</li><li>Your consent to be contacted about your enquiry.</li><li>Basic technical data to prevent spam: a one-way scrambled (hashed) version of your IP address and your browser’s user-agent. We do not store your IP address itself.</li><li>Anything you choose to share with us by phone, WhatsApp or email.</li></ul>
-  <h2>How we use it</h2>
-  <ul><li>To reply to your enquiry and provide the counselling you ask for.</li><li>To prevent spam and abuse of our enquiry form.</li></ul>
-  <p>We do not sell your information. We do not share it with colleges or other organisations without your permission.</p>
-  <h2>Where it is stored</h2>
-  <p>Enquiries are stored in a secured database run by our hosting and database providers, which process the data on our behalf. Access is limited to the Admission Axis team.</p>
-  <h2>How long we keep it</h2>
-  <p>We keep enquiry details only as long as needed to respond and to support you through your admission process, and then delete them. You can ask us to delete them sooner.</p>
-  <h2>Your choices</h2>
-  <p>You can ask to see, correct or delete the information we hold about you, or withdraw your consent to be contacted, by emailing <a href="mailto:contact.admissionaxis@gmail.com">contact.admissionaxis@gmail.com</a>.</p>
-  <h2>Website performance measurement</h2>
-  <p>We use Vercel Speed Insights to measure how quickly our pages load, so we can keep the site fast. It collects anonymous performance data such as load times, page address, device type and browser. It does not use cookies and does not identify you.</p>
-  <p>If we add other analytics tools in future, we will update this policy to describe them and how to opt out.</p>
-  <h2>Changes to this policy</h2>
-  <p>We may update this policy from time to time. The date at the top shows the latest version.</p>
+ICON_SHIELD = '<svg class="ico" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>'
+ICON_LOCK = '<svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>'
+ICON_USER = '<svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'
+ICON_EYE = '<svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+SUM_ICONS = [ICON_EYE, ICON_USER, ICON_SHIELD, ICON_LOCK]
+SEC_IDS = {'Cookies and Tracking Technologies': 'cookies', 'Children’s Privacy and Parental Consent': 'children', 'Your Data Protection Rights': 'your-rights', 'Grievance Redressal and Contact Information': 'grievance'}
+
+def build_privacy_policy():
+    path = '/privacy-policy'
+    title = 'Privacy Policy & Data Protection | Admission Axis'
+    desc = 'Learn how Admission Axis collects, uses and protects student and parent information, manages consent and respects your data privacy rights.'
+    secs = PC.sections()
+    ids = [SEC_IDS.get(t, slugify(t)) for t, _ in secs]
+    body = ''.join('<section class="psec" aria-labelledby="%s"><h2 id="%s"><span class="num" aria-hidden="true">%02d</span>%s</h2>%s</section>\n' % (i, i, n, t, c) for n, ((t, c), i) in enumerate(zip(secs, ids), 1))
+    toc = ''.join('<li><a href="#%s"><span>%02d</span>%s</a></li>' % (i, n, t) for n, ((t, _), i) in enumerate(zip(secs, ids), 1))
+    summ = ''.join('<li>%s<div><b>%s</b><span>%s</span></div></li>' % (ic, a, b) for ic, (a, b) in zip(SUM_ICONS, PC.SUMMARY))
+    ld = [crumbs_ld([('Home', '/'), ('Privacy Policy & Data Protection', path)]),
+          {"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy Policy & Data Protection", "url": DOMAIN + path,
+           "description": desc, "inLanguage": "en-IN", "dateModified": PC.UPDATED_ISO, "isPartOf": {"@type": "WebSite", "name": "Admission Axis", "url": DOMAIN + "/"}, "publisher": ORG}]
+    out = head(title, desc, path, ld).replace('content="article"', 'content="website"')
+    out += f"""<main class="wrap policy-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">Privacy Policy &amp; Data Protection</span></nav>
+  <header class="phero">
+    <span class="badge">{ICON_SHIELD}</span>
+    <p class="eyebrow">Privacy &amp; trust</p>
+    <h1>Privacy Policy &amp; Data Protection</h1>
+    <p class="lede">Your privacy matters. Understand how Admission Axis collects, uses and protects your personal information.</p>
+    <dl class="vmeta"><div><dt>Version</dt><dd>{PC.POLICY_VERSION}</dd></div><div><dt>Effective date</dt><dd><time datetime="{PC.UPDATED_ISO}">{PC.EFFECTIVE}</time></dd></div><div><dt>Last updated</dt><dd><time datetime="{PC.UPDATED_ISO}">{PC.UPDATED}</time></dd></div></dl>
+    <ul class="psum">{summ}</ul>
+    <p class="row-links"><a class="btn" href="/privacy-centre">Open the Privacy Centre</a><a class="btn ghost" href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a></p>
+  </header>
+  <details class="toc-m"><summary>Contents</summary><ol class="ptoc">{toc}</ol></details>
+  <div class="layout">
+    <article class="policy">
+{body}    </article>
+    <aside class="toc-d" aria-label="Contents"><div class="toc"><p>Contents</p><ol class="ptoc">{toc}</ol></div></aside>
+  </div>
+  <a class="totop" href="#top" aria-label="Back to top">↑ Top</a>
 </main>
-'''
+"""
     out += FOOT
-    os.makedirs(os.path.join(ROOT, 'privacy'), exist_ok=True)
-    open(os.path.join(ROOT, 'privacy', 'index.html'), 'w', encoding='utf-8').write(out)
+    os.makedirs(os.path.join(ROOT, 'privacy-policy'), exist_ok=True)
+    open(os.path.join(ROOT, 'privacy-policy', 'index.html'), 'w', encoding='utf-8').write(out)
+    return path
+
+REQ = [('access', 'Access my information', 'Get a summary of the personal data we hold about you and who it is shared with.', ICON_EYE),
+       ('correct', 'Correct my information', 'Fix or complete details that are wrong or missing.', ICON_USER),
+       ('delete', 'Delete my information', 'Ask us to erase your personal data (unless a law requires us to keep it).', ICON_LOCK),
+       ('withdraw_consent', 'Withdraw my consent', 'Stop us processing your data where you had given consent.', ICON_SHIELD),
+       ('unsubscribe_marketing', 'Unsubscribe from marketing', 'Stop WhatsApp, email, SMS and phone promotions. Counselling is not affected.', ICON_LOCK),
+       ('grievance', 'Submit a privacy grievance', 'Tell us about a concern with how your data is handled.', ICON_SHIELD),
+       ('nominate', 'Nominate a person', 'Name someone to exercise your rights if you die or cannot act yourself.', ICON_USER)]
+
+def build_privacy_centre():
+    path = '/privacy-centre'
+    title = 'Privacy Centre: Manage Your Data and Consent | Admission Axis'
+    desc = 'Access, correct or delete your information, withdraw consent, unsubscribe from marketing, raise a privacy grievance or manage cookie preferences at Admission Axis.'
+    cards = ''.join('<label class="rq"><input type="radio" name="type" value="%s" required><span>%s<b>%s</b><small>%s</small></span></label>' % (v, ic, n, d) for v, n, d, ic in REQ)
+    ld = [crumbs_ld([('Home', '/'), ('Privacy Policy', '/privacy-policy'), ('Privacy Centre', path)])]
+    out = head(title, desc, path, ld).replace('content="article"', 'content="website"')
+    out += f"""<main class="wrap policy-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/privacy-policy">Privacy Policy</a> › <span aria-current="page">Privacy Centre</span></nav>
+  <header class="phero">
+    <span class="badge">{ICON_USER}</span>
+    <p class="eyebrow">Privacy Centre</p>
+    <h1>Manage your data and consent</h1>
+    <p class="lede">Use your rights under the Digital Personal Data Protection Act, 2023. Read how we handle data in our <a href="/privacy-policy">Privacy Policy</a>.</p>
+  </header>
+  <section class="psec pc" aria-labelledby="pc-req">
+    <h2 id="pc-req">Make a privacy request</h2>
+    <p>Choose what you need and tell us who you are. <strong>We will verify your identity before we show, change or delete anything</strong>, by contacting you on the phone number or email you gave us earlier. We will never ask for Aadhaar or other identity documents for this. If you are a parent or guardian acting for a child under 18, choose that option below.</p>
+    <form id="pcf" class="pc-form" novalidate>
+      <fieldset class="rqs"><legend class="lbl">What would you like to do? *</legend>{cards}</fieldset>
+      <p class="err" data-for="type"></p>
+      <div class="grid2">
+        <div class="full"><label class="lbl" for="pc-on">This request is *</label><select id="pc-on" name="on_behalf" class="fld"><option value="self">About my own data</option><option value="child">About my child’s data (I am the parent or lawful guardian)</option></select></div>
+        <div><label class="lbl" for="pc-name">Full name *</label><input id="pc-name" name="name" class="fld" autocomplete="name" maxlength="100"><p class="err"></p></div>
+        <div><label class="lbl" for="pc-email">Email address *</label><input id="pc-email" name="email" type="email" class="fld" autocomplete="email" maxlength="120"><p class="err"></p></div>
+        <div class="full"><label class="lbl" for="pc-phone">Phone number you used with us (optional, helps us verify you)</label><input id="pc-phone" name="phone" type="tel" inputmode="tel" class="fld" autocomplete="tel" maxlength="20"><p class="err"></p></div>
+        <div class="full"><label class="lbl" for="pc-details" id="pc-dl">Details (optional)</label><textarea id="pc-details" name="details" rows="4" maxlength="2000" class="fld"></textarea><p class="err"></p></div>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      </div>
+      <p class="fine">We use what you enter here only to handle this request. See the <a href="/privacy-policy#your-rights">rights section</a> of our Privacy Policy.</p>
+      <button type="submit" id="pc-sub" class="btn">Submit request</button>
+      <div id="pc-st" role="status" aria-live="polite" class="pc-st"></div>
+    </form>
+    <p class="fine">Prefer not to use the form? Email <a href="mailto:{PC.EMAIL}">{PC.EMAIL}</a> or message us on <a href="{PHONE_LINK}" target="_blank" rel="noopener">WhatsApp</a>. For promotions you can also reply “STOP”.</p>
+  </section>
+  <section class="psec pc" id="cookies" aria-labelledby="pc-ck">
+    <h2 id="pc-ck">Cookie preferences</h2>
+    <p>Essential storage keeps the site working. Analytics and marketing tools stay off unless you allow them, and you can change your choice whenever you like.</p>
+    <p><button type="button" class="btn" data-cookie-prefs>Manage cookie preferences</button></p>
+    <p class="fine">Details of every tool are in the <a href="/privacy-policy#cookies">cookie table</a> of the Privacy Policy.</p>
+  </section>
+  <section class="psec pc" aria-labelledby="pc-gr">
+    <h2 id="pc-gr">Grievances and the Data Protection Board</h2>
+    <p>Choose “Submit a privacy grievance” above and we will acknowledge and answer it as described in the <a href="/privacy-policy#grievance">Privacy Policy</a>. If you are not satisfied after that, you may approach the <a href="https://www.dpb.gov.in" target="_blank" rel="noopener">Data Protection Board of India</a>.</p>
+  </section>
+</main>
+<script defer src="/assets/privacy-centre.js?v=1"></script>
+"""
+    out += FOOT
+    os.makedirs(os.path.join(ROOT, 'privacy-centre'), exist_ok=True)
+    open(os.path.join(ROOT, 'privacy-centre', 'index.html'), 'w', encoding='utf-8').write(out)
     return path
 
 paths = []
@@ -183,5 +259,10 @@ total = 0
 for g in G:
     p, w = build_guide(g); paths.append(p); total += w
 paths.append(build_hub())
-paths.append(build_privacy())
+paths.append(build_privacy_policy())
+paths.append(build_privacy_centre())
+if PC.TBC_LOG:
+    print('\n%d owner-to-confirm placeholders remain in the privacy pages:' % len(PC.TBC_LOG))
+    for t in PC.TBC_LOG: print(' -', t[:110])
+    if os.environ.get('PRIVACY_STRICT') == '1': sys.exit('PRIVACY_STRICT=1: refusing to build with placeholders. Fill them in scripts/privacy_content.py.')
 print(len(G), 'guides,', total, 'words;', 'pages:', ' '.join(paths))

@@ -3,17 +3,21 @@
 ```
 index.html              the 5-page website (hash routes: #home #about #career #admissions #contact)
 guides/                 14 SEO guide pages (/guides/cat/, /guides/neet-ug/ …), a hub at /guides/ and guide.css
-privacy/                Privacy Policy page (/privacy/)
+privacy-policy/         Privacy Policy & Data Protection (/privacy-policy); /privacy redirects here
+privacy-centre/         Privacy Centre: rights requests and cookie preferences (/privacy-centre)
 site.webmanifest        home-screen app settings for Android and Samsung phones
 404.html                branded "page not found" page (Vercel serves it automatically)
 assets/tailwind.css     pre-built Tailwind CSS (no CDN script; see Notes)
-scripts/                build_guides.py + guides_content.py: edit the guide text, then run
-                        `python3 scripts/build_guides.py` to regenerate guides/ and privacy/
+scripts/                build_guides.py + guides_content.py + privacy_content.py: edit the text, then run
+                        `python3 scripts/build_guides.py` to regenerate guides/, privacy-policy/ and privacy-centre/
 .vercelignore           keeps scripts/, tests/, supabase/ and README.md off the live site
-api/enquiry.js          serverless function that receives and stores enquiries
+api/enquiry.js          serverless function that receives and stores enquiries and consent records
+api/privacy-request.js  stores Privacy Centre requests (never discloses or deletes by itself)
+assets/consent.js       cookie consent manager; the ONLY place analytics IDs go; loads optional tools after consent
+docs/                   privacy and DPDP implementation report (not deployed)
 supabase/schema.sql     leads table (locked down with row-level security)
 supabase/queries.sql    handy queries for managing leads
-tests/enquiry.test.mjs  14 automated tests for the backend
+tests/enquiry.test.mjs  30 automated tests for the backend
 assets/                 logo, favicons, hero collage, share image
 robots.txt, sitemap.xml SEO files for admissionaxis.com
 vercel.json             hosting settings
@@ -47,7 +51,7 @@ Create a repo and upload this folder's contents (not the folder itself). `.env` 
 | `TURNSTILE_SECRET` | optional | enables Cloudflare Turnstile checks (also add the widget to the form) |
 
 ## 4. Test before announcing
-- Locally: `npm test` (runs 14 backend tests; all pass as shipped).
+- Locally: `npm test` (runs 30 backend tests; all pass as shipped).
 - Live: open your Vercel URL, submit a real enquiry, confirm a row appears in Supabase
   (and the email arrives, if enabled). Then submit 6 times quickly: the 6th should be refused.
 
@@ -58,10 +62,11 @@ share previews, sitemap and robots.txt). Add both `admissionaxis.com` and `www.a
 `www` to redirect to `admissionaxis.com`. Finally, submit `https://admissionaxis.com/sitemap.xml` in Google Search Console.
 
 ## 6. Analytics (optional)
-In `index.html`, find `window.AA_CONFIG` and fill `GA4_ID`, `GTM_ID` and/or `META_PIXEL_ID`.
-Nothing loads while they are empty. Successful enquiries fire a `generate_lead` event.
+At the top of `assets/consent.js`, fill `GA4_ID`, `GTM_ID` and/or `META_PIXEL_ID`.
+Nothing loads while they are empty, and nothing loads until the visitor consents. Then update the cookie table in `scripts/privacy_content.py` and rebuild.
 
 ## 7. Before launch checklist
+- **Privacy:** run the new SQL at the bottom of `supabase/schema.sql`, fill every yellow "Owner to confirm" marker (`scripts/privacy_content.py`), build with `PRIVACY_STRICT=1`, and read `docs/PRIVACY_COMPLIANCE_REPORT.md`.
 - Done: WhatsApp and phone (+91 91851 59516), email (contact.admissionaxis@gmail.com), domain (admissionaxis.com),
   exam guides, Privacy Policy page, mobile optimisation (iOS Safari, Android Chrome, Samsung Internet).
 - Connect admissionaxis.com in Vercel (see step 5).
