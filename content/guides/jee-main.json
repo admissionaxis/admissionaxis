@@ -1,0 +1,102 @@
+{
+  "order": 70,
+  "slug": "jee-main",
+  "kind": "exam",
+  "group": "Engineering",
+  "short": "JEE Main",
+  "title": "JEE Main 2027: Session Dates, Pattern, Eligibility and JoSAA",
+  "h1": "JEE Main 2027: session dates, pattern, eligibility and JoSAA",
+  "desc": "JEE Main 2027 Session 1 is on 20–24 and 28 January 2027, Session 2 on 2–7 April 2027. See the pattern, marking scheme, eligibility and how JoSAA admission works.",
+  "updated": "2026-12-08",
+  "lede": "JEE Main is the national engineering entrance exam conducted by the National Testing Agency. It is the route to NITs, IIITs and other central institutes, and the qualifying exam for JEE Advanced.",
+  "facts": [
+    {
+      "label": "Conducted by",
+      "value": "National Testing Agency (NTA)"
+    },
+    {
+      "label": "Session 1",
+      "value": "20–24 and 28 January 2027"
+    },
+    {
+      "label": "Session 2",
+      "value": "2–7 April 2027"
+    },
+    {
+      "label": "Session 2 registration",
+      "value": "5 January to 3 February 2027"
+    },
+    {
+      "label": "Mode",
+      "value": "Computer-based"
+    },
+    {
+      "label": "Official website",
+      "value": "jeemain.nta.nic.in"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What is JEE Main?",
+      "body": "JEE Main has Paper 1 for B.E./B.Tech and Paper 2 for B.Arch and B.Planning. It is held in two sessions; if you take both, your better NTA score is used for your rank."
+    },
+    {
+      "heading": "Exam pattern (Paper 1)",
+      "body": "In recent sessions, Paper 1 had 75 questions, 25 each in Physics, Chemistry and Mathematics, for 300 marks in 3 hours. Each subject has multiple-choice and numerical-answer questions.\n\n- +4 for each correct answer\n- −1 for each wrong answer\n\n> Confirm the 2027 pattern and marking in the NTA information bulletin before your final revision."
+    },
+    {
+      "heading": "Important dates",
+      "body": "| Event | Date (as notified) |\n| --- | --- |\n| Session 1 exam | 20, 21, 22, 23, 24 and 28 January 2027 |\n| Session 1 admit card | Around 13 January 2027 |\n| Session 1 result | February 2027 |\n| Session 2 registration | 5 January to 3 February 2027 |\n| Session 2 exam | 2–7 April 2027 |"
+    },
+    {
+      "heading": "Eligibility",
+      "body": "- You must have passed Class 12 or be appearing in 2027, with Physics and Mathematics, plus Chemistry or another permitted subject for B.Tech.\n- There is no age limit; the number of years you can appear is set by the bulletin.\n- For admission to NITs, IIITs and CFTIs through JoSAA, you generally need at least 75% in Class 12 (65% for SC and ST) or a place in the top 20 percentile of your board."
+    },
+    {
+      "heading": "From JEE Main to a seat",
+      "body": "1. **JEE Advanced:** the top 2,50,000 candidates in Paper 1 (across categories) can register for JEE Advanced, the route to the IITs.\n2. **JoSAA:** seats at NITs, IIITs and other central institutes are allotted through JoSAA counselling, usually from June.\n3. **CSAB:** seats left vacant after JoSAA are filled through CSAB special rounds.\n4. **State counselling:** many states also admit through JEE Main or their own CET."
+    },
+    {
+      "heading": "Preparation tips",
+      "body": "- Finish the full syllabus once before January, then revise from your own notes.\n- Analyse every mock: note the topic, the reason for the mistake and the fix.\n- Use Session 1 as a real attempt, and Session 2 to improve."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is JEE Main 2027 Session 1?",
+      "a": "Session 1 is on 20, 21, 22, 23, 24 and 28 January 2027."
+    },
+    {
+      "q": "When is JEE Main 2027 Session 2?",
+      "a": "Session 2 is on 2–7 April 2027. Registration runs from 5 January to 3 February 2027."
+    },
+    {
+      "q": "Which score counts if I take both sessions?",
+      "a": "Your better NTA score of the two sessions is used for your rank."
+    },
+    {
+      "q": "How many candidates qualify for JEE Advanced?",
+      "a": "The top 2,50,000 candidates in JEE Main Paper 1, across all categories, who meet the other criteria."
+    }
+  ],
+  "sources": [
+    {
+      "name": "JEE Main official website",
+      "url": "https://jeemain.nta.nic.in"
+    },
+    {
+      "name": "JoSAA",
+      "url": "https://josaa.nic.in"
+    },
+    {
+      "name": "CSAB",
+      "url": "https://csab.nic.in"
+    }
+  ],
+  "related": [
+    "jee-advanced",
+    "mht-cet",
+    "college-admissions",
+    "which-stream-after-class-10"
+  ]
+}

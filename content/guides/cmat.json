@@ -1,0 +1,94 @@
+{
+  "order": 50,
+  "slug": "cmat",
+  "kind": "exam",
+  "group": "MBA",
+  "short": "CMAT",
+  "title": "CMAT 2027: Exam Date, Pattern, Eligibility and Colleges",
+  "h1": "CMAT 2027: exam date, pattern, eligibility and colleges",
+  "desc": "CMAT 2027 is on 11 February 2027. Registration closes 20 December 2026. See the five-section pattern, marking scheme, eligibility and how AICTE colleges use CMAT.",
+  "updated": "2026-12-08",
+  "lede": "The Common Management Admission Test is conducted by the National Testing Agency for admission to AICTE-approved MBA and PGDM programmes across India.",
+  "facts": [
+    {
+      "label": "Conducted by",
+      "value": "National Testing Agency (NTA)"
+    },
+    {
+      "label": "Exam date",
+      "value": "11 February 2027"
+    },
+    {
+      "label": "Registration closes",
+      "value": "20 December 2026"
+    },
+    {
+      "label": "Duration",
+      "value": "180 minutes"
+    },
+    {
+      "label": "Questions",
+      "value": "100 (400 marks)"
+    },
+    {
+      "label": "Official website",
+      "value": "cmat.nta.nic.in"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What is CMAT?",
+      "body": "CMAT is a national-level test accepted by a large number of AICTE-approved institutes. It is a practical option for candidates who want a wider list of colleges or a backup to CAT."
+    },
+    {
+      "heading": "CMAT 2027 exam pattern",
+      "body": "| Section | Questions | Marks |\n| --- | --- | --- |\n| Quantitative Techniques and Data Interpretation | 20 | 80 |\n| Logical Reasoning | 20 | 80 |\n| Language Comprehension | 20 | 80 |\n| General Awareness | 20 | 80 |\n| Innovation and Entrepreneurship | 20 | 80 |\n| **Total** | **100** | **400** |\n\n- +4 for each correct answer\n- −1 for each wrong answer\n- 180 minutes, computer-based"
+    },
+    {
+      "heading": "Important dates",
+      "body": "| Event | Date (as notified) |\n| --- | --- |\n| Registration | 23 November to 20 December 2026 |\n| Exam | 11 February 2027 |\n| Answer key and result | February 2027 |\n\n> NTA first listed 7 February 2027 in its calendar and later notified 11 February 2027. Always check cmat.nta.nic.in for the latest notice."
+    },
+    {
+      "heading": "Eligibility",
+      "body": "Graduates in any discipline can apply, and final-year students whose results will be declared before admission are also eligible. There is no age limit."
+    },
+    {
+      "heading": "How colleges use CMAT",
+      "body": "Many AICTE-approved institutes shortlist directly on CMAT scores and then hold group discussions and interviews. Some states also use CMAT in their own MBA admission processes. Ask each college how it uses CMAT before you apply."
+    },
+    {
+      "heading": "Preparation tips",
+      "body": "- General Awareness and Innovation and Entrepreneurship reward regular reading: keep short notes on business news, schemes and start-up terms.\n- Because wrong answers cost marks, attempt only when you can eliminate options.\n- Use NTA’s practice tests to get used to the interface."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is CMAT 2027?",
+      "a": "CMAT 2027 is scheduled for 11 February 2027."
+    },
+    {
+      "q": "What is the last date to apply for CMAT 2027?",
+      "a": "Registration closes on 20 December 2026, as per the NTA notice."
+    },
+    {
+      "q": "Is there negative marking in CMAT?",
+      "a": "Yes. Each wrong answer loses 1 mark; a correct answer earns 4."
+    },
+    {
+      "q": "Can final-year students apply for CMAT?",
+      "a": "Yes, if their results will be declared before admission begins."
+    }
+  ],
+  "sources": [
+    {
+      "name": "CMAT official website",
+      "url": "https://cmat.nta.nic.in"
+    }
+  ],
+  "related": [
+    "cat",
+    "mah-mba-cet",
+    "nmat",
+    "mba-admissions"
+  ]
+}

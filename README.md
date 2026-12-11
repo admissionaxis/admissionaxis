@@ -8,11 +8,14 @@ privacy-centre/         Privacy Centre: rights requests and cookie preferences (
 site.webmanifest        home-screen app settings for Android and Samsung phones
 404.html                branded "page not found" page (Vercel serves it automatically)
 assets/tailwind.css     pre-built Tailwind CSS (no CDN script; see Notes)
-scripts/                build_guides.py + guides_content.py + privacy_content.py: edit the text, then run
-                        `python3 scripts/build_guides.py` to regenerate guides/, privacy-policy/ and privacy-centre/
-.vercelignore           keeps scripts/, tests/, supabase/ and README.md off the live site
+content/                guides, exam dates, counsellors, reviews and home text as JSON (edited in /admin)
+admin/                  content manager (Decap CMS) at /admin; setup in docs/CMS_SETUP.md
+scripts/                build_guides.py + content_loader.py + cms_fill.py + privacy_content.py: Vercel runs
+                        `python3 scripts/build_guides.py` on every deploy to regenerate pages from content/
+.vercelignore           keeps tests/, supabase/ and README.md off the live site
 api/enquiry.js          serverless function that receives and stores enquiries and consent records
 api/privacy-request.js  stores Privacy Centre requests (never discloses or deletes by itself)
+api/auth.js, callback.js  GitHub sign-in for /admin (needs GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET)
 assets/consent.js       cookie consent manager; the ONLY place analytics IDs go; loads optional tools after consent
 docs/                   privacy and DPDP implementation report (not deployed)
 supabase/schema.sql     leads table (locked down with row-level security)

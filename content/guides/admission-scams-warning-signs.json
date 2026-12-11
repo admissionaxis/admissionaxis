@@ -1,0 +1,81 @@
+{
+  "order": 170,
+  "slug": "admission-scams-warning-signs",
+  "kind": "topic",
+  "group": "Guides",
+  "short": "Admission scams",
+  "title": "Admission Scams: Warning Signs Every Parent Should Know",
+  "h1": "Admission scams: warning signs every parent should know",
+  "desc": "How to spot fake admission guarantees, unofficial payment requests and phishing before you lose money, and where to report fraud in India.",
+  "updated": "2026-12-08",
+  "lede": "Every admission season, families lose money to people who promise seats they cannot give. Knowing a few warning signs can protect your savings and your child’s year.",
+  "facts": [
+    {
+      "label": "Rule one",
+      "value": "No one can guarantee a seat in a counselling-based course"
+    },
+    {
+      "label": "Rule two",
+      "value": "Pay only through official portals or the institution’s account"
+    },
+    {
+      "label": "Rule three",
+      "value": "Never share an OTP or portal password"
+    },
+    {
+      "label": "Report fraud",
+      "value": "cybercrime.gov.in or helpline 1930"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Warning signs",
+      "body": "- **A guaranteed seat or rank.** Seats in counselling-based courses are allotted by merit through the official process, not by a person.\n- **“Management quota” in a government college.** Government seats are filled through official counselling.\n- **Pressure to pay today** “before the seat is gone”.\n- **Cash to an individual**, or a request to pay into a personal account, with no proper receipt.\n- **A request for your OTP, password or exam-portal login.** No genuine helper needs these.\n- **A lookalike website** with a slightly different address from the official one.\n- **Promises to “improve” your marks, rank or paper.** These are illegal and unsafe."
+    },
+    {
+      "heading": "How to stay safe",
+      "body": "1. **Find the official website yourself**, by searching or from a trusted notice. Official education sites often end in .nic.in, .gov.in or .ac.in.\n2. **Pay only on the official payment page** or to the institution’s own account, and keep the receipt.\n3. **Ask for everything in writing**: fees, services and refund terms.\n4. **Do not hand over your login.** Do the registration yourself or with a parent beside you.\n5. **Take your time.** A genuine seat survives a day of checking."
+    },
+    {
+      "heading": "If you have already paid",
+      "body": "- Keep every receipt, message, call number and screenshot.\n- Tell your bank at once and ask them to act on the transaction.\n- Report the fraud on the National Cyber Crime Reporting Portal (cybercrime.gov.in) or call helpline 1930.\n- Inform the college or counselling authority if your admission is affected."
+    },
+    {
+      "heading": "How Admission Axis works",
+      "body": "Admission Axis does not guarantee seats, ranks or results, and does not ask for your OTP or your portal passwords. Colleges and counselling authorities decide admissions. We explain the process and point you to the official source. Read more on our [Privacy Policy](/privacy-policy) page."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a consultant guarantee me a seat?",
+      "a": "No. In counselling-based courses seats are allotted by the official authority based on rank, category, choices and availability. Be careful about anyone who promises otherwise."
+    },
+    {
+      "q": "Is it safe to share my OTP with a counsellor?",
+      "a": "No. Never share an OTP or password with anyone. You should register and fill choices yourself, or with a parent beside you."
+    },
+    {
+      "q": "What is “management quota”?",
+      "a": "Some private institutions have a management or institute quota under rules set by their state or regulator. It should appear in the official brochure or counselling notice, and fees should be paid to the institution’s own account against a receipt."
+    },
+    {
+      "q": "Where do I report an online fraud in India?",
+      "a": "Report it on the National Cyber Crime Reporting Portal at cybercrime.gov.in or call 1930, and inform your bank immediately."
+    }
+  ],
+  "sources": [
+    {
+      "name": "National Cyber Crime Reporting Portal",
+      "url": "https://cybercrime.gov.in"
+    },
+    {
+      "name": "UGC (list of fake universities)",
+      "url": "https://www.ugc.gov.in"
+    }
+  ],
+  "related": [
+    "college-selection-checklist",
+    "college-admissions",
+    "admission-documents-checklist"
+  ]
+}

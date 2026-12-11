@@ -2,7 +2,8 @@
 official bodies and how Admission Axis helps. No invented statistics, rankings or guarantees.
 Dates reuse the ones already published on the home page (checked 8 December 2026)."""
 
-CHECKED = '8 December 2026'
+import cms_fill
+CHECKED = cms_fill.exams_checked_long()  # edited in content/exam-dates.json
 
 def L(name, url, note):
     host = url.split('//')[1].split('/')[0].replace('www.', '')

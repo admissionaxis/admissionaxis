@@ -1,10 +1,12 @@
-"""Builds /guides/*, /guides/index.html and /privacy/index.html from guides_content.py.
+"""Builds /guides/*, stream pages and privacy pages from /content/*.json and the python page modules.
 Run from anywhere:  python3 scripts/build_guides.py
 """
 import json, os, re, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
-from guides_content import G, REVIEWED, REVIEWED_ISO, table
-import guides_more  # adds the evergreen parent guides to G
+import content_loader as CL
+import cms_fill as CF
+G = CL.load_guides()   # guides are edited as JSON in /content/guides (see admin/)
+REVIEWED, REVIEWED_ISO = CL.latest_updated(G)
 import privacy_content as PC
 import stream_pages as SP
 
@@ -12,6 +14,11 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.
 DOMAIN = 'https://admissionaxis.com'
 PHONE_LINK = 'https://wa.me/919185159516'
 BY = {g['slug']: g for g in G}
+
+def table(head, rows):
+    h = ''.join('<th>%s</th>' % c for c in head)
+    b = ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % c for c in r) for r in rows)
+    return '<table class="tbl"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % (h, b)
 
 import hashlib
 def ver(rel):
@@ -301,10 +308,12 @@ def build_stream(pg):
     glance = ''.join('<div class="sp-g"><b>%s</b><span>%s</span></div>' % (a, b) for a, b in pg['glance'])
     sections = ''
     if pg.get('table'):
-        sections += '<section class="sp-sec" aria-labelledby="sp-t"><h2 id="sp-t">Upcoming dates</h2><div class="tblwrap">%s</div><p class="fine">Checked %s. Dates can change. Always confirm on the exam’s official website.</p></section>' % (table(*pg['table']), SP.CHECKED)
+        sections += '<section class="sp-sec" aria-labelledby="sp-t"><h2 id="sp-t">Upcoming dates</h2><div class="tblwrap">%s</div><p class="fine">Checked %s. Dates can change. Always confirm on the exam’s official website.</p></section>' % (table(pg['table'][0], CF.exams_table_rows()), CF.exams_checked_long())
+    if pg['slug'] == 'counsellors' and CF.counsellors_html():
+        sections += CF.counsellors_html()
     if pg['links']:
         sections += '<section class="sp-sec" aria-labelledby="sp-l"><h2 id="sp-l">Official websites</h2><p>Always register and read notices on the official site. Admission Axis is not affiliated with any of these bodies, and the names below are shown only so you can find the right site.</p><div class="sp-links">%s</div><p class="fine">Checked %s. These are links to external websites that run under their own privacy policies.</p></section>' % (''.join(link_card(*l) for l in pg['links']), SP.CHECKED)
-    sections += '<section class="sp-sec" aria-labelledby="sp-h"><h2 id="sp-h">How Admission Axis helps</h2>%s%s<p class="note">We guide and explain. Seats, results, visas and approvals are decided only by colleges, exam bodies and governments. We never guarantee admission.</p></section>' % ('<ul class="sp-ul">%s</ul>' % ''.join('<li>%s</li>' % h for h in pg['help']), pg.get('extra', ''))
+    sections += '<section class="sp-sec" aria-labelledby="sp-h"><h2 id="sp-h">How Admission Axis helps</h2>%s%s<p class="note">We guide and explain. Seats, results, visas and approvals are decided only by colleges, exam bodies and governments. We never guarantee admission.</p></section>' % ('<ul class="sp-ul">%s</ul>' % ''.join('<li>%s</li>' % h for h in pg['help']), ('' if (pg['slug'] == 'counsellors' and CF.counsellors_html()) else pg.get('extra', '')))
     if sfaq:
         sections += '<section class="sp-sec" aria-labelledby="sp-f"><h2 id="sp-f">Common questions</h2><div class="faq">%s</div></section>' % ''.join('<details><summary>%s</summary><p>%s <a href="/guides/%s/#faqs">More in the guide →</a></p></details>' % (q, a, gs) for q, a, gs in sfaq)
     rel = ''.join('<a class="card" href="/guides/%s/"><b>%s</b>%s<small>Read the guide →</small></a>' % (g, BY[g]['short'], html.escape(BY[g]['title'].split(':')[0])) for g in pg['guides'] if g in BY)
@@ -354,6 +363,21 @@ def build_stream(pg):
     open(os.path.join(ROOT, pg['slug'], 'index.html'), 'w', encoding='utf-8').write(out)
     return path
 
+def build_sitemap():
+    """Keeps every guide in sitemap.xml (with its CMS 'last reviewed' date); other URLs are kept as they are."""
+    path = os.path.join(ROOT, 'sitemap.xml')
+    xml = open(path, encoding='utf-8').read()
+    lines = [l for l in xml.split('\n') if '<url>' in l and '/guides/' not in l.replace(DOMAIN + '/guides/</loc>', '')]
+    head, tail = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', '</urlset>'
+    guide_lines = ['  <url><loc>%s/guides/%s/</loc><lastmod>%s</lastmod></url>' % (DOMAIN, g['slug'], g['updated_iso']) for g in G]
+    out = []
+    for l in lines:
+        out.append(l)
+        if l.strip().startswith('<url><loc>%s/guides/</loc>' % DOMAIN):
+            out += guide_lines
+    open(path, 'w', encoding='utf-8').write(head + '\n' + '\n'.join(out) + '\n' + tail + '\n')
+    return len(out)
+
 def build_search_index():
     """Writes assets/search-index.json: every guide, section, FAQ and stream page, for the home search box."""
     def cap(t, n): 
@@ -393,6 +417,8 @@ paths.append(build_privacy_policy())
 paths.append(build_privacy_centre())
 for _pg in SP.PAGES:
     paths.append(build_stream(_pg))
+CF.fill_home(os.path.join(ROOT, 'index.html'))
+print('sitemap urls:', build_sitemap())
 print('search index entries:', build_search_index())
 if PC.TBC_LOG:
     print('\n%d owner-to-confirm placeholders remain in the privacy pages:' % len(PC.TBC_LOG))

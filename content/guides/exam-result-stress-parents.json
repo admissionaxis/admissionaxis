@@ -1,0 +1,77 @@
+{
+  "order": 200,
+  "slug": "exam-result-stress-parents",
+  "kind": "topic",
+  "group": "Guides",
+  "short": "Result stress",
+  "title": "When Results Disappoint: How Parents Can Support Their Child",
+  "h1": "When results disappoint: how parents can support their child",
+  "desc": "A gentle guide for parents on supporting a child after a disappointing exam or board result, what options remain open and when to seek professional help.",
+  "updated": "2026-12-08",
+  "lede": "A low result can feel like the end of everything for a teenager, and for a parent too. In almost every case it is not. This guide shows what helps in the first days and how to look at the options calmly.",
+  "facts": [
+    {
+      "label": "First step",
+      "value": "Listen before you plan"
+    },
+    {
+      "label": "Remember",
+      "value": "Most exams have more than one route"
+    },
+    {
+      "label": "Avoid",
+      "value": "Comparisons with other children"
+    },
+    {
+      "label": "Urgent help",
+      "value": "Call 112 if someone is in danger"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The first 24 hours",
+      "body": "- Sit with your child. Do not start with the marks or with the future.\n- Say what you feel and ask how they feel. Listen without fixing.\n- Avoid comparisons with cousins, friends or classmates.\n- Take a day before you discuss options."
+    },
+    {
+      "heading": "What is still open",
+      "body": "One result rarely closes every door. Depending on the exam, a student may have a re-attempt, a different entrance exam, state or private counselling, another course in the same field, a bridge or foundation programme, or a diploma. A counsellor can help list the options, so the conversation starts from choices and not from loss."
+    },
+    {
+      "heading": "What helps, and what hurts",
+      "body": "- **Helps:** “I am proud that you tried. Let’s see what we can do together.”\n- **Helps:** keeping routines such as meals, sleep, and time with friends.\n- **Hurts:** “After all we spent on you.” Money and sacrifice make the pressure heavier.\n- **Hurts:** making the decision for them without asking."
+    },
+    {
+      "heading": "When to ask for professional help",
+      "body": "Watch for changes that last more than a couple of weeks: not eating or sleeping, withdrawing from family and friends, losing interest in everything, or talking about hopelessness or about not wanting to live. If you see these, speak to a doctor, a school counsellor or a mental health professional. In India, Tele-MANAS (14416) is a free government mental health helpline. If someone is in immediate danger, call 112.\n\n> Career counsellors, including ours, are not therapists. We can help with options and decisions, and we will point you to qualified professionals for mental health concerns."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Should my child take a drop year?",
+      "a": "It depends on how far the result is from the goal, your child’s motivation and health, and the family’s situation. Discuss the alternatives first. A drop year is one option, not the only one."
+    },
+    {
+      "q": "Is one exam the end of the road?",
+      "a": "No. Most careers can be reached by more than one route, and many students succeed through a second attempt, another exam or another course."
+    },
+    {
+      "q": "What should I say to my child after a poor result?",
+      "a": "Start with support and listening. Say that you are on their side and that you will look at the options together, once everyone has had time to settle."
+    },
+    {
+      "q": "Where can we get free mental health support in India?",
+      "a": "Tele-MANAS (14416) is a free government helpline. You can also speak to your doctor or a school counsellor. In an emergency call 112."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Tele-MANAS (Government of India)",
+      "url": "https://telemanas.mohfw.gov.in"
+    }
+  ],
+  "related": [
+    "career-counselling",
+    "college-admissions",
+    "which-stream-after-class-10"
+  ]
+}

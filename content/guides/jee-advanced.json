@@ -1,0 +1,93 @@
+{
+  "order": 80,
+  "slug": "jee-advanced",
+  "kind": "exam",
+  "group": "Engineering",
+  "short": "JEE Advanced",
+  "title": "JEE Advanced 2027: Date, Eligibility, Pattern and IIT Admission",
+  "h1": "JEE Advanced 2027: date, eligibility, pattern and IIT admission",
+  "desc": "JEE Advanced 2027 is on 23 May 2027, organised by IIT Delhi. Check eligibility, attempt limits, the two-paper format, the AAT and how IIT seats are allotted.",
+  "updated": "2026-12-08",
+  "lede": "JEE Advanced is the entrance exam for the IITs. It is organised by one IIT each year; for 2027, IIT Delhi is the organising institute.",
+  "facts": [
+    {
+      "label": "Organising institute",
+      "value": "IIT Delhi"
+    },
+    {
+      "label": "Exam date",
+      "value": "23 May 2027"
+    },
+    {
+      "label": "Papers",
+      "value": "Two, 3 hours each, both compulsory"
+    },
+    {
+      "label": "Who can apply",
+      "value": "Top 2,50,000 in JEE Main Paper 1"
+    },
+    {
+      "label": "Attempts",
+      "value": "Two, in consecutive years"
+    },
+    {
+      "label": "Official website",
+      "value": "jeeadv.ac.in"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What is JEE Advanced?",
+      "body": "JEE Advanced decides admission to undergraduate programmes at all IITs. Only candidates who qualify through JEE Main Paper 1 can register."
+    },
+    {
+      "heading": "Eligibility",
+      "body": "- Rank among the top 2,50,000 candidates (across categories) in JEE Main 2027 Paper 1.\n- Appear at most twice, in two consecutive years.\n- Meet the Class 12 year and subject conditions in the official brochure.\n- Candidates already admitted to an IIT through JoSAA may not be eligible; read the brochure for exceptions."
+    },
+    {
+      "heading": "Exam pattern",
+      "body": "There are two papers of 3 hours each, and both are compulsory. Each covers Physics, Chemistry and Mathematics. Question types and marking change from year to year and are explained in the brochure. For 2027, IIT Delhi has announced that an on-screen basic calculator will be available, as reported.\n\n> Read the JEE Advanced 2027 information brochure on jeeadv.ac.in for the final pattern and rules."
+    },
+    {
+      "heading": "After the result",
+      "body": "1. **JoSAA:** register and fill choices of IITs and branches in order of preference. JoSAA also covers NITs, IIITs and other institutes.\n2. **Architecture Aptitude Test (AAT):** needed for B.Arch at IITs that offer it; register after the result.\n3. **Seat acceptance:** follow each round’s instructions to accept, freeze, float or slide your seat."
+    },
+    {
+      "heading": "Preparation tips",
+      "body": "- Focus on concepts and multi-step problems rather than speed alone.\n- Practise full mock papers in two sittings on the same day.\n- Revise JEE Main topics too: they form the base for Advanced."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is JEE Advanced 2027?",
+      "a": "On 23 May 2027, organised by IIT Delhi."
+    },
+    {
+      "q": "Who can take JEE Advanced 2027?",
+      "a": "The top 2,50,000 candidates in JEE Main 2027 Paper 1 who meet the other eligibility conditions."
+    },
+    {
+      "q": "How many times can I take JEE Advanced?",
+      "a": "At most twice, in two consecutive years."
+    },
+    {
+      "q": "How are IIT seats allotted?",
+      "a": "Through JoSAA counselling, based on your JEE Advanced rank and choices."
+    }
+  ],
+  "sources": [
+    {
+      "name": "JEE Advanced official website",
+      "url": "https://jeeadv.ac.in"
+    },
+    {
+      "name": "JoSAA",
+      "url": "https://josaa.nic.in"
+    }
+  ],
+  "related": [
+    "jee-main",
+    "college-admissions",
+    "mht-cet"
+  ]
+}

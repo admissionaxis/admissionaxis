@@ -1,0 +1,98 @@
+{
+  "order": 100,
+  "slug": "neet-ug",
+  "kind": "exam",
+  "group": "Medical",
+  "short": "NEET UG",
+  "title": "NEET UG 2027: Expected Date, Pattern, Eligibility and Counselling",
+  "h1": "NEET UG 2027: expected date, pattern, eligibility and counselling",
+  "desc": "NEET UG 2027 is expected in early May 2027. Understand the 720-mark pattern, eligibility, and how MCC and state counselling fill MBBS and BDS seats.",
+  "updated": "2026-12-08",
+  "lede": "NEET UG is the single national entrance exam for MBBS, BDS and AYUSH courses in India, conducted by the National Testing Agency.",
+  "facts": [
+    {
+      "label": "Conducted by",
+      "value": "National Testing Agency (NTA)"
+    },
+    {
+      "label": "Exam date",
+      "value": "Expected early May 2027"
+    },
+    {
+      "label": "Questions to attempt",
+      "value": "180"
+    },
+    {
+      "label": "Total marks",
+      "value": "720"
+    },
+    {
+      "label": "Marking",
+      "value": "+4 / −1"
+    },
+    {
+      "label": "Official website",
+      "value": "neet.nta.nic.in"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What is NEET UG?",
+      "body": "NEET UG scores are used for admission to MBBS, BDS, BAMS, BHMS, BUMS and BSMS seats across India, including government, private and deemed universities."
+    },
+    {
+      "heading": "Exam pattern",
+      "body": "| Subject | Questions | Marks |\n| --- | --- | --- |\n| Physics | 45 | 180 |\n| Chemistry | 45 | 180 |\n| Biology (Botany and Zoology) | 90 | 360 |\n| **Total** | **180** | **720** |\n\n- +4 for each correct answer\n- −1 for each wrong answer\n\n> The NEET UG 2027 notification had not been published at the time of writing. Reports differ on whether the 2027 exam will move to computer-based testing, so wait for the official bulletin on neet.nta.nic.in."
+    },
+    {
+      "heading": "Eligibility",
+      "body": "- Passed or appearing in Class 12 with Physics, Chemistry, Biology/Biotechnology and English.\n- Minimum aggregate in PCB: 50% for general category, 40% for SC, ST and OBC, 45% for general PwD candidates.\n- Minimum age of 17 years by 31 December of the admission year."
+    },
+    {
+      "heading": "Counselling after NEET",
+      "body": "1. **MCC counselling** covers 15% all-India quota seats in government colleges, plus deemed and central universities, AIIMS and JIPMER.\n2. **State counselling** covers the remaining state quota seats and many private colleges. Register with your state’s authority separately.\n3. **Rounds:** several rounds, followed by a stray vacancy round. Track every round, because seats open up late."
+    },
+    {
+      "heading": "Preparation tips",
+      "body": "- NCERT Biology is the foundation: read it line by line and revise often.\n- Practise timed full-length papers to build stamina for the full 3-hour paper.\n- Because of negative marking, skip questions you cannot narrow down."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is NEET UG 2027?",
+      "a": "The official date is awaited. NEET UG is usually held in early May."
+    },
+    {
+      "q": "How many questions are there in NEET UG?",
+      "a": "Candidates attempt 180 questions for 720 marks: 45 Physics, 45 Chemistry and 90 Biology."
+    },
+    {
+      "q": "Is there negative marking in NEET?",
+      "a": "Yes. A correct answer earns 4 marks and a wrong answer loses 1."
+    },
+    {
+      "q": "What is the difference between MCC and state counselling?",
+      "a": "MCC fills all-India quota and central or deemed university seats. State authorities fill state quota seats. You can register for both."
+    }
+  ],
+  "sources": [
+    {
+      "name": "NEET UG official website",
+      "url": "https://neet.nta.nic.in"
+    },
+    {
+      "name": "Medical Counselling Committee (MCC)",
+      "url": "https://mcc.nic.in"
+    },
+    {
+      "name": "National Medical Commission",
+      "url": "https://www.nmc.org.in"
+    }
+  ],
+  "related": [
+    "college-admissions",
+    "mht-cet",
+    "career-counselling",
+    "admission-documents-checklist"
+  ]
+}

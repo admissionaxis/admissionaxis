@@ -1,0 +1,94 @@
+{
+  "order": 160,
+  "slug": "college-selection-checklist",
+  "kind": "topic",
+  "group": "Guides",
+  "short": "College checklist",
+  "title": "How to Choose a College: A Checklist Before You Pay Any Fee",
+  "h1": "How to choose a college: a checklist before you pay any fee",
+  "desc": "A practical checklist for students and parents: verify recognition, read placement claims carefully, add up the full cost and get refund terms in writing before paying.",
+  "updated": "2026-12-08",
+  "lede": "Brochures show the best photographs and the highest salaries. Use this checklist to look past the brochure before you commit your money or your years.",
+  "facts": [
+    {
+      "label": "Check first",
+      "value": "Recognition of the college and the course"
+    },
+    {
+      "label": "Ask for in writing",
+      "value": "Total fees and refund policy"
+    },
+    {
+      "label": "Be careful with",
+      "value": "Highest-package claims and “guaranteed” promises"
+    },
+    {
+      "label": "Official sources",
+      "value": "UGC, AICTE, NMC, NIRF"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "1. Is the college and the course recognised?",
+      "body": "Do not rely on the brochure or a consultant’s word. Check the regulator for your field on its own website:\n\n- **UGC** for universities and most degree courses.\n- **AICTE** for engineering, management and other technical programmes.\n- **NMC** for MBBS and other medical programmes.\n- **Bar Council of India** for law degrees.\n\nCheck the course name as well as the college name. A college can be recognised while one specific course is not."
+    },
+    {
+      "heading": "2. Read placement claims carefully",
+      "body": "- Ask how many students were eligible and how many were placed, not only the highest package.\n- Look for the median salary, which is more honest than the maximum.\n- Ask for the list of recruiters and the roles offered.\n- Speak to current students or recent alumni, not only the admissions office."
+    },
+    {
+      "heading": "3. Add up the full cost",
+      "body": "Tuition is only part of it. Add hostel and food, exam and lab fees, deposits, travel and books, then multiply by the length of the course. Ask the college for a year-wise fee schedule on paper."
+    },
+    {
+      "heading": "4. Get refund terms in writing",
+      "body": "Before paying a large amount, ask for the refund and withdrawal policy in writing, with dates. Pay only to the institution’s official account and keep the receipt. If a counselling process decides your seat, do not pay a private person to “block” it."
+    },
+    {
+      "heading": "5. Use rankings as one input",
+      "body": "The National Institutional Ranking Framework (NIRF) publishes government rankings. A ranking is useful, but it is one input. Course fit, location, cost and your own goals matter just as much."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I check if a college is approved?",
+      "a": "Search for the college on the relevant regulator’s official website, such as UGC, AICTE or NMC, and confirm that the specific course is listed."
+    },
+    {
+      "q": "Is a high NIRF rank enough to choose a college?",
+      "a": "No. It is one input. Also check the course, the faculty, the total cost, the location and the outcomes for students like you."
+    },
+    {
+      "q": "Should I trust the highest-package claim in a brochure?",
+      "a": "Treat it with caution. Ask for the median package and for how many students were placed out of how many eligible."
+    },
+    {
+      "q": "Can I get my fee back if I withdraw?",
+      "a": "It depends on the college and the rules that apply to it. Ask for the refund policy in writing before you pay."
+    }
+  ],
+  "sources": [
+    {
+      "name": "UGC",
+      "url": "https://www.ugc.gov.in"
+    },
+    {
+      "name": "AICTE",
+      "url": "https://www.aicte-india.org"
+    },
+    {
+      "name": "NMC",
+      "url": "https://www.nmc.org.in"
+    },
+    {
+      "name": "NIRF",
+      "url": "https://www.nirfindia.org"
+    }
+  ],
+  "related": [
+    "college-admissions",
+    "mba-admissions",
+    "admission-scams-warning-signs",
+    "admission-documents-checklist"
+  ]
+}

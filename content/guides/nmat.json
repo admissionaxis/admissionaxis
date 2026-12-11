@@ -1,0 +1,94 @@
+{
+  "order": 40,
+  "slug": "nmat",
+  "kind": "exam",
+  "group": "MBA",
+  "short": "NMAT",
+  "title": "NMAT 2026: Testing Window, Pattern, Scores and Retakes",
+  "h1": "NMAT 2026: testing window, pattern, scores and retakes",
+  "desc": "NMAT 2026 runs until 20 December 2026. See the three-section pattern, scaled scores from 36 to 360, retake rules and how NMIMS and other schools select students.",
+  "updated": "2026-12-08",
+  "lede": "NMAT by GMAC is the entrance exam for NMIMS and is accepted by several other B-schools in India and abroad. You choose your test date and centre within the testing window.",
+  "facts": [
+    {
+      "label": "Conducted by",
+      "value": "GMAC"
+    },
+    {
+      "label": "Testing window",
+      "value": "2 November to 20 December 2026"
+    },
+    {
+      "label": "Duration",
+      "value": "120 minutes"
+    },
+    {
+      "label": "Questions",
+      "value": "108"
+    },
+    {
+      "label": "Score range",
+      "value": "36 to 360"
+    },
+    {
+      "label": "Official website",
+      "value": "mba.com/exams/nmat"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What is NMAT?",
+      "body": "NMAT is a computer-based test that you schedule yourself. It is known for having no negative marking and for letting you retake the exam within the same testing window."
+    },
+    {
+      "heading": "NMAT 2026 exam pattern",
+      "body": "| Section | Questions | Time |\n| --- | --- | --- |\n| Language Skills | 36 | 28 minutes |\n| Quantitative Skills | 36 | 52 minutes |\n| Logical Reasoning | 36 | 40 minutes |\n| **Total** | **108** | **120 minutes** |\n\nYou choose the order of the sections before you start. Each section is timed separately.\n\n- No negative marking\n- Scaled scores: each section is scored, and the total ranges from 36 to 360"
+    },
+    {
+      "heading": "Retakes",
+      "body": "You can take NMAT up to three times in a testing year, with at least 15 days between attempts. A no-show counts as an attempt. Retakes need separate registration and payment; for the 2026 window, retake registration runs until 17 December 2026 as reported.\n\n> Some schools, including NMIMS for certain programmes, may consider only specific attempts. Check each school’s admission policy before planning a retake."
+    },
+    {
+      "heading": "Eligibility",
+      "body": "You need a bachelor’s degree with at least 50% marks, or must be in the final year of your degree. Individual schools may set different criteria."
+    },
+    {
+      "heading": "After NMAT: next steps",
+      "body": "- Send your scores to the schools you want before their deadlines, through your NMAT account.\n- NMIMS runs its own shortlisting, followed by competency assessments and interviews.\n- Prepare for these rounds early, and keep backup exams in view."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there negative marking in NMAT?",
+      "a": "No. There is no penalty for wrong answers, so attempt every question."
+    },
+    {
+      "q": "How many times can I take NMAT?",
+      "a": "Up to three times in a testing year, with at least 15 days between attempts."
+    },
+    {
+      "q": "What is a good NMAT score?",
+      "a": "It depends on the school and programme. Check each school’s published cut-offs and admission policy."
+    },
+    {
+      "q": "Can I choose the order of sections in NMAT?",
+      "a": "Yes. You select the order of the three sections before you begin."
+    }
+  ],
+  "sources": [
+    {
+      "name": "NMAT by GMAC",
+      "url": "https://www.mba.com/exams/nmat"
+    },
+    {
+      "name": "NMIMS",
+      "url": "https://nmims.edu"
+    }
+  ],
+  "related": [
+    "cat",
+    "snap",
+    "cmat",
+    "mba-admissions"
+  ]
+}
