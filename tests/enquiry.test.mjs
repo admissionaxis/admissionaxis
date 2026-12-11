@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 const handler = createRequire(import.meta.url)('../api/enquiry.js');
 
 const good = { name: 'Asha Patil', phone: '+91 98765 43210', email: 'Asha@Example.com', audience: 'Student',
-  education: 'Class 11–12', service: 'College Admissions', course: 'MBA', message: 'Hi', website: '', consent: true, elapsed: 9000 };
+  education: 'Class 11–12', service: 'College Admissions', course: 'MBA', message: 'Hi', website: '', consent: true, elapsed: 9000, age_group: '18_or_above', marketing: false };
 
 function run(body, { method = 'POST', env = {}, fetchImpl } = {}) {
   const saved = { ...process.env };
@@ -57,4 +57,34 @@ test('a failing email never fails the visitor request', async () => {
 test('500 when the database insert fails', async () => {
   const { res } = await run(good, { fetchImpl: (u, o) => (o.method === 'POST' ? { ok: false, status: 500, text: async () => 'boom', headers: { get: () => '' } } : ok()) });
   assert.equal(res.code, 500);
+});
+
+test('rejects a missing or unknown age group', async () => { const { res } = await run({ ...good, age_group: undefined }); assert.equal(res.code, 400); });
+test('under-18 enquiry must come from a guardian who is a Parent', async () => {
+  let r = await run({ ...good, age_group: 'under_18', audience: 'Parent', guardian: false }); assert.equal(r.res.code, 400); assert.equal(r.calls.length, 0);
+  r = await run({ ...good, age_group: 'under_18', audience: 'Student', guardian: true }); assert.equal(r.res.code, 400); assert.equal(r.calls.length, 0);
+});
+test('under-18 enquiry from a guardian is saved as pending call-back', async () => {
+  const { res, calls } = await run({ ...good, age_group: 'under_18', audience: 'Parent', guardian: true });
+  assert.equal(res.code, 200);
+  const row = JSON.parse(calls.find(c => c.url.endsWith('/rest/v1/leads')).opts.body);
+  assert.equal(row.parental_status, 'pending_callback'); assert.equal(row.age_group, 'under_18');
+});
+test('marketing consent is stored only when ticked, and is never assumed', async () => {
+  let r = await run(good);
+  assert.equal(JSON.parse(r.calls.find(c => c.url.endsWith('/rest/v1/leads')).opts.body).marketing_consent, false);
+  r = await run({ ...good, marketing: true });
+  assert.equal(JSON.parse(r.calls.find(c => c.url.endsWith('/rest/v1/leads')).opts.body).marketing_consent, true);
+});
+test('writes a consent ledger with no personal data', async () => {
+  const { calls } = await run({ ...good, marketing: true });
+  const led = calls.find(c => c.url.endsWith('/rest/v1/consent_records'));
+  const rows = JSON.parse(led.opts.body);
+  assert.deepEqual(rows.map(r => [r.purpose, r.status]), [['counselling', 'granted'], ['marketing', 'granted']]);
+  assert.equal(rows[0].notice_version, '1.0'); assert.equal(rows[0].source, 'website_enquiry_form');
+  assert.ok(!led.opts.body.includes('Asha') && !led.opts.body.includes('example.com'));
+});
+test('a failing consent ledger does not lose the saved lead', async () => {
+  const { res } = await run(good, { fetchImpl: u => (u.endsWith('consent_records') ? { ok: false, status: 500, text: async () => '', headers: { get: () => '' } } : ok()) });
+  assert.equal(res.code, 200);
 });
