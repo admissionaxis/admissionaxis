@@ -68,7 +68,7 @@ FOOT = f'''<footer><div class="wrap foot">
   <div><p class="foot-h">Streams</p><ul class="foot-2">{STREAM_LI}</ul></div>
   <div><p class="foot-h">Resources</p><ul><li><a href="/guides/">All guides</a></li><li><a href="/#contact">Contact Us</a></li></ul></div>
   <div><p class="foot-h">Legal</p><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/privacy-centre">Privacy Centre</a></li><li><a href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a></li></ul></div>
-  <div><p class="foot-h">Contact</p><ul><li><a href="tel:+919185159516">+91 91851 59516</a></li><li><a href="mailto:contact.admissionaxis@gmail.com">contact.admissionaxis@gmail.com</a></li></ul></div>
+  <div><p class="foot-h">Contact</p><ul><li><a href="tel:+919185159516">+91 91851 59516</a></li><li><a href="mailto:contact.admissionaxis@gmail.com">contact.admissionaxis@gmail.com</a></li><li><a href="https://www.instagram.com/admission.axis/" target="_blank" rel="me noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:6px"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Instagram</a></li><li><a href="https://www.linkedin.com/in/admissionaxis/" target="_blank" rel="me noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:6px"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></svg>LinkedIn</a></li></ul></div>
 </div>
 <div class="wrap foot-bot"><span>© 2026 Admission Axis. All rights reserved.</span></div>
 </footer>
@@ -77,7 +77,8 @@ FOOT = f'''<footer><div class="wrap foot">
 '''
 
 ORG = {"@type": "Organization", "name": "Admission Axis", "url": DOMAIN + "/",
-       "logo": {"@type": "ImageObject", "url": DOMAIN + "/assets/logo-transparent.png"}}
+       "logo": {"@type": "ImageObject", "url": DOMAIN + "/assets/logo-transparent.png"},
+       "sameAs": ["https://www.instagram.com/admission.axis/", "https://www.linkedin.com/in/admissionaxis/"]}
 
 def crumbs_ld(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
