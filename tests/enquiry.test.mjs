@@ -54,6 +54,18 @@ test('a failing email never fails the visitor request', async () => {
   assert.equal(res.code, 200);
 });
 
+test('a Resend rejection is logged without personal data and never fails the visitor', async () => {
+  const env = { RESEND_API_KEY: 're_x', NOTIFY_EMAIL: 'me@x.com', FROM_EMAIL: 'leads@x.com' };
+  const logged = []; const orig = console.error; console.error = (...a) => logged.push(a.join(' '));
+  let r;
+  try { r = await run(good, { env, fetchImpl: u => (u.includes('resend') ? { ok: false, status: 403, json: async () => ({ name: 'validation_error' }) } : ok()) }); }
+  finally { console.error = orig; }
+  assert.equal(r.res.code, 200);
+  const line = logged.find(l => l.includes('rejected by Resend'));
+  assert.ok(line && line.includes('403') && line.includes('validation_error'));
+  assert.ok(!line.includes(good.email) && !line.includes(good.name));
+});
+
 test('500 when the database insert fails', async () => {
   const { res } = await run(good, { fetchImpl: (u, o) => (o.method === 'POST' ? { ok: false, status: 500, text: async () => 'boom', headers: { get: () => '' } } : ok()) });
   assert.equal(res.code, 500);
