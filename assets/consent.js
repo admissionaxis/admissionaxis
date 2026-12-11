@@ -65,10 +65,10 @@
 
   // 3. UI ------------------------------------------------------------------
   var css = '.aac,.aac *{box-sizing:border-box}.aac{font:400 13px/1.5 Inter,system-ui,sans-serif!important;color:#334155}' +
-    '.aac-bar{position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;max-width:720px;margin:0 auto;background:#fff;border:1px solid #E5E9F0;border-radius:16px;box-shadow:0 12px 40px -12px rgba(18,23,38,.35);padding:14px 16px}' +
-    '.aac h2{font:600 14px/1.3 Poppins,system-ui,sans-serif!important;color:#121726!important;margin:0 0 4px!important;padding:0!important;letter-spacing:0!important}' +
+    '.aac-bar{position:fixed;z-index:2147483000;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E5E9F0;box-shadow:0 -8px 30px -12px rgba(18,23,38,.25);padding:18px clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}.aac-bar .aac-txt{flex:1 1 420px;max-width:860px}' +
+    '.aac h2{font:600 18px/1.3 Poppins,system-ui,sans-serif!important;color:#121726!important;margin:0 0 4px!important;padding:0!important;letter-spacing:0!important}' +
     '.aac p{font-size:13px!important;line-height:1.5!important;margin:0 0 10px!important;color:#334155!important}.aac a{color:#D92D35!important;text-decoration:underline}' +
-    '.aac-row{display:flex;flex-wrap:wrap;gap:8px}.aac-b{flex:1 1 120px;min-height:40px;border-radius:999px;border:1.5px solid #121726;background:#fff;color:#121726;font:500 13px Poppins,system-ui,sans-serif!important;cursor:pointer;padding:8px 12px;margin:0}' +
+    '.aac-row{display:flex;flex-wrap:wrap;gap:8px}.aac-b{flex:1 1 120px;min-height:40px;border-radius:6px;border:1.5px solid #E8394A;background:#fff;color:#C8283A;font:600 14px Poppins,system-ui,sans-serif!important;cursor:pointer;padding:8px 16px;margin:0}.aac-b[data-a=accept]{background:#E8394A;color:#fff}.aac-b[data-a=accept]:hover{background:#D12C3D}.aac-bar .aac-row{flex:0 0 auto;flex-wrap:nowrap}.aac-bar .aac-b{flex:0 0 auto;min-width:150px}@media(max-width:760px){.aac-bar .aac-row{flex-wrap:wrap;width:100%}.aac-bar .aac-b{flex:1 1 40%;min-width:0;min-height:38px;padding:6px 8px;font-size:13px!important}.aac-bar .aac-b[data-a=accept]{flex-basis:100%}.aac-bar{padding:14px 16px;gap:12px}.aac h2{font-size:16px!important}}' +
     '.aac-b:hover{background:#F6F8FC}.aac-b:focus-visible,.aac-sw input:focus-visible{outline:3px solid #EF3A42;outline-offset:2px}' +
     '.aac-ov{position:fixed;inset:0;z-index:2147483001;background:rgba(18,23,38,.55);display:flex;align-items:center;justify-content:center;padding:12px}' +
     '.aac-dlg{background:#fff;border-radius:20px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:20px}' +
@@ -92,8 +92,8 @@
   function showBar() {
     ensureStyle(); if (bar) return;
     bar = el('div', { class: 'aac aac-bar', role: 'region', 'aria-label': 'Cookie consent' },
-      '<h2>We value your privacy</h2><p>We use essential storage to run this site. With your permission we also measure site performance. Nothing optional loads until you allow it. <a href="/privacy-policy#cookies">Privacy Policy</a></p>' +
-      '<div class="aac-row"><button type="button" class="aac-b" data-a="reject">Reject non-essential</button><button type="button" class="aac-b" data-a="manage">Manage preferences</button><button type="button" class="aac-b" data-a="accept">Accept all</button></div>');
+      '<div class="aac-txt"><h2>This website uses cookies</h2><p>We use essential storage to run this site. With your permission we also measure site performance. Nothing optional loads until you allow it, and you can keep browsing whichever you choose. <a href="/privacy-policy#cookies">Privacy Policy</a></p></div>' +
+      '<div class="aac-row"><button type="button" class="aac-b" data-a="reject">Reject non-essential</button><button type="button" class="aac-b" data-a="manage">Cookies settings</button><button type="button" class="aac-b" data-a="accept">Accept all cookies</button></div>');
     bar.addEventListener('click', function (e) {
       var a = e.target.getAttribute && e.target.getAttribute('data-a');
       if (a === 'accept') choose({ functional: 1, analytics: 1, marketing: 1 });
