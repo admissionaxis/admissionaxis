@@ -342,6 +342,36 @@ def build_stream(pg):
     open(os.path.join(ROOT, pg['slug'], 'index.html'), 'w', encoding='utf-8').write(out)
     return path
 
+def build_search_index():
+    """Writes assets/search-index.json: every guide, section, FAQ and stream page, for the home search box."""
+    def cap(t, n): 
+        t = re.sub(r'\s+', ' ', t).strip()
+        return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + '…'
+    E = []   # [type, title, snippet, url, keywords, body]
+    for g in G:
+        base = '/guides/%s/' % g['slug']
+        name = g['short'] + (' guide' if g['kind'] == 'exam' else '')
+        facts = ' '.join('%s %s' % f for f in g['facts'])
+        E.append(['Guide', g['h1'], cap(g['desc'], 150), base, ' '.join([g['short'], g['group'], g['slug'].replace('-', ' ')]), cap(text_of(g['lede']) + ' ' + facts, 700)])
+        for h, c in g['sections']:
+            t = text_of(c)
+            E.append(['Section', '%s: %s' % (name, h), cap(t, 140), base + '#' + slugify(h), g['short'], cap(t, 900)])
+        for q, a in g['faq']:
+            E.append(['Answer', text_of(q), cap(text_of(a), 140), base + '#faqs', g['short'], cap(text_of(a), 500)])
+    for pg in SP.PAGES:
+        links = ' '.join('%s %s' % (l[0], l[2]) for l in pg['links'])
+        E.append(['Stream', pg['h1'], cap(pg['lede'], 150), '/' + pg['slug'], ' '.join([pg['name'], pg['course'], pg['tag']]), cap(' '.join(pg['help']) + ' ' + links, 900)])
+    E.append(['Page', 'Privacy Policy and data protection', 'How we collect, use and protect personal information.', '/privacy-policy', 'privacy data consent cookies children parents delete retention rights dpdp', ''])
+    E.append(['Page', 'Privacy Centre: access, correct or delete your data', 'Make a privacy request, withdraw consent or manage cookies.', '/privacy-centre', 'privacy delete correct access withdraw consent unsubscribe grievance cookies', ''])
+    out = os.path.join(ROOT, 'assets', 'search-index.json')
+    open(out, 'w', encoding='utf-8').write(json.dumps(E, ensure_ascii=False, separators=(',', ':')))
+    h = ver('assets/search-index.json')
+    ip = os.path.join(ROOT, 'index.html'); t = open(ip, encoding='utf-8').read()
+    t2 = re.sub(r'/assets/search-index\.json\?v=[a-f0-9]*', '/assets/search-index.json?v=' + h, t)
+    if t2 != t: open(ip, 'w', encoding='utf-8').write(t2)
+    return len(E)
+
+
 paths = []
 total = 0
 for g in G:
@@ -351,6 +381,7 @@ paths.append(build_privacy_policy())
 paths.append(build_privacy_centre())
 for _pg in SP.PAGES:
     paths.append(build_stream(_pg))
+print('search index entries:', build_search_index())
 if PC.TBC_LOG:
     print('\n%d owner-to-confirm placeholders remain in the privacy pages:' % len(PC.TBC_LOG))
     for t in PC.TBC_LOG: print(' -', t[:110])
