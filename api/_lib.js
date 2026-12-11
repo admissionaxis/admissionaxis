@@ -46,14 +46,24 @@ async function verifyTurnstile(secret, token, ip) {
   return !!v.success;
 }
 
+// Sends the owner alert through Resend. Never throws. Logs the status and Resend's error name
+// (no personal data) so a rejected alert is visible in the Vercel logs. Returns true only if accepted.
 async function sendEmail(subject, text, replyTo) {
   const { RESEND_API_KEY, NOTIFY_EMAIL, FROM_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !NOTIFY_EMAIL || !FROM_EMAIL) return;
-  await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM_EMAIL, to: NOTIFY_EMAIL, reply_to: replyTo, subject, text }),
-  });
+  if (!RESEND_API_KEY || !NOTIFY_EMAIL || !FROM_EMAIL) { console.error('Email alert skipped: RESEND_API_KEY, NOTIFY_EMAIL or FROM_EMAIL is not set'); return false; }
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: FROM_EMAIL, to: NOTIFY_EMAIL, reply_to: replyTo, subject, text }),
+    });
+    if (r && r.ok === false) {
+      const j = await r.json().catch(() => ({}));
+      console.error('Email alert rejected by Resend', r.status, String(j && (j.name || j.message) || '').slice(0, 120));
+      return false;
+    }
+    return true;
+  } catch (e) { console.error('Email alert failed', e && e.message); return false; }
 }
 
 module.exports = { NOTICE_VERSION, clean, parseBody, clientIp, ipHash, dbHeaders, recentCount, insert, verifyTurnstile, sendEmail, crypto };

@@ -55,9 +55,10 @@ def head(title, desc, path, extra_ld, robots=None):
 </div></header>
 '''
 
+STREAM_LINKS = ' · '.join('<a href="/%s">%s</a>' % (x['slug'], x['name']) for x in SP.PAGES)
 FOOT = f'''<footer><div class="wrap">
   <p>© 2026 Admission Axis. Your Future. Your Direction.<br>Admission decisions are made only by institutes and official counselling authorities.</p>
-  <p><a href="/guides/">All guides</a> · <a href="/#contact">Contact Us</a><br><a href="/privacy-policy">Privacy Policy</a> · <a href="/privacy-centre">Privacy Centre</a> · <a href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a><br>+91 91851 59516 · contact.admissionaxis@gmail.com</p>
+  <p><strong>Explore:</strong> {STREAM_LINKS}<br><a href="/guides/">All guides</a> · <a href="/#contact">Contact Us</a><br><a href="/privacy-policy">Privacy Policy</a> · <a href="/privacy-centre">Privacy Centre</a> · <a href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a><br>+91 91851 59516 · contact.admissionaxis@gmail.com</p>
 </div></footer>
 </body>
 </html>
@@ -73,6 +74,8 @@ def crumbs_ld(items):
 def text_of(h):
     return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h))).strip()
 
+GUIDE_STREAM = {'MBA': 'mba', 'Engineering': 'engineering', 'Medical': 'medical', 'study-abroad': 'study-abroad', 'college-admissions': 'colleges', 'career-counselling': 'counsellors'}
+
 def build_guide(g):
     path = '/guides/%s/' % g['slug']
     secs = g['sections']
@@ -84,6 +87,8 @@ def build_guide(g):
     faq_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (q, a) for q, a in g['faq'])
     src = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a> <span>(%s)</span></li>' % (u, n, u.replace('https://', '')) for n, u in g['sources'])
     rel = ''.join('<li><a href="/guides/%s/">%s<span>%s</span></a></li>' % (r, BY[r]['short'] + (' guide' if BY[r]['kind'] == 'exam' else ''), html.escape(BY[r]['h1'][:60] + ('…' if len(BY[r]['h1']) > 60 else ''))) for r in g['related'] if r in BY)
+    sp = GUIDE_STREAM.get(g['slug']) or GUIDE_STREAM.get(g['group'])
+    stream_box = ('<p class="note">Want to talk it through? See our <a href="/%s">%s counselling page</a> for official links and a free counselling call.</p>' % (sp, next(x['name'] for x in SP.PAGES if x['slug'] == sp))) if sp else ''
     crumb_name = g['short'] + (' guide' if g['kind'] == 'exam' else '')
     pick = {'MBA': 'MBA', 'Engineering': 'Engineering (JEE / state CET)', 'Medical': 'Medical (NEET)'}.get(g['group'], 'Career Counselling')
     article_ld = {"@context": "https://schema.org", "@type": "Article", "headline": g['h1'], "description": g['desc'],
@@ -112,6 +117,7 @@ def build_guide(g):
       <p class="note">Dates, patterns and rules change every year. This guide reflects official notices as reported up to {REVIEWED}. Always confirm on the official website before you register or pay.</p>
       <h2>Related guides</h2>
       <ul class="related">{rel}</ul>
+      {stream_box}
     </article>
     <aside><div class="toc"><p>On this page</p><ol>{toc}</ol><a class="btn" href="/#contact">Get a counselling call</a></div></aside>
   </div>
@@ -281,6 +287,8 @@ def build_stream(pg):
     rel = ''.join('<a class="card" href="/guides/%s/"><b>%s</b>%s<small>Read the guide →</small></a>' % (g, BY[g]['short'], html.escape(BY[g]['title'].split(':')[0])) for g in pg['guides'] if g in BY)
     if rel:
         sections += '<section class="sp-sec" aria-labelledby="sp-r"><h2 id="sp-r">Related guides</h2><div class="grid">%s</div></section>' % rel
+    others = ''.join('<a class="card" href="/%s"><b>%s</b>%s<small>Open page →</small></a>' % (o['slug'], o['name'], html.escape(o['tag'])) for o in SP.PAGES if o['slug'] != pg['slug'])
+    sections += '<section class="sp-sec" aria-labelledby="sp-o"><h2 id="sp-o">Explore other streams</h2><div class="grid">%s</div></section>' % others
     form = f"""<form id="spf" class="sp-form" novalidate data-service="{pg['service']}" data-edu="{pg['edu']}" data-course="{html.escape(pg['course'])}" aria-labelledby="spf-h">
       <h2 id="spf-h">Free counselling call</h2>
       <p class="fine">Tell us a little and we will call you. No fee is charged for this call.</p>

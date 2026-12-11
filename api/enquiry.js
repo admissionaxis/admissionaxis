@@ -1,7 +1,8 @@
 // Vercel serverless function: POST /api/enquiry
 // All secrets live in Vercel environment variables, never in the frontend.
 const crypto = require('crypto');
-const { NOTICE_VERSION, insert } = require('./_lib');
+const L = require('./_lib');
+const { NOTICE_VERSION, insert } = L;
 
 const EDU = ['Class 10 or below', 'Class 11–12', 'Diploma', 'Undergraduate', 'Postgraduate', 'Working professional', 'Other'];
 const AUD = ['Student', 'Parent', 'Working Professional'];
@@ -25,11 +26,7 @@ async function notify(lead) {
     `Course: ${lead.preferred_course || '-'}`,
     `Message: ${lead.message || '-'}`,
   ].join('\n');
-  await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM_EMAIL, to: NOTIFY_EMAIL, reply_to: lead.email, subject: `New lead: ${lead.full_name} (${lead.service_required})`, text }),
-  });
+  return L.sendEmail(`New lead: ${lead.full_name} (${lead.service_required})`, text, lead.email);
 }
 
 module.exports = async (req, res) => {
@@ -134,7 +131,7 @@ module.exports = async (req, res) => {
     } catch (e) { console.error('Consent ledger error', e.message); }
 
     // The lead is saved. A failed email must never fail the visitor's request.
-    try { await notify(lead); } catch (e) { console.error('Notification failed', e.message); }
+    try { await notify(lead); } catch (e) { console.error("Notification failed", e.message); }
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error(e);

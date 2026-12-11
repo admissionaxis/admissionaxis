@@ -256,3 +256,4 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 .sp-bd{flex:none;display:grid;place-items:center;min-width:56px;height:56px;padding:0 8px;border-radius:27%;background:linear-gradient(180deg,#232C4D,#0D1222);color:#fff;font:600 .78rem Poppins,system-ui,sans-serif;letter-spacing:.02em;text-align:center;box-shadow:0 8px 18px -10px rgba(13,18,34,.7)}
 .sp-lt{min-width:0}.sp-lt b{display:block;color:var(--navy);font-weight:600}.sp-lt small{display:block;font-size:.84rem;line-height:1.35;margin:2px 0 4px}
 .sp-lt em{font-style:normal;font-size:.8rem;color:var(--red-ink);font-weight:600;overflow-wrap:anywhere}
+@media(pointer:coarse),(max-width:1024px){.btn,button.btn,a.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
