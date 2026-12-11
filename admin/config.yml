@@ -13,6 +13,8 @@ public_folder: /assets/uploads
 site_url: https://admissionaxis.com
 display_url: https://admissionaxis.com
 locale: en
+logo_url: /assets/logo-header.png
+search: true
 collections:
   - name: guides
     label: Guides and FAQs
@@ -24,59 +26,92 @@ collections:
     delete: false
     identifier_field: slug
     slug: "{{slug}}"
-    summary: "{{title}}"
+    summary: "{{short}}: {{h1}}"
+    preview_path: "guides/{{slug}}"
     sortable_fields: [order, title, updated]
+    view_groups:
+      - {label: "By group", field: group}
     description: >
-      Each guide is a page at /guides/<slug>/. Text boxes accept simple Markdown:
-      **bold**, *italic*, [link text](https://example.com), "- " for bullets, "1. " for numbered steps,
-      "> " for a highlighted note, "### " for a sub-heading, and "| a | b |" rows for tables.
-      Raw HTML is not allowed. Always confirm facts on the official website and update the date.
+      HOW TO EDIT: open a guide, change the text, then click Save (top). A draft is created for review and nothing goes live yet.
+      The panel on the right shows how the page will look. Text boxes accept simple formatting:
+      **bold**, *italic*, [link text](https://example.com), "- " at the start of a line for bullets, "1. " for numbered steps,
+      "> " for a highlighted note, "### " for a sub-heading, and "| a | b |" rows for tables. Always confirm facts on the official website and update "Last reviewed on".
     fields:
-      - {label: "Order on the Guides page", name: order, widget: number, value_type: int, min: 1, hint: "Lower numbers appear first. Use 10, 20, 30 so you can insert in between."}
-      - {label: "Address (slug)", name: slug, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Lowercase letters, numbers and hyphens only"], hint: "The web address ends with /guides/<this>/. Do not change it for a live guide, links and Google rankings will break."}
-      - {label: "Type", name: kind, widget: select, options: [{label: "Exam guide", value: exam}, {label: "Topic guide", value: topic}]}
-      - {label: "Group", name: group, widget: select, options: [MBA, Engineering, Medical, Guides]}
-      - {label: "Short name", name: short, widget: string, hint: "Shown on cards and breadcrumbs, e.g. CAT"}
-      - {label: "Browser title (SEO)", name: title, widget: string, hint: "About 50 to 60 characters, ending with | Admission Axis"}
-      - {label: "Page heading (H1)", name: h1, widget: string}
-      - {label: "Search description (SEO)", name: desc, widget: text, hint: "About 150 characters. Shown by Google under the title."}
-      - {label: "Last reviewed on", name: updated, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true, hint: "Set to today whenever you re-check facts against official sources."}
+      - {label: "Page heading", name: h1, widget: string, hint: "The big heading at the top of the page."}
       - {label: "Introduction", name: lede, widget: text, hint: "One or two sentences under the heading."}
-      - label: "Key facts"
-        name: facts
-        widget: list
-        summary: "{{fields.label}}: {{fields.value}}"
-        fields:
-          - {label: Label, name: label, widget: string}
-          - {label: Value, name: value, widget: string}
-      - label: "Sections"
+      - label: "Sections (the main text)"
         name: sections
         widget: list
+        label_singular: "section"
+        collapsed: true
+        minimize_collapsed: true
         summary: "{{fields.heading}}"
+        hint: "Click a section to open it. Use the arrows to reorder, the + to add one."
         fields:
           - {label: Heading, name: heading, widget: string}
-          - {label: "Text (Markdown)", name: body, widget: text}
-      - label: "FAQs"
+          - {label: "Text", name: body, widget: text, hint: "Leave a blank line between paragraphs."}
+      - label: "Questions and answers (FAQs)"
         name: faq
         widget: list
+        label_singular: "question"
+        collapsed: true
+        minimize_collapsed: true
         summary: "{{fields.q}}"
         fields:
           - {label: Question, name: q, widget: string}
-          - {label: "Answer (one paragraph)", name: a, widget: text}
-      - label: "Official sources"
+          - {label: "Answer (one short paragraph)", name: a, widget: text}
+      - label: "Quick facts box"
+        name: facts
+        widget: list
+        label_singular: "fact"
+        collapsed: true
+        minimize_collapsed: true
+        summary: "{{fields.label}}: {{fields.value}}"
+        fields:
+          - {label: Label, name: label, widget: string, hint: "e.g. Mode"}
+          - {label: Value, name: value, widget: string, hint: "e.g. Computer-based"}
+      - label: "Official websites (sources)"
         name: sources
         widget: list
+        label_singular: "official website"
+        collapsed: true
+        minimize_collapsed: true
         summary: "{{fields.name}}"
         fields:
-          - {label: Name, name: name, widget: string}
-          - {label: "Website", name: url, widget: string, pattern: ['^https://', "Must start with https://"]}
-      - {label: "Related guides", name: related, widget: relation, collection: guides, search_fields: [title, short], value_field: slug, display_fields: [short], multiple: true, required: false}
+          - {label: "Name", name: name, widget: string, hint: "e.g. CAT official website"}
+          - {label: "Website address", name: url, widget: string, pattern: ['^https://', "Must start with https://"]}
+      - {label: "Related guides", name: related, widget: relation, collection: guides, search_fields: [title, short], value_field: slug, display_fields: [short], multiple: true, required: false, hint: "Shown as links at the bottom of the page."}
+      - {label: "Last reviewed on", name: updated, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true, hint: "Set to today whenever you re-check facts against the official website."}
+      - {label: "Short name", name: short, widget: string, hint: "Used on cards and breadcrumbs, e.g. CAT. [Advanced]"}
+      - {label: "Search result title (SEO)", name: title, widget: string, hint: "What Google shows as the blue title. About 50 to 60 characters, ending with | Admission Axis. [Advanced]"}
+      - {label: "Search result description (SEO)", name: desc, widget: text, hint: "What Google shows under the title. About 150 characters. [Advanced]"}
+      - {label: "Web address ending (slug)", name: slug, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Lowercase letters, numbers and hyphens only"], hint: "The page lives at /guides/<this>/. Do NOT change it for a live guide: links and Google rankings would break. [Advanced]"}
+      - {label: "Type", name: kind, widget: select, options: [{label: "Exam guide", value: exam}, {label: "Topic guide", value: topic}], hint: "[Advanced]"}
+      - {label: "Group", name: group, widget: select, options: [MBA, Engineering, Medical, Guides], hint: "[Advanced]"}
+      - {label: "Position in the Guides list", name: order, widget: number, value_type: int, min: 1, hint: "Lower numbers come first. Use 10, 20, 30 so you can insert in between. [Advanced]"}
 
   - name: settings
-    label: Dates, people and home page
+    label: Home page, dates and people
     files:
+      - name: home
+        label: "Home page text (headings and service cards)"
+        file: content/home.json
+        format: json
+        description: "Plain text only. Keep headings short."
+        fields:
+          - {label: "Hero badge (small pill above the heading)", name: hero_badge, widget: string}
+          - {label: "Hero sub-heading", name: hero_subtitle, widget: text}
+          - {label: "'What we do' small label", name: services_eyebrow, widget: string}
+          - {label: "'What we do' heading", name: services_heading, widget: string}
+          - {label: "Service 1 title", name: service1_title, widget: string}
+          - {label: "Service 1 text", name: service1_text, widget: text}
+          - {label: "Service 1 link text", name: service1_link, widget: string}
+          - {label: "Service 2 title", name: service2_title, widget: string}
+          - {label: "Service 2 text", name: service2_text, widget: text}
+          - {label: "Service 2 link text", name: service2_link, widget: string}
+          - {label: "Help section heading", name: help_heading, widget: string}
       - name: exam_dates
-        label: "Exam dates (deadlines page and home page card)"
+        label: "Exam dates (Deadlines page and home page card)"
         file: content/exam-dates.json
         format: json
         description: "These dates appear on the Deadlines page and the Upcoming exams card on the home page. Always confirm on each exam's official website and update the checked date."
@@ -85,6 +120,9 @@ collections:
           - label: Exams
             name: exams
             widget: list
+            label_singular: "exam"
+            collapsed: true
+            minimize_collapsed: true
             summary: "{{fields.name}}: {{fields.table_date}}"
             fields:
               - {label: "Exam name", name: name, widget: string, hint: "e.g. CAT 2026"}
@@ -102,7 +140,9 @@ collections:
           - label: Counsellors
             name: counsellors
             widget: list
+            label_singular: "counsellor"
             required: false
+            collapsed: true
             summary: "{{fields.name}}"
             fields:
               - {label: Name, name: name, widget: string}
@@ -119,7 +159,9 @@ collections:
           - label: Reviews
             name: reviews
             widget: list
+            label_singular: "review"
             required: false
+            collapsed: true
             summary: "{{fields.name}}"
             fields:
               - {label: "Name (as they agreed to be shown)", name: name, widget: string}
@@ -128,20 +170,3 @@ collections:
               - {label: "Exam or course", name: exam, widget: string, required: false}
               - {label: "Their words (do not edit or exaggerate)", name: quote, widget: text}
               - {label: "I have written permission to publish this", name: permission, widget: boolean, default: false}
-      - name: home
-        label: "Home page text"
-        file: content/home.json
-        format: json
-        description: "Plain text only. Keep headings short."
-        fields:
-          - {label: "Hero badge (small pill above the heading)", name: hero_badge, widget: string}
-          - {label: "Hero sub-heading", name: hero_subtitle, widget: text}
-          - {label: "'What we do' small label", name: services_eyebrow, widget: string}
-          - {label: "'What we do' heading", name: services_heading, widget: string}
-          - {label: "Service 1 title", name: service1_title, widget: string}
-          - {label: "Service 1 text", name: service1_text, widget: text}
-          - {label: "Service 1 link text", name: service1_link, widget: string}
-          - {label: "Service 2 title", name: service2_title, widget: string}
-          - {label: "Service 2 text", name: service2_text, widget: text}
-          - {label: "Service 2 link text", name: service2_link, widget: string}
-          - {label: "Help section heading", name: help_heading, widget: string}
