@@ -64,7 +64,7 @@ def head(title, desc, path, extra_ld, robots=None):
 STREAM_LINKS = ' · '.join('<a href="/%s">%s</a>' % (x['slug'], x['name']) for x in SP.PAGES)
 FOOT = f'''<footer><div class="wrap">
   <p>© 2026 Admission Axis. Your Future. Your Direction.<br>Admission decisions are made only by institutes and official counselling authorities.</p>
-  <p><strong>Explore:</strong> {STREAM_LINKS}<br><a href="/guides/">All guides</a> · <a href="/#contact">Contact Us</a><br><a href="/privacy-policy">Privacy Policy</a> · <a href="/privacy-centre">Privacy Centre</a> · <a href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a><br>+91 91851 59516 · contact.admissionaxis@gmail.com</p>
+  <p><strong class="foot-ex">Explore</strong>{STREAM_LINKS}<br><a href="/guides/">All guides</a> · <a href="/#contact">Contact Us</a><br><a href="/privacy-policy">Privacy Policy</a> · <a href="/privacy-centre">Privacy Centre</a> · <a href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a><br>+91 91851 59516 · contact.admissionaxis@gmail.com</p>
 </div></footer>
 </body>
 </html>
