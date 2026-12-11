@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var CONFIG = { GA4_ID: 'G-D5MFTBPYPW', GTM_ID: ['GTM-KXMGH6J7', 'GTM-KLC954FZ'], META_PIXEL_ID: '' };
+  var CONFIG = { GA4_ID: 'G-D5MFTBPYPW', GTM_ID: ['GTM-KLC954FZ'], META_PIXEL_ID: '' };
   var KEY = 'aa_consent_v1', MAX_AGE_MS = 365 * 24 * 3600 * 1000;
   var d = document, w = window;
   w.dataLayer = w.dataLayer || [];
