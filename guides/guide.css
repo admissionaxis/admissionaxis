@@ -261,3 +261,5 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 @media(max-width:860px){.top nav{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:18px}}
+footer strong{color:#fff;font-weight:600}
+footer .foot-ex{display:block;margin-bottom:6px}
