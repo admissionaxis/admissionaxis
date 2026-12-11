@@ -263,3 +263,26 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 @media(max-width:860px){.top nav{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:18px}}
 footer strong{color:#fff;font-weight:600}
 footer .foot-ex{display:block;margin-bottom:6px}
+
+/* Stream hero: balanced two-column layout */
+.sp-hero{padding:0}
+.sp-hero-in{align-items:center;gap:56px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);padding-top:48px;padding-bottom:64px}
+.sp-crumbs{margin:0 0 22px}
+.sp-ic{margin-bottom:6px}
+.sp-hero h1{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.14;margin:16px 0 14px;max-width:15em}
+.sp-hero .lede{margin:0 0 6px;max-width:32em;line-height:1.6}
+.sp-glance{grid-template-columns:1fr;gap:10px;margin-top:28px}
+.sp-g{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:baseline;padding:12px 16px}
+.sp-g b{margin:0;color:#FF8A8D;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.sp-form{padding:26px 28px}
+.sp-form h2{font-size:1.35rem}
+.sp-form .fld{padding:10px 12px}
+.sp-form .lbl{font-size:.88rem;margin-bottom:4px}
+.sp-form .grid2{gap:12px;margin:14px 0 10px}
+.sp-form .btn{width:100%}
+@media(max-width:900px){.sp-hero-in{gap:30px;padding-top:28px;padding-bottom:40px}.sp-g{grid-template-columns:1fr;gap:2px}.sp-form{padding:22px 20px}.sp-hero h1{max-width:none}}
+.sp-crumbs{padding-top:22px;margin:0}
+.sp-hero-in{padding-top:28px}
+@media(max-width:900px){.sp-crumbs{padding-top:16px}.sp-hero-in{padding-top:18px}}
+.sp-hero-in{align-items:start}
+@media(max-width:900px){.sp-hero-in{grid-template-columns:minmax(0,1fr)}}

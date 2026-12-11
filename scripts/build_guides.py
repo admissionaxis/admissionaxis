@@ -314,15 +314,17 @@ def build_stream(pg):
       <div id="sp-st" role="status" aria-live="polite" class="pc-st"></div>
     </form>"""
     out += f"""<main>
-<section class="sp-hero"><div class="wrap sp-hero-in">
+<section class="sp-hero"><div class="wrap">
+  <nav class="crumbs sp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">{pg['name']}</span></nav>
+  <div class="sp-hero-in">
   <div>
-    <nav class="crumbs sp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">{pg['name']}</span></nav>
     {icon}
     <h1>{pg['h1']}</h1>
     <p class="lede">{pg['lede']}</p>
     <div class="sp-glance">{glance}</div>
   </div>
   {form}
+  </div>
 </div></section>
 <div class="wrap sp-body">{sections}
 <section class="sp-cta"><h2>Not sure where to start?</h2><p>Message us on WhatsApp or <a href="/#contact">use the full enquiry form</a>. We reply with honest, official-source guidance.</p><a class="btn" href="{PHONE_LINK}" target="_blank" rel="noopener">Chat on WhatsApp</a></section>
