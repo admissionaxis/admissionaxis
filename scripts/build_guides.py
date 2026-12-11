@@ -255,6 +255,16 @@ def build_privacy_centre():
     open(os.path.join(ROOT, 'privacy-centre', 'index.html'), 'w', encoding='utf-8').write(out)
     return path
 
+BADGE = {'MAH-MBA/MMS CET': 'MAH CET', 'MHT-CET / CAP': 'MHT-CET', 'NMAT by GMAC': 'NMAT', 'TOEFL and GRE (ETS)': 'ETS', 'CLAT (Consortium of NLUs)': 'CLAT',
+         'Study UK (British Council)': 'UK', 'Study in Australia': 'AUS', 'EducationUSA': 'USA', 'EduCanada': 'CAN', 'DAAD': 'DAAD',
+         'Data Protection Board of India': 'DPB', 'National Medical Commission': 'NMC', 'Bar Council of India': 'BCI', 'NIRF rankings': 'NIRF'}
+
+def link_card(name, anchor, note):
+    url = re.search(r'href="([^"]+)"', anchor).group(1)
+    host = text_of(anchor)
+    return ('<a class="sp-lk" href="%s" target="_blank" rel="noopener"><span class="sp-bd">%s</span>'
+            '<span class="sp-lt"><b>%s</b><small>%s</small><em>Official site ↗ %s</em></span></a>') % (url, html.escape(BADGE.get(name, name)[:10]), html.escape(name), html.escape(note), html.escape(host))
+
 def build_stream(pg):
     path = '/' + pg['slug']
     sym = re.search(r'<symbol id="i-%s"[^>]*>(.*?)</symbol>' % pg['icon'], open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S).group(1)
@@ -266,7 +276,7 @@ def build_stream(pg):
     if pg.get('table'):
         sections += '<section class="sp-sec" aria-labelledby="sp-t"><h2 id="sp-t">Upcoming dates</h2><div class="tblwrap">%s</div><p class="fine">Checked %s. Dates can change. Always confirm on the exam’s official website.</p></section>' % (table(*pg['table']), SP.CHECKED)
     if pg['links']:
-        sections += '<section class="sp-sec" aria-labelledby="sp-l"><h2 id="sp-l">Official websites</h2><p>Always register and read notices on the official site. Admission Axis is not affiliated with any of these bodies.</p><div class="tblwrap">%s</div><p class="fine">Checked %s. These are links to external websites that run under their own privacy policies.</p></section>' % (table(['Name', 'Website', 'What it is for'], pg['links']), SP.CHECKED)
+        sections += '<section class="sp-sec" aria-labelledby="sp-l"><h2 id="sp-l">Official websites</h2><p>Always register and read notices on the official site. Admission Axis is not affiliated with any of these bodies, and the names below are shown only so you can find the right site.</p><div class="sp-links">%s</div><p class="fine">Checked %s. These are links to external websites that run under their own privacy policies.</p></section>' % (''.join(link_card(*l) for l in pg['links']), SP.CHECKED)
     sections += '<section class="sp-sec" aria-labelledby="sp-h"><h2 id="sp-h">How Admission Axis helps</h2>%s%s<p class="note">We guide and explain. Seats, results, visas and approvals are decided only by colleges, exam bodies and governments. We never guarantee admission.</p></section>' % ('<ul class="sp-ul">%s</ul>' % ''.join('<li>%s</li>' % h for h in pg['help']), pg.get('extra', ''))
     rel = ''.join('<a class="card" href="/guides/%s/"><b>%s</b>%s<small>Read the guide →</small></a>' % (g, BY[g]['short'], html.escape(BY[g]['title'].split(':')[0])) for g in pg['guides'] if g in BY)
     if rel:
