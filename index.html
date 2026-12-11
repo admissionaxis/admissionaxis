@@ -276,6 +276,8 @@ footer a,.tile p,.sm-dir a{overflow-wrap:anywhere}
 <style>
 @view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 .rvh{animation:rvh .5s cubic-bezier(.2,.8,.2,1) both}.rvh:nth-child(2){animation-delay:.05s}.rvh:nth-child(3){animation-delay:.1s}.rvh:nth-child(4){animation-delay:.15s}@keyframes rvh{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.rvh{animation:none}}
+/* Search pill: show focus on the whole pill, not the inner field */
+#sq:focus,#sq:focus-visible{outline:none;box-shadow:none}#sf:focus-within{box-shadow:0 0 0 3px rgba(239,58,66,.35)}
 /* Final polish: refinement layer */
 @media(pointer:coarse),(max-width:1024px){.btn,button.btn,a.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
 h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
@@ -325,13 +327,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <span class="gcard mt-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold text-ink rvh"><i class="h-2 w-2 rounded-full bg-brand"></i>2027 intake · Counselling for MBA, engineering &amp; medical</span>
       <h1 class="mt-5 text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.08] rvh">Find a clear <span class="gtext relative inline-block">path<svg class="absolute left-0 -bottom-1 w-full h-3" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5 Q25 0 50 4 T100 3" stroke="#EF3A42" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span> to&nbsp;your <span id="rot" class="rot" aria-live="off"><span class="gtext on">MBA</span><span class="gtext">engineering degree</span><span class="gtext">medical seat</span><span class="gtext">law degree</span><span class="gtext">dream course</span></span></h1>
       <p class="mt-5 text-lg max-w-xl rvh">Exam dates, honest college guidance and a counsellor when you need one. Your Future. Your Direction.</p>
-      <div class="relative mt-8 rvh">
+      <div class="relative mt-8 rvh" style="z-index:40">
         <form id="sf" role="search" class="gcard flex items-center gap-2 rounded-full p-2 pl-5">
           <svg width="20" height="20" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="m14.5 14.5 4 4"/></svg>
           <input id="sq" autocomplete="off" aria-label="Search exams and topics" placeholder="Search exams or topics, e.g. CAT, NEET, study abroad" class="min-w-0 flex-1 bg-transparent py-2 text-ink outline-none placeholder:text-slate-400">
           <button class="btn btn-p !py-2.5">Search</button>
         </form>
-        <ul id="sr" class="gcard hidden absolute z-30 mt-2 w-full rounded-3xl p-2 text-sm"></ul>
+        <ul id="sr" class="hidden absolute z-30 mt-2 w-full rounded-3xl p-2 text-sm" style="background:#fff;border:1px solid #E5E9F0;box-shadow:0 24px 48px -20px rgba(18,23,38,.35)"></ul>
       </div>
       <div class="mt-5 flex flex-wrap items-center gap-2 text-sm font-medium rvh"><span>Popular:</span>
         <a href="https://iimcat.ac.in" target="_blank" rel="noopener" class="gcard rounded-full px-4 py-1.5 text-ink">CAT 2026 answer key</a><a href="#contact" data-pick="MBA (CAT college shortlist)" class="gcard rounded-full px-4 py-1.5 text-ink">CAT college predictor</a><a href="https://iimcat.ac.in" target="_blank" rel="noopener" class="gcard rounded-full px-4 py-1.5 text-ink">Free CAT mocks</a><a href="#contact" data-pick="MBA (CAT preparation)" class="gcard rounded-full px-4 py-1.5 text-ink">CAT past papers</a><a href="https://mcc.nic.in" target="_blank" rel="noopener" class="gcard rounded-full px-4 py-1.5 text-ink">NEET cut-offs</a><a href="#contact" data-pick="Engineering (MHT-CET college shortlist)" class="gcard rounded-full px-4 py-1.5 text-ink">MHT-CET predictor</a><a href="#mba-without-cat" class="gcard rounded-full px-4 py-1.5 text-ink">MBA without CAT</a><a href="#contact" data-pick="Study abroad" class="gcard rounded-full px-4 py-1.5 text-ink">Universities abroad</a>
@@ -876,13 +878,15 @@ document.getElementById('mnext').addEventListener('click',()=>{mi=(mi+1)%M.lengt
 
 const IDX=[['MBA entrance exams','#mba-exams','mba exams entrance'],['CAT','#cat','cat iim common admission test'],['XAT','#xat','xat xlri'],['SNAP','#snap','snap symbiosis'],['NMAT','#nmat','nmat nmims gmac'],['CMAT','#cmat','cmat nta'],['MAT','#mat','mat aima'],['ATMA','#atma','atma aims'],['MAH-MBA CET','#mahcet','maharashtra mah mba cet'],['GMAT / GRE','#gmat','gmat gre abroad'],['MBA without CAT','#mba-without-cat','without cat alternatives'],['MBA admission process','#mba-process','process steps wat interview'],['Documents checklist','#toolkit','documents checklist'],['CAT score calculator','#toolkit','score calculator raw'],['Colleges','#colleges','colleges compare'],['Counsellors','#counsellors','counsellor counselor book'],['Study abroad','#guide','study abroad visa universities'],['NEET and JEE','#exams','neet jee engineering medical'],['FAQ','#faq','faq questions'],['Book a consultation','#contact','enquiry contact consultation']];
 const sq=document.getElementById('sq'),sr=document.getElementById('sr');
-function runSearch(){const q=sq.value.trim().toLowerCase();sr.textContent='';if(!q){sr.classList.add('hidden');return[]}
+const gUrl=q=>'https://www.google.com/search?q='+encodeURIComponent(q+' college recommendations India');
+function runSearch(){const raw=sq.value.trim(),q=raw.toLowerCase();sr.textContent='';if(!q){sr.classList.add('hidden');return[]}
 const m=IDX.filter(x=>(x[0]+' '+x[2]).toLowerCase().includes(q)).slice(0,6);
-if(!m.length){const li=document.createElement('li');li.className='px-4 py-3';li.textContent='No match. Try CAT, NEET or study abroad, or ask us.';sr.appendChild(li)}
-else m.forEach(x=>{const li=document.createElement('li'),a=document.createElement('a');a.href=x[1];a.textContent=x[0];a.className='block rounded-2xl px-4 py-2.5 font-semibold text-ink hover:bg-white/80';a.addEventListener('click',()=>sr.classList.add('hidden'));li.appendChild(a);sr.appendChild(li)});
-sr.classList.remove('hidden');return m}
+m.forEach(x=>{const li=document.createElement('li'),a=document.createElement('a');a.href=x[1];a.textContent=x[0];a.className='block rounded-2xl px-4 py-2.5 font-semibold text-ink hover:bg-mist';a.addEventListener('click',()=>sr.classList.add('hidden'));li.appendChild(a);sr.appendChild(li)});
+const gl=document.createElement('li'),ga=document.createElement('a');ga.href=gUrl(raw);ga.target='_blank';ga.rel='noopener noreferrer';ga.className='flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-ink hover:bg-mist'+(m.length?' mt-1 border-t border-slate-200':'');
+ga.innerHTML='<span><span class="font-semibold">Search Google for college recommendations</span><span class="block text-xs text-slate-500">Opens Google in a new tab. Your search is shared with Google only if you click.</span></span><span aria-hidden="true">↗</span>';
+gl.appendChild(ga);sr.appendChild(gl);sr.classList.remove('hidden');return m}
 sq.addEventListener('input',runSearch);
-document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();const m=runSearch();if(m[0]){sr.classList.add('hidden');go(m[0][1].slice(1))}});
+document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();const m=runSearch();if(m[0]){sr.classList.add('hidden');go(m[0][1].slice(1))}else if(sq.value.trim()){sr.classList.add('hidden');window.open(gUrl(sq.value.trim()),'_blank','noopener,noreferrer')}});
 document.addEventListener('click',e=>{if(!e.target.closest('#sf')&&!e.target.closest('#sr'))sr.classList.add('hidden')});
 document.querySelectorAll('[data-remind]').forEach(b=>b.addEventListener('click',()=>{F.elements.course.value='MBA';F.elements.message.value='Please remind me about upcoming MBA entrance exam dates.';go('contact')}));
 const PK={iim:'CAT is the route into the IIMs’ full-time programmes. Many other schools also accept it.',xlri:'XLRI uses XAT. Many other institutes accept XAT scores too.',sym:'Symbiosis MBA programmes use SNAP, which has multiple test dates.',nmims:'NMIMS and many other schools accept NMAT by GMAC, which offers a flexible testing window.',aicte:'CMAT and MAT are the most common choices, sometimes with ATMA. Check each college’s accepted exams.',mh:'Maharashtra seats go through the MAH-MBA CET and CAP rounds, and CAT or CMAT scores can also be used for some seats.',abroad:'Most programmes abroad ask for GMAT or GRE. Check each university’s requirements.',unsure:'A common plan: CAT with XAT and SNAP or NMAT for top schools, or CAT or CMAT with MAT for a wider list. Book a consultation and we will tailor it.'};
