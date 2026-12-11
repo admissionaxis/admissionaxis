@@ -18,7 +18,7 @@ def tbc(what):
 
 EMAIL = 'contact.admissionaxis@gmail.com'
 PHONE = '+91 91851 59516'
-ENTITY = tbc('legal name and type of the entity that operates Admission Axis (for example proprietorship, partnership, LLP or company), with registration number if any')
+ENTITY = 'Vivek Gore, owner of Admission Axis ' + tbc('business type (for example proprietorship) and registration number, if any')
 ADDRESS = tbc('registered business address')
 OFFICER = tbc('name or designation of the person who handles privacy grievances')
 
