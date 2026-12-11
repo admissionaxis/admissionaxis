@@ -269,6 +269,7 @@ footer a,.tile p,.sm-dir a{overflow-wrap:anywhere}
 .aib,.grid.h-12.w-12{background:linear-gradient(160deg,#243056 0%,#121726 62%,#0B0F1C 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 .5px rgba(255,255,255,.08),0 1px 2px rgba(18,23,38,.25),0 12px 24px -12px rgba(18,23,38,.55)}
 .aib{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:27%}
 .aib .aai{width:.98em;height:.98em}
+#home-services .svc{padding:1.25rem 1.4rem}
 .grid.h-12.w-12{border-radius:27%}
 .grid.h-12.w-12>.aai{width:1.55rem;height:1.55rem}
 .btn .aai{stroke:currentColor;--aa:currentColor;display:inline-block;vertical-align:-.15em;margin-right:.3em}
@@ -276,6 +277,12 @@ footer a,.tile p,.sm-dir a{overflow-wrap:anywhere}
 <style>
 @view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 .rvh{animation:rvh .5s cubic-bezier(.2,.8,.2,1) both}.rvh:nth-child(2){animation-delay:.05s}.rvh:nth-child(3){animation-delay:.1s}.rvh:nth-child(4){animation-delay:.15s}@keyframes rvh{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.rvh{animation:none}}
+.sr-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-radius:16px;padding:10px 16px;color:#121726;text-decoration:none}
+.sr-row:hover,.sr-row.act{background:#F6F8FC}
+.sr-t{display:block;font-weight:600}.sr-d{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:#64748B}
+.sr-tag{flex:none;margin-top:2px;border-radius:999px;background:#EEF1F7;padding:2px 8px;font-size:11px;font-weight:600;color:#475569}
+.sr-g{align-items:center;margin-top:4px;border-top:1px solid #E5E9F0;border-radius:0 0 16px 16px;padding:10px 16px;font-size:12px;color:#64748B}
+.sr-none{padding:12px 16px;color:#475569}#sr mark{background:none;color:#EF3A42;font-weight:700}
 /* Search pill: show focus on the whole pill, not the inner field */
 #sq:focus,#sq:focus-visible{outline:none;box-shadow:none}#sf:focus-within{box-shadow:0 0 0 3px rgba(239,58,66,.35)}
 /* Final polish: refinement layer */
@@ -333,7 +340,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <input id="sq" autocomplete="off" aria-label="Search exams and topics" placeholder="Search exams or topics, e.g. CAT, NEET, study abroad" class="min-w-0 flex-1 bg-transparent py-2 text-ink outline-none placeholder:text-slate-400">
           <button class="btn btn-p !py-2.5">Search</button>
         </form>
-        <ul id="sr" class="hidden absolute z-30 mt-2 w-full rounded-3xl p-2 text-sm" style="background:#fff;border:1px solid #E5E9F0;box-shadow:0 24px 48px -20px rgba(18,23,38,.35)"></ul>
+        <ul id="sr" class="hidden absolute z-30 mt-2 w-full rounded-3xl p-2 text-sm" style="max-height:min(70vh,460px);overflow:auto;background:#fff;border:1px solid #E5E9F0;box-shadow:0 24px 48px -20px rgba(18,23,38,.35)"></ul>
       </div>
       <div class="mt-5 flex flex-wrap items-center gap-2 text-sm font-medium rvh"><span>Popular:</span>
         <a href="https://iimcat.ac.in" target="_blank" rel="noopener" class="gcard rounded-full px-4 py-1.5 text-ink">CAT 2026 answer key</a><a href="#contact" data-pick="MBA (CAT college shortlist)" class="gcard rounded-full px-4 py-1.5 text-ink">CAT college predictor</a><a href="https://iimcat.ac.in" target="_blank" rel="noopener" class="gcard rounded-full px-4 py-1.5 text-ink">Free CAT mocks</a><a href="#contact" data-pick="MBA (CAT preparation)" class="gcard rounded-full px-4 py-1.5 text-ink">CAT past papers</a><a href="https://mcc.nic.in" target="_blank" rel="noopener" class="gcard rounded-full px-4 py-1.5 text-ink">NEET cut-offs</a><a href="#contact" data-pick="Engineering (MHT-CET college shortlist)" class="gcard rounded-full px-4 py-1.5 text-ink">MHT-CET predictor</a><a href="#mba-without-cat" class="gcard rounded-full px-4 py-1.5 text-ink">MBA without CAT</a><a href="#contact" data-pick="Study abroad" class="gcard rounded-full px-4 py-1.5 text-ink">Universities abroad</a>
@@ -419,10 +426,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 
 <section id="home-services" class="px-4 py-20"><div class="mx-auto max-w-6xl">
-  <div class="text-center max-w-2xl mx-auto rv"><p class="eyebrow">What we do</p><h2 class="mt-3 text-4xl md:text-5xl font-extrabold">Two services, one clear direction</h2></div>
-  <div class="mt-12 grid gap-5 md:grid-cols-2">
-    <a href="#career" class="tile bg-blush rv !p-8"><span class="text-5xl aib"><svg class="aai" aria-hidden="true"><use href="#i-compass"/></svg></span><h3 class="mt-4 text-2xl font-extrabold">Career Counselling</h3><p class="mt-2">Explore your strengths, compare careers and plan your studies.</p><p class="mt-4 font-semibold text-brand">Get Career Guidance →</p></a>
-    <a href="#admissions" class="tile bg-mist rv !p-8"><span class="text-5xl aib"><svg class="aai" aria-hidden="true"><use href="#i-cap"/></svg></span><h3 class="mt-4 text-2xl font-extrabold">College Admissions</h3><p class="mt-2">Choose colleges, understand exams and apply with confidence.</p><p class="mt-4 font-semibold text-brand">Explore Admission Support →</p></a>
+  <div class="text-center max-w-2xl mx-auto rv"><p class="eyebrow">What we do</p><h2 class="mt-3 text-3xl md:text-4xl font-extrabold">Two services, one clear direction</h2></div>
+  <div class="mt-8 grid gap-4 md:grid-cols-2 max-w-4xl mx-auto">
+    <a href="#career" class="tile bg-blush rv svc"><span class="text-2xl aib"><svg class="aai" aria-hidden="true"><use href="#i-compass"/></svg></span><h3 class="mt-3 text-lg font-extrabold">Career Counselling</h3><p class="mt-1 text-sm">Explore your strengths, compare careers and plan your studies.</p><p class="mt-3 text-sm font-semibold text-brand">Get Career Guidance →</p></a>
+    <a href="#admissions" class="tile bg-mist rv svc"><span class="text-2xl aib"><svg class="aai" aria-hidden="true"><use href="#i-cap"/></svg></span><h3 class="mt-3 text-lg font-extrabold">College Admissions</h3><p class="mt-1 text-sm">Choose colleges, understand exams and apply with confidence.</p><p class="mt-3 text-sm font-semibold text-brand">Explore Admission Support →</p></a>
   </div>
 </div></section>
 <section id="help" class="px-4 pb-24">
@@ -879,14 +886,43 @@ document.getElementById('mnext').addEventListener('click',()=>{mi=(mi+1)%M.lengt
 const IDX=[['MBA entrance exams','#mba-exams','mba exams entrance'],['CAT','#cat','cat iim common admission test'],['XAT','#xat','xat xlri'],['SNAP','#snap','snap symbiosis'],['NMAT','#nmat','nmat nmims gmac'],['CMAT','#cmat','cmat nta'],['MAT','#mat','mat aima'],['ATMA','#atma','atma aims'],['MAH-MBA CET','#mahcet','maharashtra mah mba cet'],['GMAT / GRE','#gmat','gmat gre abroad'],['MBA without CAT','#mba-without-cat','without cat alternatives'],['MBA admission process','#mba-process','process steps wat interview'],['Documents checklist','#toolkit','documents checklist'],['CAT score calculator','#toolkit','score calculator raw'],['Colleges','#colleges','colleges compare'],['Counsellors','#counsellors','counsellor counselor book'],['Study abroad','#guide','study abroad visa universities'],['NEET and JEE','#exams','neet jee engineering medical'],['FAQ','#faq','faq questions'],['Book a consultation','#contact','enquiry contact consultation']];
 const sq=document.getElementById('sq'),sr=document.getElementById('sr');
 const gUrl=q=>'https://www.google.com/search?q='+encodeURIComponent(q+' college recommendations India');
-function runSearch(){const raw=sq.value.trim(),q=raw.toLowerCase();sr.textContent='';if(!q){sr.classList.add('hidden');return[]}
-const m=IDX.filter(x=>(x[0]+' '+x[2]).toLowerCase().includes(q)).slice(0,6);
-m.forEach(x=>{const li=document.createElement('li'),a=document.createElement('a');a.href=x[1];a.textContent=x[0];a.className='block rounded-2xl px-4 py-2.5 font-semibold text-ink hover:bg-mist';a.addEventListener('click',()=>sr.classList.add('hidden'));li.appendChild(a);sr.appendChild(li)});
-const gl=document.createElement('li'),ga=document.createElement('a');ga.href=gUrl(raw);ga.target='_blank';ga.rel='noopener noreferrer';ga.className='flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-ink hover:bg-mist'+(m.length?' mt-1 border-t border-slate-200':'');
-ga.innerHTML='<span><span class="font-semibold">Search Google for college recommendations</span><span class="block text-xs text-slate-500">Opens Google in a new tab. Your search is shared with Google only if you click.</span></span><span aria-hidden="true">↗</span>';
-gl.appendChild(ga);sr.appendChild(gl);sr.classList.remove('hidden');return m}
+/* Site search: ranks every guide, section, FAQ answer and stream page from /assets/search-index.json (built from our own content). */
+let SI=null,SIp=null,act=-1,seq=0;
+const STOP=new Set('a an the to of in on for and or is are am i me my we our you your how what when where which who why can do does should would will be it this that with about from at by get give tell show want need please'.split(' '));
+const SYN={iit:'jee advanced',iim:'cat',doctor:'neet mbbs',mbbs:'neet',lawyer:'law clat',abroad:'study abroad',overseas:'study abroad',cutoff:'cut-off',cutoffs:'cut-off',btech:'engineering jee',engineer:'engineering jee',mba:'mba cat',fee:'fees',syllabus:'pattern',date:'dates',dates:'date',result:'results',rank:'score',counselling:'counseling'};
+function loadSI(){return SIp||(SIp=fetch('/assets/search-index.json?v=d3f0e100').then(r=>r.json()).then(j=>(SI=j)).catch(()=>(SI=[])))}
+function rank(raw){
+  const toks=[...new Set(raw.toLowerCase().split(/[^a-z0-9+]+/).filter(w=>w&&!STOP.has(w)))].slice(0,6);if(!toks.length||(toks.length===1&&toks[0].length<2))return[];
+  const sets=toks.map(t=>[t].concat((SYN[t]||'').split(' ').filter(Boolean)));
+  const pool=SI.map(e=>({ty:e[0],t:e[1],sn:e[2],u:e[3],k:(e[4]||'').toLowerCase(),b:(e[5]||'').toLowerCase(),tl:e[1].toLowerCase()}));
+  IDX.forEach(x=>pool.push({ty:'On this page',t:x[0],sn:'',u:x[1],k:x[2].toLowerCase(),b:'',tl:x[0].toLowerCase()}));
+  const has=(h,w)=>w.length<3?new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(h):h.includes(w);
+  const out=[];
+  for(const e of pool){let sc=0,miss=0;
+    for(const alts of sets){let best=0;for(const w of alts){let v=0;if(has(e.tl,w))v=10;else if(has(e.k,w))v=6;else if(has(e.b,w))v=2;if(w===alts[0])v*=1.0;else v*=.7;if(v>best)best=v}
+      if(best===0)miss++;sc+=best}
+    if(miss===0||(toks.length>1&&miss<toks.length&&sc>=10)){sc=sc*(miss?.35:1)+(e.ty==='Guide'||e.ty==='Stream'?3:0)+(e.ty==='Answer'?1:0);out.push([sc,e])}}
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1]);
+}
+function hl(el,text,toks){if(!toks.length){el.textContent=text;return}const re=new RegExp('('+toks.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','ig');text.split(re).forEach((part,i)=>{if(i%2){const m=document.createElement('mark');m.className='';m.textContent=part;el.appendChild(m)}else el.appendChild(document.createTextNode(part))})}
+function addRow(e,toks){const li=document.createElement('li'),a=document.createElement('a');a.href=e.u;a.className='sr-row';a.addEventListener('click',()=>sr.classList.add('hidden'));
+  const l=document.createElement('span');l.className='min-w-0';const t=document.createElement('span');t.className='sr-t';hl(t,e.t,toks);l.appendChild(t);
+  if(e.sn){const d=document.createElement('span');d.className='sr-d';hl(d,e.sn,toks);l.appendChild(d)}
+  const tag=document.createElement('span');tag.className='sr-tag';tag.textContent=e.ty;a.appendChild(l);a.appendChild(tag);li.appendChild(a);sr.appendChild(li)}
+async function runSearch(){const raw=sq.value.trim(),my=++seq;sr.textContent='';act=-1;if(raw.length<2){sr.classList.add('hidden');return[]}
+  if(!SI)await loadSI();if(my!==seq)return[];
+  const m=rank(raw),toks=raw.toLowerCase().split(/[^a-z0-9+]+/).filter(w=>w&&!STOP.has(w));sr.textContent='';
+  if(m.length)m.forEach(e=>addRow(e,toks));
+  else{const li=document.createElement('li');li.className='sr-none';li.innerHTML='We could not find that on our site yet. <a href="#contact" style="font-weight:600;color:#EF3A42;text-decoration:underline">Ask a counsellor</a>, it is free.';li.querySelector('a').addEventListener('click',()=>sr.classList.add('hidden'));sr.appendChild(li)}
+  const gl=document.createElement('li'),ga=document.createElement('a');ga.href=gUrl(raw);ga.target='_blank';ga.rel='noopener noreferrer';ga.className='sr-row sr-g';
+  ga.innerHTML='<span>Still looking? Search Google for college recommendations. Opens a new tab; shared with Google only if you click.</span><span aria-hidden="true">↗</span>';gl.appendChild(ga);sr.appendChild(gl);sr.classList.remove('hidden');return m}
+sq.addEventListener('focus',loadSI);
 sq.addEventListener('input',runSearch);
-document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();const m=runSearch();if(m[0]){sr.classList.add('hidden');go(m[0][1].slice(1))}else if(sq.value.trim()){sr.classList.add('hidden');window.open(gUrl(sq.value.trim()),'_blank','noopener,noreferrer')}});
+sq.addEventListener('keydown',e=>{if(sr.classList.contains('hidden'))return;const rows=[...sr.querySelectorAll('.sr-row')];if(!rows.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length;rows.forEach((r,i)=>r.classList.toggle('act',i===act));rows[act].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Escape'){sr.classList.add('hidden')}});
+document.getElementById('sf').addEventListener('submit',async e=>{e.preventDefault();if(!sq.value.trim())return;await runSearch();const rows=[...sr.querySelectorAll('.sr-row')];const r=rows[act>=0?act:0];if(!r)return;
+  if(r.target==='_blank'){window.open(r.href,'_blank','noopener,noreferrer')}else{sr.classList.add('hidden');r.click()}});
 document.addEventListener('click',e=>{if(!e.target.closest('#sf')&&!e.target.closest('#sr'))sr.classList.add('hidden')});
 document.querySelectorAll('[data-remind]').forEach(b=>b.addEventListener('click',()=>{F.elements.course.value='MBA';F.elements.message.value='Please remind me about upcoming MBA entrance exam dates.';go('contact')}));
 const PK={iim:'CAT is the route into the IIMs’ full-time programmes. Many other schools also accept it.',xlri:'XLRI uses XAT. Many other institutes accept XAT scores too.',sym:'Symbiosis MBA programmes use SNAP, which has multiple test dates.',nmims:'NMIMS and many other schools accept NMAT by GMAC, which offers a flexible testing window.',aicte:'CMAT and MAT are the most common choices, sometimes with ATMA. Check each college’s accepted exams.',mh:'Maharashtra seats go through the MAH-MBA CET and CAP rounds, and CAT or CMAT scores can also be used for some seats.',abroad:'Most programmes abroad ask for GMAT or GRE. Check each university’s requirements.',unsure:'A common plan: CAT with XAT and SNAP or NMAT for top schools, or CAT or CMAT with MAT for a wider list. Book a consultation and we will tailor it.'};
