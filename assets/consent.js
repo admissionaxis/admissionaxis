@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var CONFIG = { GA4_ID: '', GTM_ID: 'GTM-KXMGH6J7', META_PIXEL_ID: '' };
+  var CONFIG = { GA4_ID: '', GTM_ID: ['GTM-KXMGH6J7', 'GTM-KLC954FZ'], META_PIXEL_ID: '' };
   var KEY = 'aa_consent_v1', MAX_AGE_MS = 365 * 24 * 3600 * 1000;
   var d = document, w = window;
   w.dataLayer = w.dataLayer || [];
@@ -37,7 +37,7 @@
     if (loaded.analytics) return; loaded.analytics = true;
     w.si = w.si || function () { (w.siq = w.siq || []).push(arguments); };   // Vercel Speed Insights
     script('/_vercel/speed-insights/script.js', function (s) { s.defer = true; });
-    if (CONFIG.GTM_ID) { w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); script('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(CONFIG.GTM_ID)); }
+    [].concat(CONFIG.GTM_ID || []).forEach(function (id) { if (!id) return; w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); script('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id)); });
     if (CONFIG.GA4_ID) { w.gtag = gtag; gtag('js', new Date()); gtag('config', CONFIG.GA4_ID, { allow_google_signals: false, allow_ad_personalization_signals: false }); script('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CONFIG.GA4_ID)); }
   }
   function loadMarketing() {
@@ -79,7 +79,7 @@
   var CATS = [
     ['essential', 'Essential', 'Needed to run the site and remember this choice. Always on. Includes the anti-spam checks on our forms.', true],
     ['functional', 'Functional', 'Remember optional preferences. We do not currently use any functional cookies or storage.', false],
-    ['analytics', 'Analytics', 'Help us understand how fast and how well the site works (Vercel Speed Insights' + (CONFIG.GA4_ID || CONFIG.GTM_ID ? ', Google Analytics / Tag Manager' : '') + '). Off unless you allow it.', false],
+    ['analytics', 'Analytics', 'Help us understand how fast and how well the site works (Vercel Speed Insights' + (CONFIG.GA4_ID || [].concat(CONFIG.GTM_ID || []).length ? ', Google Analytics / Tag Manager' : '') + '). Off unless you allow it.', false],
     ['marketing', 'Marketing', CONFIG.META_PIXEL_ID ? 'Measure our advertising (Meta Pixel). Off unless you allow it.' : 'We do not currently use marketing cookies. This switch is ready for if we ever do, and nothing is loaded without it.', false]
   ];
   var bar, ov, lastFocus;
