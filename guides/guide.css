@@ -223,3 +223,30 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 .card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 @media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(18,23,38,.35)}}
 @media(prefers-reduced-motion:reduce){.btn,.card{transition:none}.card:hover{transform:none}}
+
+/* Stream pages (/mba, /engineering, ...) */
+.sp-hero{background:linear-gradient(160deg,#121726 0%,#1B2340 100%);color:#E8ECF6;padding:8px 0 56px}
+.sp-hero-in{display:grid;gap:36px;grid-template-columns:1.1fr .9fr;align-items:start}
+@media(max-width:900px){.sp-hero-in{grid-template-columns:1fr}}
+.sp-hero h1{color:#fff;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.12;margin:18px 0 12px}
+.sp-hero .lede{color:#C9D1E4;font-size:1.08rem;max-width:34em}
+.sp-crumbs,.sp-crumbs a{color:#9AA6C4}.sp-crumbs a:hover{color:#fff}
+.sp-ic{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:27%;background:linear-gradient(180deg,#232C4D,#0D1222);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.sp-ic svg{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.sp-ic .a{stroke:#FF5E62}
+.sp-glance{display:grid;gap:10px;margin-top:26px}
+.sp-g{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 16px;background:rgba(255,255,255,.04)}
+.sp-g b{display:block;color:#fff;font-weight:600;font-size:.88rem;margin-bottom:2px}.sp-g span{color:#C9D1E4;font-size:.95rem}
+.sp-form{background:#fff;color:var(--slate);border-radius:22px;padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.sp-form h2{color:var(--navy);font-size:1.3rem;margin:0 0 4px}
+.sp-form .grid2{margin:12px 0}
+.sp-fs{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px}.sp-fs .lbl{width:100%;padding:0}
+.sp-fs label{font-size:.95rem;display:flex;gap:6px;align-items:center}
+.sp-minor{background:var(--blush);border-radius:14px;padding:12px 14px;font-size:.92rem}
+.sp-minor label,.chk{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.sp-form input[type=checkbox],.sp-form input[type=radio]{accent-color:#EF3A42;width:16px;height:16px;margin-top:2px;flex:none}
+.sp-body{padding-top:34px;padding-bottom:20px}
+.sp-sec{margin:0 0 34px}.sp-sec h2{margin-bottom:10px}
+.sp-ul{padding-left:1.2rem}.sp-ul li{margin:6px 0}
+.sp-cta{background:var(--blush);border-radius:22px;padding:26px;text-align:center;margin:10px 0 30px}
+.sp-cta .btn{display:inline-block;margin-top:6px}
+.sp-body .tblwrap td a{word-break:break-word}

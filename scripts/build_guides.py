@@ -3,8 +3,9 @@ Run from anywhere:  python3 scripts/build_guides.py
 """
 import json, os, re, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
-from guides_content import G, REVIEWED, REVIEWED_ISO
+from guides_content import G, REVIEWED, REVIEWED_ISO, table
 import privacy_content as PC
+import stream_pages as SP
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # site folder
 DOMAIN = 'https://admissionaxis.com'
@@ -254,6 +255,61 @@ def build_privacy_centre():
     open(os.path.join(ROOT, 'privacy-centre', 'index.html'), 'w', encoding='utf-8').write(out)
     return path
 
+def build_stream(pg):
+    path = '/' + pg['slug']
+    sym = re.search(r'<symbol id="i-%s"[^>]*>(.*?)</symbol>' % pg['icon'], open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S).group(1)
+    icon = '<span class="sp-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">%s</svg></span>' % sym
+    ld = [crumbs_ld([('Home', '/'), (pg['name'], path)])]
+    out = head(pg['title'], pg['desc'], path, ld).replace('content="article"', 'content="website"')
+    glance = ''.join('<div class="sp-g"><b>%s</b><span>%s</span></div>' % (a, b) for a, b in pg['glance'])
+    sections = ''
+    if pg.get('table'):
+        sections += '<section class="sp-sec" aria-labelledby="sp-t"><h2 id="sp-t">Upcoming dates</h2><div class="tblwrap">%s</div><p class="fine">Checked %s. Dates can change. Always confirm on the exam’s official website.</p></section>' % (table(*pg['table']), SP.CHECKED)
+    if pg['links']:
+        sections += '<section class="sp-sec" aria-labelledby="sp-l"><h2 id="sp-l">Official websites</h2><p>Always register and read notices on the official site. Admission Axis is not affiliated with any of these bodies.</p><div class="tblwrap">%s</div><p class="fine">Checked %s. These are links to external websites that run under their own privacy policies.</p></section>' % (table(['Name', 'Website', 'What it is for'], pg['links']), SP.CHECKED)
+    sections += '<section class="sp-sec" aria-labelledby="sp-h"><h2 id="sp-h">How Admission Axis helps</h2>%s%s<p class="note">We guide and explain. Seats, results, visas and approvals are decided only by colleges, exam bodies and governments. We never guarantee admission.</p></section>' % ('<ul class="sp-ul">%s</ul>' % ''.join('<li>%s</li>' % h for h in pg['help']), pg.get('extra', ''))
+    rel = ''.join('<a class="card" href="/guides/%s/"><b>%s</b>%s<small>Read the guide →</small></a>' % (g, BY[g]['short'], html.escape(BY[g]['title'].split(':')[0])) for g in pg['guides'] if g in BY)
+    if rel:
+        sections += '<section class="sp-sec" aria-labelledby="sp-r"><h2 id="sp-r">Related guides</h2><div class="grid">%s</div></section>' % rel
+    form = f"""<form id="spf" class="sp-form" novalidate data-service="{pg['service']}" data-edu="{pg['edu']}" data-course="{html.escape(pg['course'])}" aria-labelledby="spf-h">
+      <h2 id="spf-h">Free counselling call</h2>
+      <p class="fine">Tell us a little and we will call you. No fee is charged for this call.</p>
+      <div class="grid2">
+        <div><label class="lbl" for="sp-name">Full name *</label><input id="sp-name" name="name" class="fld" autocomplete="name" maxlength="100"><p class="err"></p></div>
+        <div><label class="lbl" for="sp-phone">Phone number *</label><input id="sp-phone" name="phone" type="tel" inputmode="tel" class="fld" autocomplete="tel" maxlength="20"><p class="err"></p></div>
+        <div class="full"><label class="lbl" for="sp-email">Email address *</label><input id="sp-email" name="email" type="email" class="fld" autocomplete="email" maxlength="120"><p class="err"></p></div>
+        <div class="full"><fieldset class="sp-fs"><legend class="lbl">I am a *</legend><label><input type="radio" name="audience" value="Student"> Student</label><label><input type="radio" name="audience" value="Parent"> Parent</label><label><input type="radio" name="audience" value="Working Professional"> Working professional</label></fieldset><p class="err"></p></div>
+        <div class="full"><fieldset class="sp-fs"><legend class="lbl">This enquiry is for someone who is *</legend><label><input type="radio" name="age_group" value="18_or_above"> 18 or above</label><label><input type="radio" name="age_group" value="under_18"> Under 18</label></fieldset><p class="err"></p></div>
+        <div id="sp-minor" class="full sp-minor" hidden><label><input type="checkbox" name="guardian"> <span><strong>I am the parent or lawful guardian</strong> of this student, and I am sending this form on their behalf. Please enter <em>your own</em> contact details above.</span></label><p class="err"></p></div>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+        <div class="full"><label class="chk"><input type="checkbox" name="consent"> <span>I agree to the processing of my personal information for education counselling and admission assistance, as described in the <a href="/privacy-policy">Privacy Policy</a>.</span></label><p class="err"></p></div>
+        <div class="full"><label class="chk"><input type="checkbox" name="marketing"> <span>I would like to receive admission updates, educational opportunities and promotional communications from Admission Axis via WhatsApp, email, SMS or telephone.</span></label></div>
+      </div>
+      <p class="fine">Used only to reply to you. Manage your data any time in the <a href="/privacy-centre">Privacy Centre</a>.</p>
+      <button type="submit" id="sp-sub" class="btn">Request a free call</button>
+      <div id="sp-st" role="status" aria-live="polite" class="pc-st"></div>
+    </form>"""
+    out += f"""<main>
+<section class="sp-hero"><div class="wrap sp-hero-in">
+  <div>
+    <nav class="crumbs sp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">{pg['name']}</span></nav>
+    {icon}
+    <h1>{pg['h1']}</h1>
+    <p class="lede">{pg['lede']}</p>
+    <div class="sp-glance">{glance}</div>
+  </div>
+  {form}
+</div></section>
+<div class="wrap sp-body">{sections}
+<section class="sp-cta"><h2>Not sure where to start?</h2><p>Message us on WhatsApp or <a href="/#contact">use the full enquiry form</a>. We reply with honest, official-source guidance.</p><a class="btn" href="{PHONE_LINK}" target="_blank" rel="noopener">Chat on WhatsApp</a></section>
+</div></main>
+<script defer src="/assets/stream-form.js?v=1"></script>
+"""
+    out += FOOT
+    os.makedirs(os.path.join(ROOT, pg['slug']), exist_ok=True)
+    open(os.path.join(ROOT, pg['slug'], 'index.html'), 'w', encoding='utf-8').write(out)
+    return path
+
 paths = []
 total = 0
 for g in G:
@@ -261,6 +317,8 @@ for g in G:
 paths.append(build_hub())
 paths.append(build_privacy_policy())
 paths.append(build_privacy_centre())
+for _pg in SP.PAGES:
+    paths.append(build_stream(_pg))
 if PC.TBC_LOG:
     print('\n%d owner-to-confirm placeholders remain in the privacy pages:' % len(PC.TBC_LOG))
     for t in PC.TBC_LOG: print(' -', t[:110])
