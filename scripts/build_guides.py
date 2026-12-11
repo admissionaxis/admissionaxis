@@ -4,6 +4,7 @@ Run from anywhere:  python3 scripts/build_guides.py
 import json, os, re, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 from guides_content import G, REVIEWED, REVIEWED_ISO, table
+import guides_more  # adds the evergreen parent guides to G
 import privacy_content as PC
 import stream_pages as SP
 
@@ -85,7 +86,7 @@ def crumbs_ld(items):
 def text_of(h):
     return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h))).strip()
 
-GUIDE_STREAM = {'MBA': 'mba', 'Engineering': 'engineering', 'Medical': 'medical', 'study-abroad': 'study-abroad', 'college-admissions': 'colleges', 'career-counselling': 'counsellors'}
+GUIDE_STREAM = {'MBA': 'mba', 'Engineering': 'engineering', 'Medical': 'medical', 'study-abroad': 'study-abroad', 'college-admissions': 'colleges', 'career-counselling': 'counsellors', 'which-stream-after-class-10': 'counsellors', 'college-selection-checklist': 'colleges', 'admission-scams-warning-signs': 'colleges', 'admission-documents-checklist': 'colleges', 'mba-vs-pgdm': 'mba', 'exam-result-stress-parents': 'counsellors'}
 
 def build_guide(g):
     path = '/guides/%s/' % g['slug']
@@ -287,6 +288,14 @@ def build_stream(pg):
     sym = re.search(r'<symbol id="i-%s"[^>]*>(.*?)</symbol>' % pg['icon'], open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S).group(1)
     icon = '<span class="sp-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">%s</svg></span>' % sym
     ld = [crumbs_ld([('Home', '/'), (pg['name'], path)])]
+    sfaq = []
+    for gs in pg['guides']:
+        if gs in BY and BY[gs]['faq'] and len(sfaq) < 4:
+            q, a = BY[gs]['faq'][0]
+            sfaq.append((q, a, gs))
+    if sfaq:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage",
+                   "mainEntity": [{"@type": "Question", "name": text_of(q), "acceptedAnswer": {"@type": "Answer", "text": text_of(a)}} for q, a, _ in sfaq]})
     out = head(pg['title'], pg['desc'], path, ld).replace('content="article"', 'content="website"')
     glance = ''.join('<div class="sp-g"><b>%s</b><span>%s</span></div>' % (a, b) for a, b in pg['glance'])
     sections = ''
@@ -295,6 +304,8 @@ def build_stream(pg):
     if pg['links']:
         sections += '<section class="sp-sec" aria-labelledby="sp-l"><h2 id="sp-l">Official websites</h2><p>Always register and read notices on the official site. Admission Axis is not affiliated with any of these bodies, and the names below are shown only so you can find the right site.</p><div class="sp-links">%s</div><p class="fine">Checked %s. These are links to external websites that run under their own privacy policies.</p></section>' % (''.join(link_card(*l) for l in pg['links']), SP.CHECKED)
     sections += '<section class="sp-sec" aria-labelledby="sp-h"><h2 id="sp-h">How Admission Axis helps</h2>%s%s<p class="note">We guide and explain. Seats, results, visas and approvals are decided only by colleges, exam bodies and governments. We never guarantee admission.</p></section>' % ('<ul class="sp-ul">%s</ul>' % ''.join('<li>%s</li>' % h for h in pg['help']), pg.get('extra', ''))
+    if sfaq:
+        sections += '<section class="sp-sec" aria-labelledby="sp-f"><h2 id="sp-f">Common questions</h2><div class="faq">%s</div></section>' % ''.join('<details><summary>%s</summary><p>%s <a href="/guides/%s/#faqs">More in the guide →</a></p></details>' % (q, a, gs) for q, a, gs in sfaq)
     rel = ''.join('<a class="card" href="/guides/%s/"><b>%s</b>%s<small>Read the guide →</small></a>' % (g, BY[g]['short'], html.escape(BY[g]['title'].split(':')[0])) for g in pg['guides'] if g in BY)
     if rel:
         sections += '<section class="sp-sec" aria-labelledby="sp-r"><h2 id="sp-r">Related guides</h2><div class="grid">%s</div></section>' % rel

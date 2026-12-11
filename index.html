@@ -890,7 +890,7 @@ const gUrl=q=>'https://www.google.com/search?q='+encodeURIComponent(q+' college 
 let SI=null,SIp=null,act=-1,seq=0;
 const STOP=new Set('a an the to of in on for and or is are am i me my we our you your how what when where which who why can do does should would will be it this that with about from at by get give tell show want need please'.split(' '));
 const SYN={iit:'jee advanced',iim:'cat',doctor:'neet mbbs',mbbs:'neet',lawyer:'law clat',abroad:'study abroad',overseas:'study abroad',cutoff:'cut-off',cutoffs:'cut-off',btech:'engineering jee',engineer:'engineering jee',mba:'mba cat',fee:'fees',syllabus:'pattern',date:'dates',dates:'date',result:'results',rank:'score',counselling:'counseling'};
-function loadSI(){return SIp||(SIp=fetch('/assets/search-index.json?v=d3f0e100').then(r=>r.json()).then(j=>(SI=j)).catch(()=>(SI=[])))}
+function loadSI(){return SIp||(SIp=fetch('/assets/search-index.json?v=b2a74c1b').then(r=>r.json()).then(j=>(SI=j)).catch(()=>(SI=[])))}
 function rank(raw){
   const toks=[...new Set(raw.toLowerCase().split(/[^a-z0-9+]+/).filter(w=>w&&!STOP.has(w)))].slice(0,6);if(!toks.length||(toks.length===1&&toks[0].length<2))return[];
   const sets=toks.map(t=>[t].concat((SYN[t]||'').split(' ').filter(Boolean)));

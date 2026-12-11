@@ -78,6 +78,7 @@ def sections():
  ['Vercel Inc.','Hosts this website and runs our enquiry form code; Speed Insights (if you allow analytics)','Technical request data, form contents while in transit, performance measurements'],
  ['Supabase','Secure database where enquiries, consent records and privacy requests are stored','Everything you submit through our forms'],
  ['Google Fonts (Google)','Delivers the website’s typefaces','Your IP address and browser details, when a page loads'],
+ ['Google Tag Manager (Google), only if you allow Analytics','Loads measurement tags that help us understand how the site is used','Your IP address, device and browser details and page views'],
  ['WhatsApp (Meta)','When you choose to message or call us on WhatsApp','What you send us, under WhatsApp’s own privacy terms'],
  ['Email provider (Resend), if enabled','Alerts our team to a new enquiry','Your enquiry details'],
  ['Cloudflare Turnstile, if enabled','Spam protection on forms','A challenge token and IP address'],
@@ -85,14 +86,14 @@ def sections():
  ['Government or law-enforcement authorities','Only when a law, court order or lawful request requires it','Only what is legally required']]) + f'''
 <p>{tbc('the actual list of service providers in use (CRM, SMS or WhatsApp business tools, payment gateway, email marketing, call recording). Add each one; this table lists only providers we know the website uses')}</p>
 <p>{tbc('whether Admission Axis ever sells or rents personal data or shares it with colleges for a fee or commission. The statement “we do not sell your personal data” may only be published once you have confirmed it is true. If colleges pay a referral fee for leads, that must be disclosed here')}</p>
-<p>Google Analytics, Google Tag Manager and Meta Pixel are not currently active on this site (see section 9).</p>'''))
+<p>Google Tag Manager is installed on this site and loads only if you allow Analytics (see section 9). Google Analytics 4 and Meta Pixel are not currently active.</p>'''))
     S.append(('Cookies and Tracking Technologies', f'''
 <p id="cookies-intro">Cookies are small files stored on your device; similar technologies include local storage and tracking scripts. You choose which optional categories we may use through the banner on your first visit, and you can change your mind at any time with <a href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a>. Nothing in the Analytics or Marketing categories loads until you allow it.</p>''' + table(['Name or tool','Provider','Category','Purpose','Retention','Status'],[
  ['aa_consent_v1 (browser local storage)','Admission Axis','Essential','Remembers your cookie choices','Up to 12 months, then we ask again','Active'],
  ['Form anti-spam checks (no cookie)','Admission Axis','Essential','Hidden field and timing check that blocks bots','Not stored on your device','Active'],
  ['Vercel Speed Insights','Vercel Inc.','Analytics','Measures page speed and web vitals. Does not use cookies. Collects page address, device type, browser and country-level location','Per Vercel’s retention settings ' + tbc('Vercel Speed Insights data retention period'),'Active only if you allow Analytics'],
  ['Google Analytics 4','Google','Analytics','Traffic measurement','—','Not in use'],
- ['Google Tag Manager','Google','Analytics / Marketing','Tag management','—','Not in use'],
+ ['Google Tag Manager (container GTM-KXMGH6J7)','Google','Analytics','Loads and manages measurement tags for this site. Collects page address, device and browser details, and a pseudonymous identifier, depending on the tags set up in the container ' + tbc('which tags are active inside the Tag Manager container, and the cookies and retention periods they set'),'Set by the tags in the container ' + tbc('retention period'),'Active only if you allow Analytics'],
  ['Meta Pixel','Meta Platforms','Marketing','Advertising measurement','—','Not in use'],
  ['Functional storage','—','Functional','No functional cookies are used today','—','Not in use']]) + '''
 <p>If we start using a tool marked “Not in use”, we will update this table first, load it only after the relevant consent, and never use it for under-18 enquiries. Under Google Consent Mode, Google tags start in a “denied” state and are updated from your choice. Our choice banner treats “Reject non-essential” and “Accept all” as equals.</p>'''))
