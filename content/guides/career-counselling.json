@@ -1,0 +1,72 @@
+{
+  "order": 130,
+  "slug": "career-counselling",
+  "kind": "topic",
+  "group": "Guides",
+  "short": "Choosing a career",
+  "title": "How to Choose a Stream and Career After Class 10 and 12",
+  "h1": "How to choose a stream and career after Class 10 and 12",
+  "desc": "A practical guide to choosing a stream after Class 10 and a course after Class 12: compare interests, aptitude, options and outcomes, and avoid common mistakes.",
+  "updated": "2026-12-08",
+  "lede": "Choosing a stream or a course is a big decision, but it is a next step, not a lifelong sentence. This guide gives a simple way to decide with clarity.",
+  "facts": [
+    {
+      "label": "Who it is for",
+      "value": "Students, parents and professionals"
+    },
+    {
+      "label": "Time needed",
+      "value": "A few focused weeks"
+    },
+    {
+      "label": "Key inputs",
+      "value": "Interests, aptitude, options, outcomes"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Start with you",
+      "body": "- **Interests:** which subjects and activities do you enjoy enough to do every day?\n- **Aptitude:** where do your marks, projects and feedback show strength?\n- **Values:** what matters most to you: stability, creativity, impact or income?"
+    },
+    {
+      "heading": "Map the options",
+      "body": "After Class 10, the main streams are Science (PCM or PCB), Commerce and Humanities, each opening different degrees. After Class 12, list the courses each stream allows, the entrance exams they need and the colleges that offer them. Talk to students currently in those courses."
+    },
+    {
+      "heading": "Check the outcomes",
+      "body": "For every option, look at the typical first job, further study, the cost of the course and the time it takes. Avoid choosing only by what friends or relatives are doing."
+    },
+    {
+      "heading": "Common mistakes",
+      "body": "- Choosing a stream only for its perceived status.\n- Ignoring the entrance exams a course requires.\n- Leaving the decision until after board results, when application windows are already open."
+    },
+    {
+      "heading": "For working professionals",
+      "body": "If you are planning a career change or further study, start with the skills you already have, the roles they transfer to, and whether you need a degree, a certification or experience. An MBA, a specialised master’s or upskilling courses each suit different goals."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it too late to change my stream after Class 11?",
+      "a": "Not always. Many students switch, but it means extra effort to catch up. Talk to your school and a counsellor early."
+    },
+    {
+      "q": "Do aptitude tests decide my career?",
+      "a": "They are one input. Combine them with your interests, marks and the realities of each career."
+    }
+  ],
+  "sources": [
+    {
+      "name": "National Career Service (Government of India)",
+      "url": "https://www.ncs.gov.in"
+    }
+  ],
+  "related": [
+    "college-admissions",
+    "mba-admissions",
+    "neet-ug",
+    "jee-main",
+    "which-stream-after-class-10",
+    "exam-result-stress-parents"
+  ]
+}

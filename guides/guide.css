@@ -300,3 +300,7 @@ footer .foot-bot{display:block;margin-top:28px;padding-top:14px;padding-bottom:1
 @media(max-width:980px){footer .wrap.foot{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 @media(max-width:520px){footer .wrap.foot{grid-template-columns:1fr}}
 .foot li{margin:0;padding:0}.foot ul{gap:2px}.foot li a{display:inline-block;padding:4px 0}
+/* CMS: counsellor cards */
+.sp-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.sp-card{background:#fff;border:1px solid #E5E9F0;border-radius:16px;padding:18px}
+.sp-card h3{margin:0 0 2px;font-size:1.05rem}.sp-role{color:#EF3A42;font-weight:600;font-size:.88rem;margin:0 0 8px}

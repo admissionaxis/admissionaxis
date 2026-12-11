@@ -1,0 +1,93 @@
+{
+  "order": 90,
+  "slug": "mht-cet",
+  "kind": "exam",
+  "group": "Engineering",
+  "short": "MHT-CET",
+  "title": "MHT-CET 2027: Dates, PCM and PCB Pattern, CAP Rounds",
+  "h1": "MHT-CET 2027: dates, PCM and PCB pattern, and CAP rounds",
+  "desc": "MHT-CET 2027: PCB on 8–13 April and PCM on 16–26 April 2027. See the pattern, marking scheme with no negative marking, and how CAP fills Maharashtra seats.",
+  "updated": "2026-12-08",
+  "lede": "MHT-CET is the Maharashtra state entrance test for engineering, pharmacy and agriculture courses. It is run by the State CET Cell.",
+  "facts": [
+    {
+      "label": "Conducted by",
+      "value": "State CET Cell, Maharashtra"
+    },
+    {
+      "label": "PCB group",
+      "value": "8–13 April 2027"
+    },
+    {
+      "label": "PCM group",
+      "value": "16–26 April 2027"
+    },
+    {
+      "label": "Duration",
+      "value": "3 hours"
+    },
+    {
+      "label": "Negative marking",
+      "value": "None"
+    },
+    {
+      "label": "Official website",
+      "value": "cetcell.mahacet.org"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What is MHT-CET?",
+      "body": "MHT-CET is taken by students seeking admission to engineering (PCM) or pharmacy and allied courses (PCB, and PCM for some) in Maharashtra. Seats are allotted through the Centralised Admission Process (CAP)."
+    },
+    {
+      "heading": "MHT-CET exam pattern",
+      "body": "| Group | Subjects | Questions | Marks |\n| --- | --- | --- | --- |\n| PCM | Physics 50, Chemistry 50 (1 mark each); Mathematics 50 (2 marks each) | 150 | 200 |\n| PCB | Physics 50, Chemistry 50, Biology 100 (1 mark each) | 200 | 200 |\n\nPhysics and Chemistry share the first 90 minutes; Mathematics or Biology gets the next 90 minutes. There is no negative marking."
+    },
+    {
+      "heading": "2027 dates",
+      "body": "| Group | First attempt | Second attempt (tentative) |\n| --- | --- | --- |\n| PCB | 8–13 April 2027 | 6–8 May 2027 |\n| PCM | 16–26 April 2027 | 10–15 May 2027 |\n\n> These dates are from the CET Cell’s tentative calendar released on 16 November 2026. Confirm on cetcell.mahacet.org."
+    },
+    {
+      "heading": "Eligibility",
+      "body": "You must have passed or be appearing for Class 12 with Physics and Chemistry, plus Mathematics for engineering or Biology for pharmacy and allied courses. Admission criteria, including minimum marks and domicile, are set in the CAP information brochure."
+    },
+    {
+      "heading": "CAP: from result to seat",
+      "body": "1. **Registration** and document upload for CAP.\n2. **Verification** of documents such as domicile, category and income certificates.\n3. **Merit lists**, provisional and final.\n4. **Option form**: list colleges and branches in order of preference.\n5. **Allotment rounds**: accept your seat or wait for a better option as the rules allow."
+    },
+    {
+      "heading": "Preparation tips",
+      "body": "- The syllabus is mainly Class 12 (with some Class 11 topics): use the State Board textbooks thoroughly.\n- Speed matters: aim to finish Physics and Chemistry well within 90 minutes.\n- No negative marking, so attempt every question."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is MHT-CET 2027?",
+      "a": "PCB is on 8–13 April 2027 and PCM on 16–26 April 2027, as per the tentative calendar."
+    },
+    {
+      "q": "Is there negative marking in MHT-CET?",
+      "a": "No."
+    },
+    {
+      "q": "Is there a second attempt in MHT-CET 2027?",
+      "a": "The tentative calendar lists a second attempt in May 2027. Check the official notice for the rules."
+    },
+    {
+      "q": "How are seats allotted after MHT-CET?",
+      "a": "Through CAP rounds run by the State CET Cell, based on your merit and option form."
+    }
+  ],
+  "sources": [
+    {
+      "name": "State CET Cell, Maharashtra",
+      "url": "https://cetcell.mahacet.org"
+    }
+  ],
+  "related": [
+    "jee-main",
+    "college-admissions",
+    "neet-ug"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "checked": "2026-12-08",
+  "exams": [
+    {
+      "name": "SNAP 2026",
+      "table_date": "13, 19 & 26 Dec",
+      "home_date": "13, 19 & 26 Dec",
+      "anchor": "snap",
+      "site_label": "snaptest.org",
+      "site_url": "https://www.snaptest.org"
+    },
+    {
+      "name": "NMAT 2026",
+      "table_date": "Testing window till 20 Dec",
+      "home_date": "Window till 20 Dec",
+      "anchor": "nmat",
+      "site_label": "mba.com/exams/nmat",
+      "site_url": "https://www.mba.com/exams/nmat"
+    },
+    {
+      "name": "XAT 2027",
+      "table_date": "Sunday, 3 Jan 2027",
+      "home_date": "Sun, 3 Jan",
+      "anchor": "xat",
+      "site_label": "xatonline.in",
+      "site_url": "https://xatonline.in"
+    },
+    {
+      "name": "CMAT 2027",
+      "table_date": "11 Feb 2027",
+      "home_date": "11 Feb",
+      "anchor": "cmat",
+      "site_label": "cmat.nta.nic.in",
+      "site_url": "https://cmat.nta.nic.in"
+    },
+    {
+      "name": "CAT 2026",
+      "table_date": "Held 29 Nov 2026",
+      "home_date": "Held 29 Nov",
+      "anchor": "cat",
+      "site_label": "iimcat.ac.in",
+      "site_url": "https://iimcat.ac.in"
+    }
+  ]
+}

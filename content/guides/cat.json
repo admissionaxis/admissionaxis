@@ -1,0 +1,103 @@
+{
+  "order": 10,
+  "slug": "cat",
+  "kind": "exam",
+  "group": "MBA",
+  "short": "CAT",
+  "title": "CAT 2026: Pattern, Eligibility, Result and What to Do Next",
+  "h1": "CAT 2026: exam pattern, eligibility, result and next steps",
+  "desc": "CAT 2026 was held on 29 November 2026. Understand the pattern, marking scheme, eligibility, result timeline, IIM shortlisting and what to do before interview calls.",
+  "updated": "2026-12-08",
+  "lede": "The Common Admission Test is the main entrance exam for the IIMs and is accepted by many other B-schools. CAT 2026 was held on 29 November 2026. This guide covers the pattern, scoring, results and the steps that matter now.",
+  "facts": [
+    {
+      "label": "Conducted by",
+      "value": "IIM Indore (for 2026)"
+    },
+    {
+      "label": "Exam date",
+      "value": "29 November 2026 (held)"
+    },
+    {
+      "label": "Mode",
+      "value": "Computer-based, 3 slots"
+    },
+    {
+      "label": "Duration",
+      "value": "120 minutes"
+    },
+    {
+      "label": "Questions",
+      "value": "68 (204 marks)"
+    },
+    {
+      "label": "Official website",
+      "value": "iimcat.ac.in"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What is CAT?",
+      "body": "CAT is a computer-based aptitude test run each year by one of the IIMs on a rotating basis. Its percentile is the first filter for admission to the IIMs’ flagship MBA and PGP programmes, and hundreds of other management institutes use the same score for shortlisting.\n\nThe test measures verbal ability, data interpretation and logical reasoning, and quantitative aptitude. A good percentile gets you shortlisted; the final offer depends on later rounds such as a written ability test (WAT), group discussion (GD) and personal interview (PI), plus your academics and work experience."
+    },
+    {
+      "heading": "CAT 2026 exam pattern",
+      "body": "| Section | Questions | Time |\n| --- | --- | --- |\n| Verbal Ability and Reading Comprehension (VARC) | 24 | 40 minutes |\n| Data Interpretation and Logical Reasoning (DILR) | 22 | 40 minutes |\n| Quantitative Ability (QA) | 22 | 40 minutes |\n| **Total** | **68** | **120 minutes** |\n\nSections appear in a fixed order and each has its own 40-minute timer, so you cannot move between sections. Questions are a mix of multiple-choice (MCQ) and type-in-the-answer (TITA).\n\n### Marking scheme\n\n- +3 for every correct answer\n- −1 for a wrong MCQ\n- No negative marking for wrong TITA answers\n- No marks for unattempted questions\n\n> The IIMs convert raw scores into scaled scores and then percentiles, so the same raw score can map to different percentiles in different slots. Use your raw score only as a rough guide."
+    },
+    {
+      "heading": "Eligibility",
+      "body": "You need a bachelor’s degree with at least 50% marks or equivalent CGPA (45% for SC, ST and PwD candidates) from a recognised university. Final-year students and candidates awaiting results can apply. There is no age limit and no limit on the number of attempts."
+    },
+    {
+      "heading": "Answer key, result and scorecard",
+      "body": "1. **Response sheet and provisional key.** After the exam, the IIMs publish each candidate’s responses and a provisional answer key on iimcat.ac.in, with a short window to raise objections for a fee.\n2. **Final key and result.** The result is expected in early January 2027. Your scorecard shows section-wise and overall scaled scores and percentiles.\n3. **Download and save.** Keep a PDF of your scorecard; colleges ask for it during applications and verification."
+    },
+    {
+      "heading": "How IIMs shortlist after CAT",
+      "body": "Each IIM publishes its own admission policy. Most use a two-step process: a **shortlist** based on minimum overall and sectional percentiles plus a composite score, and a **final selection** after WAT, GD or PI. Composite scores typically weight your CAT percentile, Class 10 and 12 marks, graduation marks, work experience and diversity factors such as gender or academic background.\n\nBecause weights differ, two candidates with the same percentile can get very different calls. Read each IIM’s policy on its own website before you decide where to apply."
+    },
+    {
+      "heading": "Colleges beyond the IIMs",
+      "body": "Many well-known institutes accept CAT, including the IITs’ management schools, FMS Delhi, MDI Gurgaon, SPJIMR, IMT and others. Most run separate applications with their own deadlines, so track them from December onwards. If your percentile is moderate, a balanced list of target and safe colleges protects you from ending the season without an offer."
+    },
+    {
+      "heading": "What to do now: WAT, GD and PI preparation",
+      "body": "- Read two quality newspapers daily and keep short notes on business, economy and policy.\n- Practise timed essays of 300–400 words on abstract and current topics.\n- Prepare clear answers about your background, academics, work experience and why you want an MBA now.\n- Take mock interviews and ask for direct feedback.\n- Keep a backup plan: XAT (3 January 2027), CMAT (11 February 2027) and MAH-MBA CET (January 2027) are still ahead."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is the CAT 2026 result?",
+      "a": "The result is expected in early January 2027 on iimcat.ac.in. Watch the official website for the exact date."
+    },
+    {
+      "q": "Is there negative marking for TITA questions in CAT?",
+      "a": "No. Wrong MCQ answers lose 1 mark, but there is no negative marking for type-in-the-answer questions."
+    },
+    {
+      "q": "Can final-year students take CAT?",
+      "a": "Yes. Students in the final year of their degree, or awaiting results, can apply, provided they meet the minimum marks requirement when they complete the degree."
+    },
+    {
+      "q": "What CAT percentile do I need for an IIM?",
+      "a": "There is no single number. Each IIM sets minimum overall and sectional percentiles and then uses a composite score that includes academics and work experience. Check each IIM’s admission policy."
+    },
+    {
+      "q": "Which colleges accept CAT apart from the IIMs?",
+      "a": "Many institutes, including IIT management schools, FMS Delhi, MDI Gurgaon, SPJIMR and IMT, accept CAT scores. Most need a separate application."
+    }
+  ],
+  "sources": [
+    {
+      "name": "CAT official website",
+      "url": "https://iimcat.ac.in"
+    }
+  ],
+  "related": [
+    "xat",
+    "snap",
+    "nmat",
+    "cmat",
+    "mba-admissions"
+  ]
+}

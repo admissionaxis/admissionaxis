@@ -1,0 +1,147 @@
+# Admission Axis content manager (Decap CMS). Open https://admissionaxis.com/admin
+# Changes are saved to GitHub as a draft pull request ("editorial workflow"); nothing goes live
+# until a reviewer merges it, then Vercel rebuilds the site automatically.
+backend:
+  name: github
+  repo: admissionaxis/admissionaxis
+  branch: main
+  base_url: https://admissionaxis.com
+  auth_endpoint: api/auth
+publish_mode: editorial_workflow
+media_folder: assets/uploads
+public_folder: /assets/uploads
+site_url: https://admissionaxis.com
+display_url: https://admissionaxis.com
+locale: en
+collections:
+  - name: guides
+    label: Guides and FAQs
+    label_singular: Guide
+    folder: content/guides
+    extension: json
+    format: json
+    create: true
+    delete: false
+    identifier_field: slug
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [order, title, updated]
+    description: >
+      Each guide is a page at /guides/<slug>/. Text boxes accept simple Markdown:
+      **bold**, *italic*, [link text](https://example.com), "- " for bullets, "1. " for numbered steps,
+      "> " for a highlighted note, "### " for a sub-heading, and "| a | b |" rows for tables.
+      Raw HTML is not allowed. Always confirm facts on the official website and update the date.
+    fields:
+      - {label: "Order on the Guides page", name: order, widget: number, value_type: int, min: 1, hint: "Lower numbers appear first. Use 10, 20, 30 so you can insert in between."}
+      - {label: "Address (slug)", name: slug, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Lowercase letters, numbers and hyphens only"], hint: "The web address ends with /guides/<this>/. Do not change it for a live guide, links and Google rankings will break."}
+      - {label: "Type", name: kind, widget: select, options: [{label: "Exam guide", value: exam}, {label: "Topic guide", value: topic}]}
+      - {label: "Group", name: group, widget: select, options: [MBA, Engineering, Medical, Guides]}
+      - {label: "Short name", name: short, widget: string, hint: "Shown on cards and breadcrumbs, e.g. CAT"}
+      - {label: "Browser title (SEO)", name: title, widget: string, hint: "About 50 to 60 characters, ending with | Admission Axis"}
+      - {label: "Page heading (H1)", name: h1, widget: string}
+      - {label: "Search description (SEO)", name: desc, widget: text, hint: "About 150 characters. Shown by Google under the title."}
+      - {label: "Last reviewed on", name: updated, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true, hint: "Set to today whenever you re-check facts against official sources."}
+      - {label: "Introduction", name: lede, widget: text, hint: "One or two sentences under the heading."}
+      - label: "Key facts"
+        name: facts
+        widget: list
+        summary: "{{fields.label}}: {{fields.value}}"
+        fields:
+          - {label: Label, name: label, widget: string}
+          - {label: Value, name: value, widget: string}
+      - label: "Sections"
+        name: sections
+        widget: list
+        summary: "{{fields.heading}}"
+        fields:
+          - {label: Heading, name: heading, widget: string}
+          - {label: "Text (Markdown)", name: body, widget: text}
+      - label: "FAQs"
+        name: faq
+        widget: list
+        summary: "{{fields.q}}"
+        fields:
+          - {label: Question, name: q, widget: string}
+          - {label: "Answer (one paragraph)", name: a, widget: text}
+      - label: "Official sources"
+        name: sources
+        widget: list
+        summary: "{{fields.name}}"
+        fields:
+          - {label: Name, name: name, widget: string}
+          - {label: "Website", name: url, widget: string, pattern: ['^https://', "Must start with https://"]}
+      - {label: "Related guides", name: related, widget: relation, collection: guides, search_fields: [title, short], value_field: slug, display_fields: [short], multiple: true, required: false}
+
+  - name: settings
+    label: Dates, people and home page
+    files:
+      - name: exam_dates
+        label: "Exam dates (deadlines page and home page card)"
+        file: content/exam-dates.json
+        format: json
+        description: "These dates appear on the Deadlines page and the Upcoming exams card on the home page. Always confirm on each exam's official website and update the checked date."
+        fields:
+          - {label: "Dates checked on", name: checked, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true}
+          - label: Exams
+            name: exams
+            widget: list
+            summary: "{{fields.name}}: {{fields.table_date}}"
+            fields:
+              - {label: "Exam name", name: name, widget: string, hint: "e.g. CAT 2026"}
+              - {label: "Date, long form (Deadlines page)", name: table_date, widget: string, hint: "e.g. Sunday, 3 Jan 2027"}
+              - {label: "Date, short form (home page card)", name: home_date, widget: string, hint: "e.g. Sun, 3 Jan"}
+              - {label: "Card link on home page", name: anchor, widget: select, required: false, options: [{label: "None (links to Deadlines page)", value: ""}, {label: CAT, value: cat}, {label: XAT, value: xat}, {label: SNAP, value: snap}, {label: NMAT, value: nmat}, {label: CMAT, value: cmat}, {label: MAT, value: mat}, {label: ATMA, value: atma}, {label: MAH-MBA CET, value: mahcet}]}
+              - {label: "Official website, shown as", name: site_label, widget: string, hint: "e.g. iimcat.ac.in"}
+              - {label: "Official website address", name: site_url, widget: string, pattern: ['^https://', "Must start with https://"]}
+      - name: counsellors
+        label: "Counsellor profiles (Counsellors page)"
+        file: content/counsellors.json
+        format: json
+        description: "Add a profile only for a real counsellor who has agreed to be listed. A profile is shown on the site only when 'Confirmed' is ticked. Do not claim qualifications you cannot show on request."
+        fields:
+          - label: Counsellors
+            name: counsellors
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - {label: Name, name: name, widget: string}
+              - {label: "Role", name: role, widget: string, required: false, hint: "e.g. Senior counsellor"}
+              - {label: "Qualifications", name: qualifications, widget: string, required: false}
+              - {label: "Short bio", name: bio, widget: text, required: false}
+              - {label: "Confirmed: this person agreed to be listed and the details are accurate", name: confirmed, widget: boolean, default: false}
+      - name: reviews
+        label: "Parent and student reviews (home page)"
+        file: content/reviews.json
+        format: json
+        description: "Add only real feedback. You must have the person's written permission (a WhatsApp or email message is fine) before you tick the box. Entries without it are never shown."
+        fields:
+          - label: Reviews
+            name: reviews
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - {label: "Name (as they agreed to be shown)", name: name, widget: string}
+              - {label: "Relation", name: relation, widget: string, required: false, hint: "e.g. Parent, Student"}
+              - {label: City, name: city, widget: string, required: false}
+              - {label: "Exam or course", name: exam, widget: string, required: false}
+              - {label: "Their words (do not edit or exaggerate)", name: quote, widget: text}
+              - {label: "I have written permission to publish this", name: permission, widget: boolean, default: false}
+      - name: home
+        label: "Home page text"
+        file: content/home.json
+        format: json
+        description: "Plain text only. Keep headings short."
+        fields:
+          - {label: "Hero badge (small pill above the heading)", name: hero_badge, widget: string}
+          - {label: "Hero sub-heading", name: hero_subtitle, widget: text}
+          - {label: "'What we do' small label", name: services_eyebrow, widget: string}
+          - {label: "'What we do' heading", name: services_heading, widget: string}
+          - {label: "Service 1 title", name: service1_title, widget: string}
+          - {label: "Service 1 text", name: service1_text, widget: text}
+          - {label: "Service 1 link text", name: service1_link, widget: string}
+          - {label: "Service 2 title", name: service2_title, widget: string}
+          - {label: "Service 2 text", name: service2_text, widget: text}
+          - {label: "Service 2 link text", name: service2_link, widget: string}
+          - {label: "Help section heading", name: help_heading, widget: string}

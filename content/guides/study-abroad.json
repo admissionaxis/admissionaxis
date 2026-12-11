@@ -1,0 +1,64 @@
+{
+  "order": 140,
+  "slug": "study-abroad",
+  "kind": "topic",
+  "group": "Guides",
+  "short": "Study abroad",
+  "title": "Study Abroad: How to Shortlist Countries and Universities",
+  "h1": "Study abroad: how to shortlist countries and universities",
+  "desc": "A step-by-step guide to studying abroad: choosing a country, shortlisting universities, tests such as IELTS, GRE and GMAT, applications, funding and visas.",
+  "updated": "2026-12-08",
+  "lede": "Choosing where to study abroad depends on your course, marks, budget, test scores and intake, not on what is popular this year. Use this process to build a sound shortlist.",
+  "facts": [
+    {
+      "label": "Common tests",
+      "value": "IELTS, TOEFL, PTE, GRE, GMAT, SAT"
+    },
+    {
+      "label": "Main intakes",
+      "value": "Autumn and spring"
+    },
+    {
+      "label": "Start planning",
+      "value": "12–18 months ahead"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Step-by-step process",
+      "body": "1. **Define the course** and the career it should lead to.\n2. **Set a budget** for tuition and living costs, and decide how you will fund it.\n3. **Choose countries** by course strength, cost, work rights after study and visa rules.\n4. **Shortlist universities** in three bands: ambitious, target and safe.\n5. **Take the tests** your universities require: English language tests and, for some courses, GRE, GMAT or SAT.\n6. **Apply** with a strong statement of purpose, recommendations and a CV.\n7. **Visa and travel**: follow the official immigration website of your chosen country."
+    },
+    {
+      "heading": "Check everything on official sources",
+      "body": "Entry requirements, deadlines, fees and visa rules change often. Always verify on the university’s own website and the country’s official immigration website before you apply or pay."
+    },
+    {
+      "heading": "Funding",
+      "body": "Look for university scholarships, government scholarships and education loans. Read eligibility and repayment terms carefully, and plan for living costs, not just tuition."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When should I start planning to study abroad?",
+      "a": "Ideally 12 to 18 months before your intended intake, to leave time for tests, applications and visas."
+    },
+    {
+      "q": "Do I need the GRE or GMAT?",
+      "a": "It depends on the course and university. Many master’s programmes need them; some waive them. Check each university’s requirements."
+    }
+  ],
+  "sources": [
+    {
+      "name": "GMAC (GMAT)",
+      "url": "https://www.mba.com"
+    },
+    {
+      "name": "ETS (GRE and TOEFL)",
+      "url": "https://www.ets.org"
+    }
+  ],
+  "related": [
+    "mba-admissions",
+    "career-counselling"
+  ]
+}

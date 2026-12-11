@@ -1,0 +1,84 @@
+{
+  "order": 190,
+  "slug": "mba-vs-pgdm",
+  "kind": "topic",
+  "group": "Guides",
+  "short": "MBA vs PGDM",
+  "title": "MBA vs PGDM: What Is the Difference and Which Should You Choose?",
+  "h1": "MBA vs PGDM: what is the difference and which should you choose?",
+  "desc": "MBA and PGDM are both management programmes in India. Learn how they differ in recognition and structure, what matters more than the name, and how to choose.",
+  "updated": "2026-12-08",
+  "lede": "Applicants often ask whether an MBA is better than a PGDM. The honest answer is that the label matters less than the institute’s approval, teaching quality and outcomes. Here is how they differ.",
+  "facts": [
+    {
+      "label": "MBA",
+      "value": "A degree, awarded by a university or its affiliated college"
+    },
+    {
+      "label": "PGDM",
+      "value": "A postgraduate diploma, awarded by an autonomous institute"
+    },
+    {
+      "label": "Typical duration",
+      "value": "Two years for both"
+    },
+    {
+      "label": "Check",
+      "value": "AICTE approval and equivalence if you need it"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The basic difference",
+      "body": "An **MBA** is a degree awarded by a university or one of its affiliated colleges, so it follows the university’s syllabus. A **PGDM** is a postgraduate diploma awarded by an autonomous institute, which can update its curriculum quickly. Many well-known institutes award a PGDM, and many universities award an MBA."
+    },
+    {
+      "heading": "What matters more than the name",
+      "body": "- **Approval:** check that the programme is approved by AICTE, or recognised by the relevant authority.\n- **Faculty and curriculum:** look at who teaches and what is covered.\n- **Placements:** ask for median salaries and the number of students placed, not only the highest package.\n- **Alumni and industry links:** speak to recent graduates.\n- **Total cost:** compare fees against realistic outcomes."
+    },
+    {
+      "heading": "When the label can matter",
+      "body": "If you plan to apply for some government jobs, a PhD or a teaching post, check whether a PGDM is accepted as equivalent to an MBA for that purpose. The Association of Indian Universities (AIU) handles equivalence, and each employer or university sets its own rule. Ask before you decide."
+    },
+    {
+      "heading": "How to apply",
+      "body": "Most good programmes use a national or state entrance such as CAT, XAT, SNAP, NMAT or CMAT, followed by a group discussion or interview. Read our guides for each exam and shortlist institutes that match your score and your goals."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a PGDM valid for government jobs and PhD?",
+      "a": "It depends on the recruiting body or university. Many accept an approved PGDM as equivalent to an MBA, but you should check the exact rule before you apply."
+    },
+    {
+      "q": "Is an MBA better than a PGDM?",
+      "a": "Not by default. The institute’s approval, teaching and placement record matter more than the name of the qualification."
+    },
+    {
+      "q": "Do both need an entrance exam?",
+      "a": "Most good programmes in both categories use an entrance exam such as CAT, XAT, SNAP, NMAT or CMAT, followed by a group discussion or interview."
+    },
+    {
+      "q": "How do I check AICTE approval?",
+      "a": "Search for the institute on the AICTE website and confirm that the specific programme is listed."
+    }
+  ],
+  "sources": [
+    {
+      "name": "AICTE",
+      "url": "https://www.aicte-india.org"
+    },
+    {
+      "name": "Association of Indian Universities",
+      "url": "https://aiu.ac.in"
+    }
+  ],
+  "related": [
+    "cat",
+    "xat",
+    "snap",
+    "nmat",
+    "cmat",
+    "mba-admissions"
+  ]
+}

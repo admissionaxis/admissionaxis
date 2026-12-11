@@ -1,0 +1,94 @@
+{
+  "order": 30,
+  "slug": "snap",
+  "kind": "exam",
+  "group": "MBA",
+  "short": "SNAP",
+  "title": "SNAP 2026: Test Dates, Pattern, Attempts and GE-PIWAT",
+  "h1": "SNAP 2026: dates, pattern, attempts and the GE-PIWAT round",
+  "desc": "SNAP 2026 runs on 13, 19 and 26 December 2026. Learn the 60-question pattern, how multiple attempts work, the result date and how Symbiosis selects students.",
+  "updated": "2026-12-08",
+  "lede": "The Symbiosis National Aptitude Test is the entrance exam for MBA programmes at Symbiosis International University’s institutes, including SIBM Pune, SCMHRD and SIIB.",
+  "facts": [
+    {
+      "label": "Conducted by",
+      "value": "Symbiosis International University"
+    },
+    {
+      "label": "Test dates",
+      "value": "13, 19 and 26 December 2026"
+    },
+    {
+      "label": "Duration",
+      "value": "60 minutes"
+    },
+    {
+      "label": "Questions",
+      "value": "60"
+    },
+    {
+      "label": "Attempts",
+      "value": "Up to 3, best score counts"
+    },
+    {
+      "label": "Official website",
+      "value": "snaptest.org"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What is SNAP?",
+      "body": "SNAP is a short, fast-paced online test. After the result, each Symbiosis institute shortlists candidates for its own Group Exercise, Personal Interaction and Written Ability Test (GE-PIWAT)."
+    },
+    {
+      "heading": "SNAP 2026 exam pattern",
+      "body": "SNAP has 60 questions in 60 minutes, covering English, analytical and logical reasoning, and quantitative ability with data interpretation. There are no sectional time limits.\n\n- +1 for each correct answer\n- −0.25 for each wrong answer\n\n> Check the 2026 information bulletin on snaptest.org for the exact section split and any changes this year."
+    },
+    {
+      "heading": "How multiple attempts work",
+      "body": "You can register for one, two or all three test dates. If you take more than one, Symbiosis uses your best score for the final percentile. A second attempt is useful if the first did not go well, but each one costs a separate fee."
+    },
+    {
+      "heading": "Eligibility",
+      "body": "You need a bachelor’s degree with at least 50% marks (45% for SC and ST candidates) from a recognised university. Final-year students can apply."
+    },
+    {
+      "heading": "Result and GE-PIWAT",
+      "body": "1. **Result.** The SNAP 2026 result is expected on 12 January 2027 on snaptest.org.\n2. **Register for programmes.** Register separately for each Symbiosis programme you want, before the deadline.\n3. **GE-PIWAT.** Shortlisted candidates attend a group exercise, an interview and a written test. Your final score combines SNAP, GE-PIWAT and your profile."
+    },
+    {
+      "heading": "Preparation tips",
+      "body": "- Speed matters more than depth: aim to attempt most questions with good accuracy.\n- Practise 60-minute mocks to build pacing.\n- Brush up on vocabulary, grammar and quick arithmetic.\n- Shortlist Symbiosis programmes early by specialisation, fees and placement record."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many times can I take SNAP 2026?",
+      "a": "Up to three times, on 13, 19 and 26 December 2026. Your best score is used."
+    },
+    {
+      "q": "When is the SNAP 2026 result?",
+      "a": "The result is expected on 12 January 2027 on snaptest.org."
+    },
+    {
+      "q": "Is there negative marking in SNAP?",
+      "a": "Yes. Each wrong answer loses 0.25 marks."
+    },
+    {
+      "q": "What is GE-PIWAT?",
+      "a": "It is Symbiosis’s selection round after SNAP: a Group Exercise, a Personal Interaction and a Written Ability Test, run separately by each institute."
+    }
+  ],
+  "sources": [
+    {
+      "name": "SNAP official website",
+      "url": "https://snaptest.org"
+    }
+  ],
+  "related": [
+    "cat",
+    "nmat",
+    "xat",
+    "mba-admissions"
+  ]
+}

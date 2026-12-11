@@ -1,0 +1,82 @@
+{
+  "order": 150,
+  "slug": "which-stream-after-class-10",
+  "kind": "topic",
+  "group": "Guides",
+  "short": "Stream after Class 10",
+  "title": "Which Stream After Class 10? Science, Commerce or Arts",
+  "h1": "Which stream after Class 10? Science, commerce or arts",
+  "desc": "A calm guide for students and parents to choose between science, commerce and arts after Class 10: what each stream keeps open, common mistakes and questions to ask.",
+  "updated": "2026-12-08",
+  "lede": "The stream you choose in Class 11 shapes which entrance exams you can write later. It does not decide your whole life, but a few doors do close if you choose without information. This guide helps you decide with facts, not pressure.",
+  "facts": [
+    {
+      "label": "Decision point",
+      "value": "End of Class 10"
+    },
+    {
+      "label": "Main streams",
+      "value": "Science, Commerce, Arts / Humanities"
+    },
+    {
+      "label": "Open to any stream",
+      "value": "Law (CLAT), civil services after graduation, design, journalism"
+    },
+    {
+      "label": "Needs Physics, Chemistry, Biology",
+      "value": "NEET (medical)"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Decide with three questions",
+      "body": "1. **What do you enjoy?** Look at the subjects you read without being told to, not only the ones with high marks.\n2. **What are you good at?** Compare your Class 9 and 10 marks by subject. Maths and Science marks matter most if you are leaning towards Science.\n3. **What do you want to keep open?** Write down two or three careers you might like and check what each one needs after Class 12."
+    },
+    {
+      "heading": "What each stream keeps open",
+      "body": "- **Science (PCM):** engineering and architecture entrances such as JEE Main, plus pure sciences, data and computing courses.\n- **Science (PCB):** medical entrance through NEET, and biology and life-science degrees.\n- **Commerce:** B.Com, BBA, economics, chartered accountancy and company secretary routes, and many management degrees.\n- **Arts / Humanities:** law, psychology, journalism, design, languages, social sciences and, after graduation, civil services.\n\n> Rules differ by board and state. Confirm the exact eligibility for any exam you are aiming at on its official website."
+    },
+    {
+      "heading": "Common mistakes to avoid",
+      "body": "- Choosing Science only because friends or relatives did, without checking if you enjoy Physics and Maths.\n- Treating Commerce or Arts as a “second choice”. Each leads to strong careers when chosen deliberately.\n- Deciding from a single result. Look at your interests and your marks over a longer period.\n- Ignoring the daily workload. Science with coaching can mean long hours, so plan for it honestly."
+    },
+    {
+      "heading": "Questions to ask before you finalise",
+      "body": "- Which Class 12 subjects do the courses I like require?\n- Can I change stream later? Ask the school, since rules and seats differ.\n- What will this stream mean for my daily schedule and my family’s budget?\n- Who can give me an unbiased view? A school counsellor or a career counsellor can help."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I change my stream after starting Class 11?",
+      "a": "It depends on the board and the school. Some schools allow a change within the first weeks, others do not. Ask your school before you choose, not after."
+    },
+    {
+      "q": "Can I study engineering after Commerce or Arts?",
+      "a": "Most engineering courses need Physics and Maths in Class 12, so these streams usually do not lead there directly. Check the eligibility of the exact course you want."
+    },
+    {
+      "q": "Can I become a doctor without Biology?",
+      "a": "NEET for MBBS requires Physics, Chemistry and Biology or Biotechnology in Classes 11 and 12, so Biology is needed."
+    },
+    {
+      "q": "Is Science the best stream?",
+      "a": "No. The best stream is the one that fits your interests and strengths, and keeps your preferred careers open."
+    }
+  ],
+  "sources": [
+    {
+      "name": "CBSE",
+      "url": "https://www.cbse.gov.in"
+    },
+    {
+      "name": "NTA (NEET, JEE Main, CUET)",
+      "url": "https://nta.ac.in"
+    }
+  ],
+  "related": [
+    "career-counselling",
+    "college-admissions",
+    "neet-ug",
+    "jee-main"
+  ]
+}

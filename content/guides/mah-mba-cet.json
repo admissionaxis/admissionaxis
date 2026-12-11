@@ -1,0 +1,94 @@
+{
+  "order": 60,
+  "slug": "mah-mba-cet",
+  "kind": "exam",
+  "group": "MBA",
+  "short": "MAH-MBA CET",
+  "title": "MAH-MBA/MMS CET 2027: Dates, Two Attempts, Pattern and CAP",
+  "h1": "MAH-MBA/MMS CET 2027: dates, two attempts, pattern and CAP",
+  "desc": "MAH-MBA CET 2027 attempts are on 28–30 January and 1–3 April 2027. Learn how the two attempts work, the pattern, and how CAP rounds fill Maharashtra MBA seats.",
+  "updated": "2026-12-08",
+  "lede": "MAH-MBA/MMS CET is run by the Maharashtra State CET Cell for admission to MBA and MMS colleges in Maharashtra, including well-known institutes in Mumbai and Pune.",
+  "facts": [
+    {
+      "label": "Conducted by",
+      "value": "State CET Cell, Maharashtra"
+    },
+    {
+      "label": "Attempt 1",
+      "value": "28–30 January 2027"
+    },
+    {
+      "label": "Attempt 2",
+      "value": "1–3 April 2027"
+    },
+    {
+      "label": "Negative marking",
+      "value": "None"
+    },
+    {
+      "label": "Admission route",
+      "value": "CAP rounds"
+    },
+    {
+      "label": "Official website",
+      "value": "cetcell.mahacet.org"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What is MAH-MBA CET?",
+      "body": "MAH-MBA/MMS CET is the state entrance exam for management programmes in Maharashtra. Seats at government, aided and private colleges are allotted through the Centralised Admission Process (CAP), based on your CET percentile and preferences."
+    },
+    {
+      "heading": "2027 dates and the two attempts",
+      "body": "The CET Cell’s tentative calendar for 2027-28 lists two attempts: 28–30 January 2027 and 1–3 April 2027. Reports say the higher percentile of the two will be used for CAP merit lists. Registration dates were not yet announced at the time of writing.\n\n> Check cetcell.mahacet.org for registration dates, the final schedule and the attempt rules."
+    },
+    {
+      "heading": "Exam pattern",
+      "body": "The test covers logical reasoning, abstract reasoning, quantitative aptitude, and verbal ability and reading comprehension. Earlier editions had 200 questions in 150 minutes with no negative marking. Education news sites report that the 2027 pattern has been revised to fewer questions in a shorter time, so wait for the official notice before you plan your pacing."
+    },
+    {
+      "heading": "Eligibility",
+      "body": "You need a bachelor’s degree of at least three years with at least 50% marks (45% for reserved categories of Maharashtra state candidates). Final-year students can apply. Domicile affects which seats you can claim, so keep your domicile certificate ready."
+    },
+    {
+      "heading": "CAP: how seats are allotted",
+      "body": "1. **Register for CAP** after the result and upload documents.\n2. **Document verification** online or at a facilitation centre.\n3. **Provisional and final merit lists** are published.\n4. **Option form**: list colleges in your order of preference. Order matters.\n5. **Allotment rounds**: accept, report and pay fees, or try for a better seat in the next round as the rules allow."
+    },
+    {
+      "heading": "Tips",
+      "body": "- Reasoning carries the most weight in this exam; practise speed and accuracy.\n- There is no negative marking, so attempt every question.\n- Research colleges by fees and placements before filling your option form."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is MAH-MBA CET 2027?",
+      "a": "The tentative dates are 28–30 January 2027 for the first attempt and 1–3 April 2027 for the second."
+    },
+    {
+      "q": "Is there negative marking in MAH-MBA CET?",
+      "a": "No."
+    },
+    {
+      "q": "Which score is used if I take both attempts?",
+      "a": "Reports say the higher percentile will be used for CAP. Confirm this in the official notice."
+    },
+    {
+      "q": "Do I need a Maharashtra domicile?",
+      "a": "Not to take the exam, but domicile decides which seat categories you can claim during CAP."
+    }
+  ],
+  "sources": [
+    {
+      "name": "State CET Cell, Maharashtra",
+      "url": "https://cetcell.mahacet.org"
+    }
+  ],
+  "related": [
+    "cmat",
+    "cat",
+    "mba-admissions",
+    "college-admissions"
+  ]
+}
