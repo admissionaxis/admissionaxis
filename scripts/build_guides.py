@@ -61,11 +61,16 @@ def head(title, desc, path, extra_ld, robots=None):
 </div></header>
 '''
 
-STREAM_LINKS = ' · '.join('<a href="/%s">%s</a>' % (x['slug'], x['name']) for x in SP.PAGES)
-FOOT = f'''<footer><div class="wrap">
-  <p>© 2026 Admission Axis. Your Future. Your Direction.<br>Admission decisions are made only by institutes and official counselling authorities.</p>
-  <p><strong class="foot-ex">Explore</strong>{STREAM_LINKS}<br><a href="/guides/">All guides</a> · <a href="/#contact">Contact Us</a><br><a href="/privacy-policy">Privacy Policy</a> · <a href="/privacy-centre">Privacy Centre</a> · <a href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a><br>+91 91851 59516 · contact.admissionaxis@gmail.com</p>
-</div></footer>
+STREAM_LI = ''.join('<li><a href="/%s">%s</a></li>' % (x['slug'], x['name']) for x in SP.PAGES)
+FOOT = f'''<footer><div class="wrap foot">
+  <div class="foot-brand"><p class="foot-name">Admission Axis</p><p>Your Future. Your Direction.</p><p class="foot-fine">Admission decisions are made only by institutes and official counselling authorities.</p></div>
+  <div><p class="foot-h">Streams</p><ul class="foot-2">{STREAM_LI}</ul></div>
+  <div><p class="foot-h">Resources</p><ul><li><a href="/guides/">All guides</a></li><li><a href="/#contact">Contact Us</a></li></ul></div>
+  <div><p class="foot-h">Legal</p><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/privacy-centre">Privacy Centre</a></li><li><a href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a></li></ul></div>
+  <div><p class="foot-h">Contact</p><ul><li><a href="tel:+919185159516">+91 91851 59516</a></li><li><a href="mailto:contact.admissionaxis@gmail.com">contact.admissionaxis@gmail.com</a></li></ul></div>
+</div>
+<div class="wrap foot-bot"><span>© 2026 Admission Axis. All rights reserved.</span></div>
+</footer>
 </body>
 </html>
 '''
@@ -329,6 +334,7 @@ def build_stream(pg):
 <div class="wrap sp-body">{sections}
 <section class="sp-cta"><h2>Not sure where to start?</h2><p>Message us on WhatsApp or <a href="/#contact">use the full enquiry form</a>. We reply with honest, official-source guidance.</p><a class="btn" href="{PHONE_LINK}" target="_blank" rel="noopener">Chat on WhatsApp</a></section>
 </div></main>
+<script defer src="/assets/thanks.js?v={ver('assets/thanks.js')}"></script>
 <script defer src="/assets/stream-form.js?v={ver('assets/stream-form.js')}"></script>
 """
     out += FOOT

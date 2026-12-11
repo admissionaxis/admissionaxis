@@ -43,6 +43,7 @@
         if (r.ok) {
           F.reset(); MB.hidden = true;
           status('good', '<strong>Thank you. Our team will reach out to you shortly.</strong> ' + (minor ? 'We will call you, the parent or guardian, first.' : 'A counsellor will contact you by phone, WhatsApp or email.'));
+          window.AAThanks && AAThanks.show(minor);
           window.AAConsent && AAConsent.track && AAConsent.track('generate_lead', { service: d.service });
         } else if (r.status === 429) status('bad', 'Too many requests. Please try again in a little while.');
         else if (r.status === 400) status('bad', 'Please check the form and try again.');
