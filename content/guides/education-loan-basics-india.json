@@ -1,0 +1,89 @@
+{
+  "order": 210,
+  "slug": "education-loan-basics-india",
+  "short": "Education loans",
+  "title": "Education Loans in India: What Parents Should Know | Admission Axis",
+  "h1": "Education loans in India: what parents should know before borrowing",
+  "desc": "How education loans work in India, what lenders usually ask for, the questions to ask before you sign and the warning signs of loan scams.",
+  "lede": "An education loan can make a good course affordable, but it is a long commitment. This guide explains the basics in plain language so you can compare offers calmly and avoid costly surprises. It is general information, not financial advice.",
+  "facts": [
+    {
+      "label": "Who lends",
+      "value": "Banks and other regulated lenders"
+    },
+    {
+      "label": "Official portal",
+      "value": "Vidya Lakshmi (vidyalakshmi.co.in)"
+    },
+    {
+      "label": "Usually needed",
+      "value": "Admission proof, fee details, KYC, co-applicant income"
+    },
+    {
+      "label": "Key point",
+      "value": "Terms differ by lender: compare in writing"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "How an education loan works",
+      "body": "A lender pays, or lends you money for, course fees and some related costs. You repay later, usually in monthly instalments that begin after the course ends and a grace period that the lender sets.\n\nInterest is often charged while you are still studying. Some lenders let you pay it during the course; others add it to the loan, so the amount you owe grows. Always ask which applies to your loan.\n\nTerms such as the interest rate, the grace period, fees and repayment length are set by each lender and can change. Treat any number you hear from a friend or an agent as a rough guide only."
+    },
+    {
+      "heading": "Where to apply and compare",
+      "body": "- **Banks directly.** Visit or apply online with the banks you already deal with, and ask each for a written offer.\n- **The Vidya Lakshmi portal.** This is a government portal where students can see education loan schemes of participating banks and send one application form to several of them. Use only the official address, vidyalakshmi.co.in.\n- **Your college.** Some colleges have tie-ups with banks. A tie-up can speed things up, but you should still compare it with other offers."
+    },
+    {
+      "heading": "What lenders usually ask for",
+      "body": "Lists differ by lender, so ask for the checklist in writing. Commonly needed:\n\n- Admission letter or offer from the college, and the fee structure.\n- Identity and address proof for the student and the parent or guardian who will be the co-applicant.\n- The student's marksheets and entrance exam scorecard.\n- Income documents of the co-applicant, such as salary slips or tax returns.\n- Collateral papers, if the lender asks for security. Whether collateral is needed depends on the loan amount and the lender."
+    },
+    {
+      "heading": "Questions to ask before you sign",
+      "body": "- Is the interest rate fixed or floating, and what exactly will I pay in the first year?\n- Is interest charged during the course, and do I pay it or does it add to the loan?\n- How long is the grace period after the course, and when does the first instalment fall due?\n- What are the processing fee, insurance charge and any other fees?\n- Can I repay early, and is there a penalty?\n- What does the loan cover: tuition only, or also hostel, books and a laptop?\n- What happens if a payment is missed?\n\n> Get every answer in writing and read the sanction letter fully before you sign."
+    },
+    {
+      "heading": "Warning signs of loan scams",
+      "body": "- Anyone who asks you for money upfront to \"guarantee\" a loan.\n- Requests for your OTP, bank password or card PIN. A genuine lender never needs these to process an application.\n- Loans offered by an unknown app or social media account, or by someone who will not give a written offer on the lender's letterhead.\n- Pressure to decide today.\n\nIf in doubt, call the bank on the number printed on its official website. Our guide on [admission scams](/guides/admission-scams-warning-signs/) lists more warning signs."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need collateral for an education loan?",
+      "a": "It depends on the loan amount and the lender. Ask each lender for its rule in writing, and do not assume that one bank's answer applies to another."
+    },
+    {
+      "q": "Can I apply before my admission is confirmed?",
+      "a": "Most lenders ask for proof of admission before they release money. Some will give an in-principle approval earlier. Ask the lender what it accepts."
+    },
+    {
+      "q": "Is there a tax benefit on education loan interest?",
+      "a": "In India, interest paid on an education loan may qualify for a deduction under Section 80E of the Income Tax Act, subject to its conditions. Check the current rules on the Income Tax Department website or with a tax professional."
+    },
+    {
+      "q": "Does the loan cover living costs?",
+      "a": "Some lenders include hostel, books and equipment along with tuition, and some do not. Ask what is covered and whether there is a limit."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Vidya Lakshmi education loan portal",
+      "url": "https://www.vidyalakshmi.co.in"
+    },
+    {
+      "name": "Reserve Bank of India",
+      "url": "https://www.rbi.org.in"
+    },
+    {
+      "name": "Income Tax Department",
+      "url": "https://www.incometax.gov.in"
+    }
+  ],
+  "related": [
+    "admission-scams-warning-signs",
+    "college-selection-checklist",
+    "study-abroad"
+  ],
+  "kind": "topic",
+  "group": "Guides",
+  "updated": "2026-12-12"
+}

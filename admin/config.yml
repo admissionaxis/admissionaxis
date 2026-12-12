@@ -110,6 +110,8 @@ collections:
           - {label: "Service 2 text", name: service2_text, widget: text}
           - {label: "Service 2 link text", name: service2_link, widget: string}
           - {label: "Help section heading", name: help_heading, widget: string}
+          - {label: "Popular guides: heading", name: featured_heading, widget: string, required: false, hint: "Shown above the guide cards on the home page."}
+          - {label: "Popular guides: which guides to show (up to 6)", name: featured_guides, widget: relation, collection: guides, search_fields: [title, short], value_field: slug, display_fields: [short], multiple: true, required: false, hint: "Pick the guides parents should see first. They appear in this order."}
       - name: exam_dates
         label: "Exam dates (Deadlines page and home page card)"
         file: content/exam-dates.json

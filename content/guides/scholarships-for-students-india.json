@@ -1,0 +1,89 @@
+{
+  "order": 220,
+  "slug": "scholarships-for-students-india",
+  "short": "Scholarships",
+  "title": "Scholarships in India: Where to Look and How to Apply | Admission Axis",
+  "h1": "Scholarships for students in India: where to look and how to apply",
+  "desc": "Where to find genuine scholarships in India, what documents you usually need, why deadlines matter and how to avoid scholarship scams.",
+  "lede": "Scholarships can lower the cost of a degree, but the good ones have strict rules and deadlines. This guide shows where genuine schemes are listed, what you usually need and how to spot fake offers.",
+  "facts": [
+    {
+      "label": "Main portal",
+      "value": "National Scholarship Portal (scholarships.gov.in)"
+    },
+    {
+      "label": "Also check",
+      "value": "Your state portal and your college"
+    },
+    {
+      "label": "Usually needed",
+      "value": "Marksheets, identity, bank details, income or category proof where asked"
+    },
+    {
+      "label": "Key point",
+      "value": "Rules and deadlines differ for every scheme"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Where genuine scholarships are listed",
+      "body": "- **National Scholarship Portal.** The Government of India lists many central and state schemes on one website, scholarships.gov.in. You register once and see the schemes you may be eligible for.\n- **State government portals.** Many states run their own schemes for students who live or study there. Search for your state's scholarship or social welfare department site.\n- **Your college or university.** Many institutes give merit or need-based aid. Ask the admissions office what they offer and when to apply.\n- **Trusts, foundations and companies.** Some offer scholarships. Check the organisation's own website and confirm the offer before you share documents."
+    },
+    {
+      "heading": "What you usually need to apply",
+      "body": "Each scheme publishes its own checklist, so read the notice for the scheme you want. Common items are:\n\n- Marksheets and proof of admission.\n- Identity proof and a bank account in the student's name.\n- An income certificate or a category certificate, where the scheme asks for one.\n- A recent photograph and, sometimes, a college or institute verification."
+    },
+    {
+      "heading": "Deadlines and renewals",
+      "body": "Application windows open and close on fixed dates, and late forms are usually not accepted. Many scholarships also need to be renewed every year, with fresh marks or attendance proof.\n\nNote the dates the day you find a scheme. Check for the notice on the official portal, not in a message forwarded by someone else."
+    },
+    {
+      "heading": "How to avoid scholarship scams",
+      "body": "- Official government scholarship applications do not need a payment to apply. If someone asks for a fee to \"release\" or \"guarantee\" a scholarship, check the scheme on the official portal first.\n- Never share an OTP, a bank password or a card PIN.\n- Be careful with messages that say you have \"won\" a scholarship you never applied for.\n- Apply only through the official website, and type the address yourself instead of tapping a link in a message.\n\nOur guide on [admission scams](/guides/admission-scams-warning-signs/) explains more warning signs."
+    },
+    {
+      "heading": "Using scholarships in your college plan",
+      "body": "Look at scholarships when you shortlist colleges, not after you pay the fee. Ask each college what aid is available and what you must do to keep it. Use our [college selection checklist](/guides/college-selection-checklist/) to compare the full cost of each option."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Who can apply for a scholarship?",
+      "a": "It depends on the scheme. Rules can cover family income, category, marks, course, state and gender. Read the eligibility section of each scheme's official notice."
+    },
+    {
+      "q": "Can I apply for more than one scholarship?",
+      "a": "Sometimes. Some schemes do not allow you to take another scholarship for the same purpose. Check each scheme's rules before you apply."
+    },
+    {
+      "q": "When should I apply?",
+      "a": "As soon as you know your course and college. Application windows are short and differ by scheme, so check the official portal regularly."
+    },
+    {
+      "q": "Do I have to apply again every year?",
+      "a": "Many scholarships need yearly renewal, with fresh marks or attendance proof. The scheme's notice explains how."
+    }
+  ],
+  "sources": [
+    {
+      "name": "National Scholarship Portal",
+      "url": "https://scholarships.gov.in"
+    },
+    {
+      "name": "University Grants Commission",
+      "url": "https://www.ugc.gov.in"
+    },
+    {
+      "name": "Ministry of Education",
+      "url": "https://www.education.gov.in"
+    }
+  ],
+  "related": [
+    "education-loan-basics-india",
+    "college-selection-checklist",
+    "admission-scams-warning-signs"
+  ],
+  "kind": "topic",
+  "group": "Guides",
+  "updated": "2026-12-12"
+}

@@ -9,5 +9,14 @@
   "service2_title": "College Admissions",
   "service2_text": "Choose colleges, understand exams and apply with confidence.",
   "service2_link": "Explore Admission Support →",
-  "help_heading": "Not sure where to start?"
+  "help_heading": "Not sure where to start?",
+  "featured_heading": "Answers parents ask most",
+  "featured_guides": [
+    "which-stream-after-class-10",
+    "college-selection-checklist",
+    "admission-scams-warning-signs",
+    "education-loan-basics-india",
+    "scholarships-for-students-india",
+    "gap-year-after-class-12"
+  ]
 }
