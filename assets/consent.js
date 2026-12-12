@@ -74,6 +74,7 @@
     '.aac-dlg{background:#fff;border-radius:20px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:20px}' +
     '.aac-cat{border:1px solid #E5E9F0;border-radius:14px;padding:10px 14px;margin:0 0 8px}.aac-cat b{color:#121726;font-weight:600;font-size:13px}.aac-cat p{margin:3px 0 0!important;font-size:12px!important}' +
     '.aac-sw{display:flex;justify-content:space-between;align-items:center;gap:12px}.aac-sw input{width:20px;height:20px;accent-color:#EF3A42}' +
+        '@media(max-width:600px){.aac-bar{padding:10px 12px!important;gap:6px!important}.aac h2{font-size:14px!important;margin:0 0 2px!important}.aac-bar p{font-size:12px!important;line-height:1.4!important;margin:0 0 8px!important}.aac-more{display:none}.aac-bar .aac-row{flex-wrap:nowrap!important;gap:6px}.aac-bar .aac-b,.aac-bar .aac-b[data-a=accept]{flex:1 1 0!important;min-width:0;min-height:40px;padding:4px 6px;font-size:12px!important;line-height:1.2}}' +
     '@media(prefers-reduced-motion:no-preference){.aac-bar{animation:aacup .25s ease-out}@keyframes aacup{from{opacity:0;transform:translateY(12px)}}}' +
     '@media print{.aac-bar,.aac-ov{display:none!important}}';
   var CATS = [
@@ -92,7 +93,7 @@
   function showBar() {
     ensureStyle(); if (bar) return;
     bar = el('div', { class: 'aac aac-bar', role: 'region', 'aria-label': 'Cookie consent' },
-      '<div class="aac-txt"><h2>This website uses cookies</h2><p>We use essential storage to run this site. With your permission we also measure site performance. Nothing optional loads until you allow it, and you can keep browsing whichever you choose. <a href="/privacy-policy#cookies">Privacy Policy</a></p></div>' +
+      '<div class="aac-txt"><h2>This website uses cookies</h2><p>We use essential storage to run this site. With your permission we also measure site performance. <span class="aac-more">Nothing optional loads until you allow it, and you can keep browsing whichever you choose. </span><a href="/privacy-policy#cookies">Privacy Policy</a></p></div>' +
       '<div class="aac-row"><button type="button" class="aac-b" data-a="reject">Reject non-essential</button><button type="button" class="aac-b" data-a="manage">Cookies settings</button><button type="button" class="aac-b" data-a="accept">Accept all cookies</button></div>');
     bar.addEventListener('click', function (e) {
       var a = e.target.getAttribute && e.target.getAttribute('data-a');

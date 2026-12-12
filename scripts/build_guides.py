@@ -21,6 +21,8 @@ def table(head, rows):
     return '<table class="tbl"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % (h, b)
 
 import hashlib
+FONTS_STYLE = '<style>' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts.css'), encoding='utf-8').read().strip().replace('\n', '') + '</style>'
+
 def ver(rel):
     # Content hash used as ?v= so browsers and the CDN fetch a fresh file whenever it changes.
     return hashlib.md5(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:8]
@@ -57,8 +59,8 @@ def head(title, desc, path, extra_ld, robots=None):
 <link rel="manifest" href="/site.webmanifest">
 <meta name="color-scheme" content="light only">
 <meta name="format-detection" content="telephone=no">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap"></noscript>
+<link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+{FONTS_STYLE}
 <link rel="stylesheet" href="/guides/guide.css?v={ver('guides/guide.css')}">
 {ld}<!-- Consent manager: loads optional tools (incl. Vercel Speed Insights) only after the visitor allows them -->
 <script defer src="/assets/consent.js?v={ver('assets/consent.js')}"></script>
@@ -78,7 +80,7 @@ FOOT = f'''<footer><div class="wrap foot">
   <div><p class="foot-h">Streams</p><ul class="foot-2">{STREAM_LI}</ul></div>
   <div><p class="foot-h">Resources</p><ul><li><a href="/guides/">All guides</a></li><li><a href="/#contact">Contact Us</a></li></ul></div>
   <div><p class="foot-h">Legal</p><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/privacy-centre">Privacy Centre</a></li><li><a href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a></li></ul></div>
-  <div><p class="foot-h">Contact</p><ul><li><a href="tel:+919185159516">+91 91851 59516</a></li><li><a href="mailto:contact.admissionaxis@gmail.com">contact.admissionaxis@gmail.com</a></li><li><a href="https://www.instagram.com/admission.axis/" target="_blank" rel="me noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:6px"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Instagram</a></li><li><a href="https://www.linkedin.com/in/admissionaxis/" target="_blank" rel="me noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:6px"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></svg>LinkedIn</a></li></ul></div>
+  <div><p class="foot-h">Contact</p><ul><li><a href="tel:+919185159516">+91 91851 59516</a></li><li><a href="mailto:contact.admissionaxis@gmail.com">contact.admissionaxis@gmail.com</a></li><li><a href="https://www.instagram.com/admission.axis/" target="_blank" rel="me noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="si"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Instagram</a></li><li><a href="https://www.linkedin.com/in/admissionaxis/" target="_blank" rel="me noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="si"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></svg>LinkedIn</a></li></ul></div>
 </div>
 <div class="wrap foot-bot"><span>© 2026 Admission Axis. All rights reserved.</span></div>
 </footer>
@@ -130,7 +132,7 @@ def build_guide(g):
     out = head(g['title'], g['desc'], path, [article_ld, bc, faq_ld])
     out += f'''<main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/guides/">Guides</a> › <span>{crumb_name}</span></nav>
-  <p class="eyebrow" style="margin-top:22px">{g['group']} guide</p>
+  <p class="eyebrow ey22">{g['group']} guide</p>
   <h1>{g['h1']}</h1>
   <p class="lede">{g['lede']}</p>
   <p class="byline"><span>By the Admission Axis counselling team</span><span>Last reviewed {g['updated']}</span><span>{mins} min read</span></p>
@@ -173,7 +175,7 @@ def build_hub():
     out = head('Free MBA, JEE and NEET Exam Guides | Admission Axis', desc, path, ld)
     out += f'''<main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>Guides</span></nav>
-  <p class="eyebrow" style="margin-top:22px">Admission Axis guides</p>
+  <p class="eyebrow ey22">Admission Axis guides</p>
   <h1>Exam and admission guides, in plain language</h1>
   <p class="lede">Dates, patterns, eligibility, results and counselling for India’s main entrance exams, checked against official notices. Last reviewed {REVIEWED}.</p>
   {blocks}
@@ -342,11 +344,12 @@ def build_stream(pg):
         <div><label class="lbl" for="sp-name">Full name *</label><input id="sp-name" name="name" class="fld" autocomplete="name" maxlength="100"><p class="err"></p></div>
         <div><label class="lbl" for="sp-phone">Phone number *</label><input id="sp-phone" name="phone" type="tel" inputmode="tel" class="fld" autocomplete="tel" maxlength="20"><p class="err"></p></div>
         <div class="full"><label class="lbl" for="sp-email">Email address *</label><input id="sp-email" name="email" type="email" class="fld" autocomplete="email" maxlength="120"><p class="err"></p></div>
-        <div class="full"><fieldset class="sp-fs"><legend class="lbl">I am a *</legend><label><input type="radio" name="audience" value="Student"> Student</label><label><input type="radio" name="audience" value="Parent"> Parent</label><label><input type="radio" name="audience" value="Working Professional"> Working professional</label></fieldset><p class="err"></p></div>
-        <div class="full"><fieldset class="sp-fs"><legend class="lbl">This enquiry is for someone who is *</legend><label><input type="radio" name="age_group" value="18_or_above"> 18 or above</label><label><input type="radio" name="age_group" value="under_18"> Under 18</label></fieldset><p class="err"></p></div>
+        <div class="full"><fieldset class="sp-fs"><legend class="lbl">I am a *</legend><div class="opts"><label class="opt"><input type="radio" name="audience" value="Student"><span>Student</span></label><label class="opt"><input type="radio" name="audience" value="Parent"><span>Parent</span></label><label class="opt"><input type="radio" name="audience" value="Working Professional"><span>Professional</span></label></div></fieldset><p class="err"></p></div>
+        <div class="full"><fieldset class="sp-fs"><legend class="lbl">This enquiry is for someone who is *</legend><div class="opts two"><label class="opt"><input type="radio" name="age_group" value="18_or_above"><span>18 or above</span></label><label class="opt"><input type="radio" name="age_group" value="under_18"><span>Under 18</span></label></div></fieldset><p class="err"></p></div>
         <div id="sp-minor" class="full sp-minor" hidden><label><input type="checkbox" name="guardian"> <span><strong>I am the parent or lawful guardian</strong> of this student, and I am sending this form on their behalf. Please enter <em>your own</em> contact details above.</span></label><p class="err"></p></div>
+        <div class="full"><label class="lbl" for="sp-msg">Additional message (optional)</label><textarea id="sp-msg" name="message" rows="3" maxlength="1000" class="fld"></textarea></div>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-        <div class="full"><label class="chk"><input type="checkbox" name="consent"> <span>I agree to the processing of my personal information for education counselling and admission assistance, as described in the <a href="/privacy-policy">Privacy Policy</a>.</span></label><p class="err"></p></div>
+        <div class="full"><label class="chk"><input type="checkbox" name="consent"> <span>I agree to the processing of my personal information for education counselling and admission assistance, as described in the <a href="/privacy-policy">Privacy Policy</a>. *</span></label><p class="err"></p></div>
         <div class="full"><label class="chk"><input type="checkbox" name="marketing"> <span>I would like to receive admission updates, educational opportunities and promotional communications from Admission Axis via WhatsApp, email, SMS or telephone.</span></label></div>
       </div>
       <p class="fine">Used only to reply to you. Manage your data any time in the <a href="/privacy-centre">Privacy Centre</a>.</p>
@@ -378,6 +381,29 @@ def build_stream(pg):
     out = out.replace('Official websites@@KW@@', 'Official websites for ' + kw if kw else 'Official websites').replace('How Admission Axis helps@@KW@@', 'How Admission Axis helps with ' + kw if kw else 'How Admission Axis helps').replace('Common questions@@KW@@', 'Common questions about ' + kw if kw else 'Common questions')
     open(os.path.join(ROOT, pg['slug'], 'index.html'), 'w', encoding='utf-8').write(out)
     return path
+
+def stamp_assets():
+    """Adds a content hash (?v=) to local /assets/ references in src, href and srcset attributes, so files can be cached for a year."""
+    pages = [os.path.join(ROOT, 'index.html'), os.path.join(ROOT, '404.html')]
+    for d, _, fs in os.walk(ROOT):
+        if any(x in d for x in ('node_modules', os.sep + 'admin', os.sep + '.git', 'design-source')): continue
+        pages += [os.path.join(d, f) for f in fs if f == 'index.html']
+    tok_re = re.compile(r'^(/?)(assets/[\w./-]+?\.(?:css|js|png|webp|jpg|jpeg|svg))(?:\?v=[0-9a-f]+)?(,?)$')
+    def stamp_value(v):
+        out = []
+        for tok in re.split(r'(\s+)', v):
+            m = tok_re.match(tok)
+            if m and os.path.exists(os.path.join(ROOT, m.group(2))):
+                tok = '%s%s?v=%s%s' % (m.group(1), m.group(2), ver(m.group(2)), m.group(3))
+            out.append(tok)
+        return ''.join(out)
+    n = 0
+    for fp in sorted(set(pages)):
+        t = open(fp, encoding='utf-8').read()
+        t2 = re.sub(r'\b(src|href|srcset)="([^"]*)"', lambda m: '%s="%s"' % (m.group(1), stamp_value(m.group(2))), t)
+        if t2 != t:
+            open(fp, 'w', encoding='utf-8').write(t2); n += 1
+    return n
 
 def build_sitemap():
     """Keeps every guide in sitemap.xml (with its CMS 'last reviewed' date); other URLs are kept as they are."""
@@ -434,6 +460,7 @@ paths.append(build_privacy_centre())
 for _pg in SP.PAGES:
     paths.append(build_stream(_pg))
 CF.fill_home(os.path.join(ROOT, 'index.html'), G)
+print('pages with stamped asset links:', stamp_assets())
 print('sitemap urls:', build_sitemap())
 print('search index entries:', build_search_index())
 if PC.TBC_LOG:
