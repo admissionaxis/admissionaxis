@@ -312,3 +312,19 @@ footer .foot-bot{display:block;margin-top:28px;padding-top:14px;padding-bottom:1
 .ey22{margin-top:22px}
 svg.si{display:inline-block;vertical-align:-3px;margin-right:6px}
 main.nf{max-width:760px;padding-top:56px;padding-bottom:80px}
+
+/* Stream form: pill choices and softer fields, matching the home contact form */
+.sp-form .lbl{font-weight:600;color:var(--navy)}
+.sp-form .fld{border:1px solid #D9DEE8;border-radius:16px;padding:13px 16px;min-height:48px}
+.sp-form textarea.fld{min-height:96px;resize:vertical}
+.sp-form .fld:focus{outline:none;border-color:#C92636;box-shadow:0 0 0 4px rgba(201,38,54,.15)}
+.sp-fs{display:block}.sp-fs .lbl{display:block;width:auto;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.opts.two{grid-template-columns:repeat(2,1fr)}
+.sp-form .opt{position:relative;display:block;font-size:inherit}
+.sp-form .opt input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.opt span{display:flex;align-items:center;justify-content:center;min-height:46px;text-align:center;border-radius:9999px;padding:.5rem .6rem;border:1px solid #D9DEE8;background:#fff;font-weight:600;font-size:.9rem;color:var(--navy);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.opt:hover span{border-color:#C92636}
+.opt input:checked+span{background:linear-gradient(135deg,#C92636,#D6303F);color:#fff;border-color:transparent}
+.opt input:focus-visible+span{box-shadow:0 0 0 4px rgba(201,38,54,.28)}
+.sp-form .chk input[type=checkbox]{width:18px;height:18px;border-radius:5px}
+@media(max-width:380px){.opts:not(.two){grid-template-columns:1fr}}

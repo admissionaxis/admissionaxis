@@ -4,10 +4,13 @@
   'use strict';
   var F = document.getElementById('spf'); if (!F) return;
   var ST = document.getElementById('sp-st'), SUB = document.getElementById('sp-sub'), MB = document.getElementById('sp-minor'), T0 = Date.now();
-  function err(el, m) { var e = el.closest('div').querySelector('.err'); if (e) e.textContent = m || ''; el.setAttribute && el.setAttribute('aria-invalid', m ? 'true' : 'false'); }
+  function err(el, m) { var e = (el.closest('.full') || el.closest('div')).querySelector('.err'); if (e) e.textContent = m || ''; el.setAttribute && el.setAttribute('aria-invalid', m ? 'true' : 'false'); }
   function status(cls, html) { ST.className = 'pc-st ' + cls; ST.innerHTML = html; }
   function checked(n) { var r = F.querySelector('input[name=' + n + ']:checked'); return r ? r.value : ''; }
 
+  function clearErr(e) { if (e.target && e.target.closest) err(e.target, ''); }
+  F.addEventListener('input', clearErr);
+  F.addEventListener('change', clearErr);
   F.addEventListener('change', function (e) {
     if (e.target.name !== 'age_group') return;
     var minor = e.target.value === 'under_18';
@@ -34,7 +37,7 @@
 
     SUB.disabled = true; SUB.textContent = 'Sending…';
     var d = { name: f.name.value, phone: f.phone.value, email: f.email.value, audience: checked('audience'), education: minor ? 'Class 11–12' : F.dataset.edu, service: F.dataset.service,
-      course: F.dataset.course, message: '', website: f.website.value, consent: f.consent.checked, marketing: f.marketing.checked,
+      course: F.dataset.course, message: (f.message ? f.message.value.trim().slice(0, 1000) : ''), website: f.website.value, consent: f.consent.checked, marketing: f.marketing.checked,
       age_group: checked('age_group'), guardian: f.guardian.checked, elapsed: Date.now() - T0 };
     var ac = new AbortController(), to = setTimeout(function () { ac.abort(); }, 12000);
     fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ac.signal })
