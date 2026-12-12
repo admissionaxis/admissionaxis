@@ -11,7 +11,7 @@ def L(name, url, note):
 
 PAGES = [
  dict(slug='mba', tag='CAT, XAT, SNAP and more', name='MBA', icon='briefcase', service='College Admissions', course='MBA / PGDM', edu='Undergraduate',
-  title='MBA Admission Counselling: CAT, XAT, SNAP | Admission Axis',
+  title='MBA Admission Counselling: CAT, XAT | Admission Axis',
   desc='Plan your MBA with a free counselling call: choose exams, build a shortlist from official criteria and prepare for GD-PI. No admission guarantees.',
   h1='MBA admission counselling', lede='Choose the right exams, build an honest shortlist and plan your applications, from CAT and XAT to SNAP, NMAT, CMAT and state CETs.',
   glance=[('Main exams', 'CAT, XAT, SNAP, NMAT, CMAT, MAH-MBA CET, MAT, ATMA'), ('Who it is for', 'Final-year students, graduates and working professionals'), ('Typical steps', 'Exam choice, registration, scores, institute applications, GD-WAT-PI')],
@@ -27,7 +27,7 @@ PAGES = [
   help=['Explain each counselling round in plain language so parents know what happens next.', 'Compare branch and college choices using official opening and closing ranks, not rumours.', 'Build a realistic choice list with safe, target and ambitious options.', 'Keep a checklist of documents, fees and deadlines for each round.'],
   guides=['jee-main', 'jee-advanced', 'mht-cet', 'college-admissions']),
  dict(slug='medical', tag='NEET UG and MCC counselling', name='Medical', icon='medical', service='College Admissions', course='Medical (NEET)', edu='Class 11–12',
-  title='NEET UG Counselling and MBBS Admission Help | Admission Axis',
+  title='NEET UG Counselling and MBBS Admission | Admission Axis',
   desc='Free counselling call for NEET UG: MCC and state counselling explained, document checklists and official links. No seat guarantees, no paid seats.',
   h1='NEET UG and medical admission counselling', lede='Understand NEET UG results, MCC counselling and your state process, with a clear plan for registration, choice filling and documents.',
   glance=[('Exam', 'NEET UG, conducted by the National Testing Agency'), ('Counselling', 'MCC for all-India and central seats, plus state counselling authorities'), ('Courses', 'MBBS, BDS, AYUSH and allied programmes')],
