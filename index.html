@@ -63,6 +63,9 @@ body .bg-mist\/60{background-color:#fff!important}
 body .orb,body svg.sp{display:none!important}
 /* Corporate typography: Poppins headings, Inter body */
 body h1,body h2,body h3,body .font-head,body .eyebrow,body .btn{font-family:Poppins,system-ui,sans-serif!important}
+/* Accessible text colours: brand red and slate darkened slightly to reach WCAG AA (4.5:1) on light backgrounds */
+body .text-brand,body .hover\:text-brand:hover,body .eyebrow{color:#C8202B}
+body .text-slate-500{color:#556377}
 /* Section headings that were h1: keep the original large look while the page has a single h1 */
 body h2.vh1{font-size:clamp(2rem,4.6vw,3.4rem)!important;line-height:1.15!important;font-weight:700!important;letter-spacing:-.015em!important}
 @media(max-width:640px){body h2.vh1{font-size:clamp(1.9rem,9.5vw,2.55rem)!important;line-height:1.12!important}}
@@ -291,6 +294,7 @@ footer a,.tile p,.sm-dir a{overflow-wrap:anywhere}
 #sq:focus,#sq:focus-visible{outline:none;box-shadow:none}#sf:focus-within{box-shadow:0 0 0 3px rgba(239,58,66,.35)}
 /* Final polish: refinement layer */
 @media(pointer:coarse),(max-width:1024px){.btn,button.btn,a.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+@media(pointer:coarse){.sm-list{gap:0}.sm-list a{display:inline-flex;align-items:center;min-height:44px}}
 h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 ::selection{background:#EF3A42;color:#fff}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -315,7 +319,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <header class="sticky top-0 z-50 px-3 pt-3">
   <nav class="mx-auto max-w-6xl xl:max-w-7xl flex items-center justify-between gap-6 rounded-full bg-white/90 pl-5 pr-2 py-2" aria-label="Main">
-    <a href="#home" class="flex shrink-0 items-center" aria-label="Admission Axis home"><img src="assets/logo-header.png" fetchpriority="high" alt="Admission Axis" width="200" height="129" class="h-10 w-auto"></a>
+    <a href="#home" class="flex shrink-0 items-center" aria-label="Admission Axis home"><img src="assets/logo-header-124.webp" fetchpriority="high" alt="Admission Axis" width="200" height="129" class="h-10 w-auto"></a>
     <ul class="hidden lg:flex gap-5 xl:gap-7 whitespace-nowrap text-sm font-semibold text-ink">
       <li><a data-nav="home" class="hover:text-brand" href="#home">Home</a></li><li><a data-nav="about" class="hover:text-brand" href="#about">About Us</a></li><li><a data-nav="career" class="hover:text-brand" href="#career">Career Counselling</a></li><li><a data-nav="admissions" class="hover:text-brand" href="#admissions">College Admissions</a></li><li><a data-nav="contact" class="hover:text-brand" href="#contact">Contact</a></li>
     </ul>

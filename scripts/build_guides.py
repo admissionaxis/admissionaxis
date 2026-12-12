@@ -63,7 +63,7 @@ def head(title, desc, path, extra_ld, robots=None):
 </head>
 <body id="top">
 <header class="top"><div class="wrap">
-  <a href="/" aria-label="Admission Axis home"><img src="/assets/logo-header.png" alt="Admission Axis" width="200" height="129"></a>
+  <a href="/" aria-label="Admission Axis home"><img src="/assets/logo-header-124.webp" alt="Admission Axis" width="200" height="129"></a>
   <nav aria-label="Main"><a href="/">Home</a><a href="/#career">Career Counselling</a><a href="/#admissions">College Admissions</a><a href="/guides/">Guides</a><a href="/#contact">Contact</a></nav>
   <a class="btn" href="/#contact">Book a consultation</a>
 </div></header>
