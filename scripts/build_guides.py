@@ -49,8 +49,11 @@ def head(title, desc, path, extra_ld, robots=None):
 <meta property="og:url" content="{DOMAIN}{path}">
 <meta property="og:image" content="{DOMAIN}/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="color-scheme" content="light only">
 <meta name="format-detection" content="telephone=no">
@@ -83,8 +86,8 @@ FOOT = f'''<footer><div class="wrap foot">
 </html>
 '''
 
-ORG = {"@type": "Organization", "name": "Admission Axis", "url": DOMAIN + "/",
-       "logo": {"@type": "ImageObject", "url": DOMAIN + "/assets/logo-transparent.png"},
+ORG = {"@type": ["Organization", "EducationalOrganization"], "@id": DOMAIN + "/#organization", "name": "Admission Axis", "url": DOMAIN + "/",
+       "logo": {"@type": "ImageObject", "@id": DOMAIN + "/#logo", "url": DOMAIN + "/assets/admissionaxis-logo.png", "width": 512, "height": 512},
        "sameAs": ["https://www.instagram.com/admission.axis/", "https://www.linkedin.com/in/admissionaxis/"]}
 
 def crumbs_ld(items):
