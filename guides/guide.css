@@ -1,5 +1,5 @@
 /* Admission Axis guides: shared styles (brand: Growth Red #EF3A42, Midnight Navy #121726, Slate #475569) */
-:root{--red:#EF3A42;--red-ink:#D92D35;--coral:#FF5E62;--navy:#121726;--slate:#475569;--muted:#64748B;--line:#E5E9F0;--mist:#F6F8FC;--blush:#FFF1F0}
+:root{--red:#EF3A42;--red-ink:#C8202B;--coral:#FF5E62;--navy:#121726;--slate:#475569;--muted:#556377;--line:#E5E9F0;--mist:#F6F8FC;--blush:#FFF1F0}
 *{box-sizing:border-box}
 :root{color-scheme:light only}
 body{overflow-wrap:break-word}
@@ -39,7 +39,7 @@ strong{color:var(--navy);font-weight:600}
 .crumbs{font-size:.85rem;color:var(--muted);margin:28px 0 0}
 .crumbs a{color:var(--muted);text-decoration:none}
 .crumbs a:hover{color:var(--red-ink)}
-.eyebrow{font:500 .75rem Poppins,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.eyebrow{font:500 .75rem Poppins,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink)}
 .lede{font-size:1.15rem;color:#334155;max-width:46rem}
 .byline{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:.85rem;color:var(--muted);margin:1rem 0 0}
 .layout{display:grid;gap:48px;margin:36px 0 72px}
@@ -303,7 +303,7 @@ footer .foot-bot{display:block;margin-top:28px;padding-top:14px;padding-bottom:1
 /* CMS: counsellor cards */
 .sp-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .sp-card{background:#fff;border:1px solid #E5E9F0;border-radius:16px;padding:18px}
-.sp-card h3{margin:0 0 2px;font-size:1.05rem}.sp-role{color:#EF3A42;font-weight:600;font-size:.88rem;margin:0 0 8px}
+.sp-card h3{margin:0 0 2px;font-size:1.05rem}.sp-role{color:var(--red-ink);font-weight:600;font-size:.88rem;margin:0 0 8px}
 /* Share row at the end of a guide */
 .share{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:22px 0 6px;padding:14px 16px;border:1px solid #E5E9F0;border-radius:14px;background:#F7F9FC;font-size:.95rem}
 .share a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#1F7A4D;color:#fff;font-weight:700;text-decoration:none}
