@@ -167,7 +167,7 @@ def build_hub():
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Admission Axis Guides", "description": desc, "url": DOMAIN + path, "publisher": ORG,
            "hasPart": [{"@type": "Article", "headline": g['h1'], "url": DOMAIN + '/guides/%s/' % g['slug']} for g in G]},
           crumbs_ld([('Home', '/'), ('Guides', path)])]
-    out = head('Admission Axis Guides: MBA, JEE and NEET Exams and Admissions', desc, path, ld)
+    out = head('Free MBA, JEE and NEET Exam Guides | Admission Axis', desc, path, ld)
     out += f'''<main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>Guides</span></nav>
   <p class="eyebrow" style="margin-top:22px">Admission Axis guides</p>
@@ -237,8 +237,8 @@ REQ = [('access', 'Access my information', 'Get a summary of the personal data w
 
 def build_privacy_centre():
     path = '/privacy-centre'
-    title = 'Privacy Centre: Manage Your Data and Consent | Admission Axis'
-    desc = 'Access, correct or delete your information, withdraw consent, unsubscribe from marketing, raise a privacy grievance or manage cookie preferences at Admission Axis.'
+    title = 'Privacy Centre: Manage Your Data | Admission Axis'
+    desc = 'Access, correct or delete your data, withdraw consent, unsubscribe from marketing or raise a privacy grievance at Admission Axis.'
     cards = ''.join('<label class="rq"><input type="radio" name="type" value="%s" required><span>%s<b>%s</b><small>%s</small></span></label>' % (v, ic, n, d) for v, n, d, ic in REQ)
     ld = [crumbs_ld([('Home', '/'), ('Privacy Policy', '/privacy-policy'), ('Privacy Centre', path)])]
     out = head(title, desc, path, ld).replace('content="article"', 'content="website"')
