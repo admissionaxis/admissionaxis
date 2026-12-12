@@ -72,6 +72,20 @@ def reviews_html():
             '<div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">%s</div>'
             '<p class="mt-4 text-center text-xs">Shared with the written permission of each person quoted.</p></div></section>') % cards
 
+# ---- featured guides (home page) ----
+def featured_html(guides, heading, slugs):
+    by = {g['slug']: g for g in guides}
+    picks = [by[x] for x in slugs if x in by][:6]
+    if not picks:
+        return ''
+    tone = ['bg-blush', 'bg-mist', 'bg-cream']
+    cards = ''.join('<a href="/guides/%s/" class="tile %s rv"><h3 class="text-lg font-extrabold">%s</h3><p class="mt-1 text-sm">%s</p><p class="mt-3 text-sm font-semibold text-brand">Read the guide →</p></a>' % (
+        esc(g['slug']), tone[i % 3], g['h1'], g['desc']) for i, g in enumerate(picks))
+    return ('<section id="featured-guides" class="px-4 py-20"><div class="mx-auto max-w-6xl"><div class="text-center max-w-2xl mx-auto rv"><p class="eyebrow">Free guides</p>'
+            '<h2 class="mt-3 text-3xl md:text-4xl font-extrabold">%s</h2></div>'
+            '<div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">%s</div>'
+            '<p class="mt-6 text-center text-sm"><a class="underline text-brand" href="/guides/">See all guides</a></p></div></section>') % (esc(heading), cards)
+
 # ---- home page fill ----
 HOME_KEYS = ['hero_badge', 'hero_subtitle', 'services_eyebrow', 'services_heading', 'service1_title', 'service1_text',
              'service1_link', 'service2_title', 'service2_text', 'service2_link', 'help_heading']
@@ -82,7 +96,7 @@ def _fill(s, key, value):
         raise SystemExit('index.html: expected exactly one <!--cms:%s--> marker pair' % key)
     return pat.sub(lambda m: '<!--cms:%s-->%s<!--/cms-->' % (key, value), s)
 
-def fill_home(path):
+def fill_home(path, guides=None):
     s = open(path, encoding='utf-8').read()
     home = _load('home.json')
     for k in HOME_KEYS:
@@ -90,5 +104,6 @@ def fill_home(path):
             s = _fill(s, k, html.escape(str(home[k]).strip(), quote=False))
     s = _fill(s, 'exams', home_exam_list())
     s = _fill(s, 'exams_checked', esc(exam_data()[1]))
+    s = _fill(s, 'featured', featured_html(guides or [], home.get('featured_heading', 'Answers parents ask most'), home.get('featured_guides', [])))
     s = _fill(s, 'reviews', reviews_html())
     open(path, 'w', encoding='utf-8').write(s)

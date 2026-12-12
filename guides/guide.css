@@ -304,3 +304,7 @@ footer .foot-bot{display:block;margin-top:28px;padding-top:14px;padding-bottom:1
 .sp-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .sp-card{background:#fff;border:1px solid #E5E9F0;border-radius:16px;padding:18px}
 .sp-card h3{margin:0 0 2px;font-size:1.05rem}.sp-role{color:#EF3A42;font-weight:600;font-size:.88rem;margin:0 0 8px}
+/* Share row at the end of a guide */
+.share{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:22px 0 6px;padding:14px 16px;border:1px solid #E5E9F0;border-radius:14px;background:#F7F9FC;font-size:.95rem}
+.share a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#1F7A4D;color:#fff;font-weight:700;text-decoration:none}
+.share a:hover{background:#17613c}

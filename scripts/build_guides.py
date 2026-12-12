@@ -94,7 +94,13 @@ def crumbs_ld(items):
 def text_of(h):
     return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h))).strip()
 
-GUIDE_STREAM = {'MBA': 'mba', 'Engineering': 'engineering', 'Medical': 'medical', 'study-abroad': 'study-abroad', 'college-admissions': 'colleges', 'career-counselling': 'counsellors', 'which-stream-after-class-10': 'counsellors', 'college-selection-checklist': 'colleges', 'admission-scams-warning-signs': 'colleges', 'admission-documents-checklist': 'colleges', 'mba-vs-pgdm': 'mba', 'exam-result-stress-parents': 'counsellors'}
+GUIDE_STREAM = {'education-loan-basics-india': 'colleges', 'scholarships-for-students-india': 'colleges', 'gap-year-after-class-12': 'counsellors', 'MBA': 'mba', 'Engineering': 'engineering', 'Medical': 'medical', 'study-abroad': 'study-abroad', 'college-admissions': 'colleges', 'career-counselling': 'counsellors', 'which-stream-after-class-10': 'counsellors', 'college-selection-checklist': 'colleges', 'admission-scams-warning-signs': 'colleges', 'admission-documents-checklist': 'colleges', 'mba-vs-pgdm': 'mba', 'exam-result-stress-parents': 'counsellors'}
+
+import urllib.parse
+def share_row(title, path):
+    # Plain link to WhatsApp's own share screen. No third-party script, no tracking, nothing sent until the reader taps it.
+    text = urllib.parse.quote('%s %s' % (title, DOMAIN + path), safe='')
+    return '<p class="share"><span>Found this useful? Pass it on to another parent or student.</span><a href="https://wa.me/?text=%s" target="_blank" rel="noopener">Share on WhatsApp</a></p>' % text
 
 def build_guide(g):
     path = '/guides/%s/' % g['slug']
@@ -112,7 +118,7 @@ def build_guide(g):
     crumb_name = g['short'] + (' guide' if g['kind'] == 'exam' else '')
     pick = {'MBA': 'MBA', 'Engineering': 'Engineering (JEE / state CET)', 'Medical': 'Medical (NEET)'}.get(g['group'], 'Career Counselling')
     article_ld = {"@context": "https://schema.org", "@type": "Article", "headline": g['h1'], "description": g['desc'],
-                  "datePublished": REVIEWED_ISO, "dateModified": REVIEWED_ISO, "inLanguage": "en-IN",
+                  "datePublished": g['updated_iso'], "dateModified": g['updated_iso'], "inLanguage": "en-IN",
                   "author": {"@type": "Organization", "name": "Admission Axis counselling team", "url": DOMAIN + "/"},
                   "publisher": ORG, "mainEntityOfPage": DOMAIN + path, "image": DOMAIN + "/assets/og-image.png"}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
@@ -124,17 +130,18 @@ def build_guide(g):
   <p class="eyebrow" style="margin-top:22px">{g['group']} guide</p>
   <h1>{g['h1']}</h1>
   <p class="lede">{g['lede']}</p>
-  <p class="byline"><span>By the Admission Axis counselling team</span><span>Last reviewed {REVIEWED}</span><span>{mins} min read</span></p>
+  <p class="byline"><span>By the Admission Axis counselling team</span><span>Last reviewed {g['updated']}</span><span>{mins} min read</span></p>
   <ul class="facts">{facts}</ul>
   <div class="layout">
     <article>
 {body}
       <h2 id="faqs">Frequently asked questions</h2>
       <div class="faq">{faq_html}</div>
+      {share_row(g['h1'], path)}
       <section class="cta"><h2>Talk to an Admission Axis counsellor</h2><p>Get a realistic plan for your exam, colleges and counselling rounds. We guide, you decide.</p><div class="row"><a class="btn" href="/#contact">Book a consultation</a><a class="btn ghost" href="{PHONE_LINK}" target="_blank" rel="noopener">WhatsApp us</a></div></section>
       <h2 id="sources">Official sources</h2>
       <ul class="sources">{src}</ul>
-      <p class="note">Dates, patterns and rules change every year. This guide reflects official notices as reported up to {REVIEWED}. Always confirm on the official website before you register or pay.</p>
+      <p class="note">Dates, patterns and rules change every year. This guide reflects official notices as reported up to {g['updated']}. Always confirm on the official website before you register or pay.</p>
       <h2>Related guides</h2>
       <ul class="related">{rel}</ul>
       {stream_box}
@@ -160,7 +167,7 @@ def build_hub():
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Admission Axis Guides", "description": desc, "url": DOMAIN + path, "publisher": ORG,
            "hasPart": [{"@type": "Article", "headline": g['h1'], "url": DOMAIN + '/guides/%s/' % g['slug']} for g in G]},
           crumbs_ld([('Home', '/'), ('Guides', path)])]
-    out = head('Admission Axis Guides: MBA, JEE and NEET Exams and Admissions', desc, path, ld)
+    out = head('Free MBA, JEE and NEET Exam Guides | Admission Axis', desc, path, ld)
     out += f'''<main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>Guides</span></nav>
   <p class="eyebrow" style="margin-top:22px">Admission Axis guides</p>
@@ -230,8 +237,8 @@ REQ = [('access', 'Access my information', 'Get a summary of the personal data w
 
 def build_privacy_centre():
     path = '/privacy-centre'
-    title = 'Privacy Centre: Manage Your Data and Consent | Admission Axis'
-    desc = 'Access, correct or delete your information, withdraw consent, unsubscribe from marketing, raise a privacy grievance or manage cookie preferences at Admission Axis.'
+    title = 'Privacy Centre: Manage Your Data | Admission Axis'
+    desc = 'Access, correct or delete your data, withdraw consent, unsubscribe from marketing or raise a privacy grievance at Admission Axis.'
     cards = ''.join('<label class="rq"><input type="radio" name="type" value="%s" required><span>%s<b>%s</b><small>%s</small></span></label>' % (v, ic, n, d) for v, n, d, ic in REQ)
     ld = [crumbs_ld([('Home', '/'), ('Privacy Policy', '/privacy-policy'), ('Privacy Centre', path)])]
     out = head(title, desc, path, ld).replace('content="article"', 'content="website"')
@@ -417,7 +424,7 @@ paths.append(build_privacy_policy())
 paths.append(build_privacy_centre())
 for _pg in SP.PAGES:
     paths.append(build_stream(_pg))
-CF.fill_home(os.path.join(ROOT, 'index.html'))
+CF.fill_home(os.path.join(ROOT, 'index.html'), G)
 print('sitemap urls:', build_sitemap())
 print('search index entries:', build_search_index())
 if PC.TBC_LOG:
