@@ -298,6 +298,10 @@ def link_card(name, anchor, note):
     return ('<a class="sp-lk" href="%s" target="_blank" rel="noopener"><span class="sp-bd">%s</span>'
             '<span class="sp-lt"><b>%s</b><small>%s</small><em>Official site ↗ %s</em></span></a>') % (url, html.escape(BADGE.get(name, name)[:10]), html.escape(name), html.escape(note), html.escape(host))
 
+def KW(pg):
+    h = pg['h1']
+    if 'counselling' not in h.lower(): return ''
+    return h if h[:2].isupper() else h[0].lower() + h[1:]
 def build_stream(pg):
     path = '/' + pg['slug']
     sym = re.search(r'<symbol id="i-%s"[^>]*>(.*?)</symbol>' % pg['icon'], open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S).group(1)
@@ -319,10 +323,10 @@ def build_stream(pg):
     if pg['slug'] == 'counsellors' and CF.counsellors_html():
         sections += CF.counsellors_html()
     if pg['links']:
-        sections += '<section class="sp-sec" aria-labelledby="sp-l"><h2 id="sp-l">Official websites</h2><p>Always register and read notices on the official site. Admission Axis is not affiliated with any of these bodies, and the names below are shown only so you can find the right site.</p><div class="sp-links">%s</div><p class="fine">Checked %s. These are links to external websites that run under their own privacy policies.</p></section>' % (''.join(link_card(*l) for l in pg['links']), SP.CHECKED)
-    sections += '<section class="sp-sec" aria-labelledby="sp-h"><h2 id="sp-h">How Admission Axis helps</h2>%s%s<p class="note">We guide and explain. Seats, results, visas and approvals are decided only by colleges, exam bodies and governments. We never guarantee admission.</p></section>' % ('<ul class="sp-ul">%s</ul>' % ''.join('<li>%s</li>' % h for h in pg['help']), ('' if (pg['slug'] == 'counsellors' and CF.counsellors_html()) else pg.get('extra', '')))
+        sections += '<section class="sp-sec" aria-labelledby="sp-l"><h2 id="sp-l">Official websites@@KW@@</h2><p>Always register and read notices on the official site. Admission Axis is not affiliated with any of these bodies, and the names below are shown only so you can find the right site.</p><div class="sp-links">%s</div><p class="fine">Checked %s. These are links to external websites that run under their own privacy policies.</p></section>' % (''.join(link_card(*l) for l in pg['links']), SP.CHECKED)
+    sections += '<section class="sp-sec" aria-labelledby="sp-h"><h2 id="sp-h">How Admission Axis helps@@KW@@</h2>%s%s<p class="note">We guide and explain. Seats, results, visas and approvals are decided only by colleges, exam bodies and governments. We never guarantee admission.</p></section>' % ('<ul class="sp-ul">%s</ul>' % ''.join('<li>%s</li>' % h for h in pg['help']), ('' if (pg['slug'] == 'counsellors' and CF.counsellors_html()) else pg.get('extra', '')))
     if sfaq:
-        sections += '<section class="sp-sec" aria-labelledby="sp-f"><h2 id="sp-f">Common questions</h2><div class="faq">%s</div></section>' % ''.join('<details><summary>%s</summary><p>%s <a href="/guides/%s/#faqs">More in the guide →</a></p></details>' % (q, a, gs) for q, a, gs in sfaq)
+        sections += '<section class="sp-sec" aria-labelledby="sp-f"><h2 id="sp-f">Common questions@@KW@@</h2><div class="faq">%s</div></section>' % ''.join('<details><summary>%s</summary><p>%s <a href="/guides/%s/#faqs">More in the guide →</a></p></details>' % (q, a, gs) for q, a, gs in sfaq)
     rel = ''.join('<a class="card" href="/guides/%s/"><b>%s</b>%s<small>Read the guide →</small></a>' % (g, BY[g]['short'], html.escape(BY[g]['title'].split(':')[0])) for g in pg['guides'] if g in BY)
     if rel:
         sections += '<section class="sp-sec" aria-labelledby="sp-r"><h2 id="sp-r">Related guides</h2><div class="grid">%s</div></section>' % rel
@@ -367,6 +371,8 @@ def build_stream(pg):
 """
     out += FOOT
     os.makedirs(os.path.join(ROOT, pg['slug']), exist_ok=True)
+    kw = KW(pg)
+    out = out.replace('Official websites@@KW@@', 'Official websites for ' + kw if kw else 'Official websites').replace('How Admission Axis helps@@KW@@', 'How Admission Axis helps with ' + kw if kw else 'How Admission Axis helps').replace('Common questions@@KW@@', 'Common questions about ' + kw if kw else 'Common questions')
     open(os.path.join(ROOT, pg['slug'], 'index.html'), 'w', encoding='utf-8').write(out)
     return path
 
