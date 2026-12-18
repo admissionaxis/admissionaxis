@@ -19,7 +19,7 @@ def tbc(what):
 EMAIL = 'contact.admissionaxis@gmail.com'
 PHONE = '+91 91851 59516'
 ENTITY = 'Vivek Gore, owner of Admission Axis ' + tbc('business type (for example proprietorship) and registration number, if any')
-ADDRESS = tbc('registered business address')
+ADDRESS = 'Admission Axis Office, 3rd Floor, Carrier Solution, Dhananjay Plaza, Near Bakaji Corner, Bavdhan, Pune, Maharashtra 411021'
 OFFICER = tbc('name or designation of the person who handles privacy grievances')
 
 def ul(items): return '<ul>%s</ul>' % ''.join('<li>%s</li>' % i for i in items)
