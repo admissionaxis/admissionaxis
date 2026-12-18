@@ -2,6 +2,12 @@
   "name": "admission-axis-site",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test tests/enquiry.test.mjs tests/privacy-request.test.mjs tests/cms-auth.test.mjs" }
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/enquiry.test.mjs tests/privacy-request.test.mjs tests/cms-auth.test.mjs tests/seo.test.mjs",
+    "seo": "python3 scripts/seo_audit.py",
+    "build": "python3 scripts/build_guides.py"
+  }
 }
