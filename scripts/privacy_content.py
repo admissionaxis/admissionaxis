@@ -19,7 +19,7 @@ def tbc(what):
 EMAIL = 'contact.admissionaxis@gmail.com'
 PHONE = '+91 91851 59516'
 ENTITY = 'Vivek Gore, owner of Admission Axis ' + tbc('business type (for example proprietorship) and registration number, if any')
-ADDRESS = tbc('registered business address')
+ADDRESS = '3rd Floor, Carrier Solution, Dhananjay Plaza, Near Bakaji Corner, Bavdhan, Pune, Maharashtra 411021'
 OFFICER = tbc('name or designation of the person who handles privacy grievances')
 
 def ul(items): return '<ul>%s</ul>' % ''.join('<li>%s</li>' % i for i in items)
@@ -128,7 +128,7 @@ def sections():
 <div class="contact-card">
 <dl>
 <dt>Legal entity</dt><dd>{ENTITY}</dd>
-<dt>Registered address</dt><dd>{ADDRESS}</dd>
+<dt>Office address</dt><dd>{ADDRESS}</dd>
 <dt>Privacy contact email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a> {tbc('a dedicated privacy email on your own domain, such as privacy@admissionaxis.com, is recommended instead of a shared Gmail address')}</dd>
 <dt>Official contact number</dt><dd><a href="tel:+919185159516">{PHONE}</a> (also on WhatsApp)</dd>
 <dt>Grievance contact</dt><dd>{OFFICER}</dd>
