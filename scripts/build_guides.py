@@ -317,10 +317,19 @@ def build_stream(pg):
     icon = '<span class="sp-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">%s</svg></span>' % sym
     ld = [crumbs_ld([('Home', '/'), (pg['name'], path)])]
     sfaq = []
-    for gs in pg['guides']:
-        if gs in BY and BY[gs]['faq'] and len(sfaq) < 4:
-            q, a = BY[gs]['faq'][0]
-            sfaq.append((q, a, gs))
+    if pg.get('faq'):
+        # This page chooses its own questions, so the answer matches the page's subject.
+        # An entry is (guide, index) or an inline (question, answer, guide).
+        for it in pg['faq']:
+            if isinstance(it[1], int):
+                q, a = BY[it[0]]['faq'][it[1]]; sfaq.append((q, a, it[0]))
+            else:
+                sfaq.append(it)
+    else:
+        for gs in pg['guides']:
+            if gs in BY and BY[gs]['faq'] and len(sfaq) < 4:
+                q, a = BY[gs]['faq'][0]
+                sfaq.append((q, a, gs))
     if sfaq:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage",
                    "mainEntity": [{"@type": "Question", "name": text_of(q), "acceptedAnswer": {"@type": "Answer", "text": text_of(a)}} for q, a, _ in sfaq]})
