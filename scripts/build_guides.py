@@ -60,6 +60,8 @@ def head(title, desc, path, extra_ld, robots=None):
 <meta name="color-scheme" content="light only">
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 {FONTS_STYLE}
 <link rel="stylesheet" href="/guides/guide.css?v={ver('guides/guide.css')}">
 {ld}<!-- Consent manager: loads optional tools (incl. Vercel Speed Insights) only after the visitor allows them -->
