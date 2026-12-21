@@ -328,3 +328,5 @@ main.nf{max-width:760px;padding-top:56px;padding-bottom:80px}
 .opt input:focus-visible+span{box-shadow:0 0 0 4px rgba(201,38,54,.28)}
 .sp-form .chk input[type=checkbox]{width:18px;height:18px;border-radius:5px}
 @media(max-width:380px){.opts:not(.two){grid-template-columns:1fr}}
+
+.foot li.foot-addr{margin-bottom:10px;line-height:1.55;color:#CBD3E6}

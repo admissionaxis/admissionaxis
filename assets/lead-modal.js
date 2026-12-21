@@ -15,6 +15,7 @@
     '.ll-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#F1F5F9;color:#121726;font-size:22px;line-height:1;cursor:pointer}',
     '.ll-x:focus-visible,.ll-card :focus-visible{outline:3px solid rgba(239,58,66,.45);outline-offset:2px}',
     'body .ll-card h2{margin:0 40px 4px 0;font:600 1.3rem/1.25 Poppins,system-ui,sans-serif;color:#121726;letter-spacing:0}',
+    '@media(max-width:480px){body .ll-card h2{font-size:1.2rem}}',
     '.ll-sub{margin:0 0 14px;font-size:.92rem;color:#556377}',
     '.ll-g{display:grid;gap:12px}',
     '.ll-2{grid-template-columns:1fr 1fr}',
@@ -48,7 +49,6 @@
     '.ll-compact .ll-f{min-height:44px;padding:9px 14px}.ll-compact .ll-opt span{min-height:40px;padding:6px 8px;font-size:.85rem}',
     '.ll-compact .ll-l{margin-bottom:3px;font-size:.82rem}.ll-compact .ll-sub{margin-bottom:10px;font-size:.88rem}',
     '.ll-compact .ll-box{font-size:.8rem;line-height:1.35}.ll-compact .ll-sub-btn{min-height:48px}',
-    '.ll-later{display:block;width:100%;margin:8px 0 0;min-height:44px;border:0;background:none;color:#556377;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer;text-decoration:underline}',
     '.ll-card:focus{outline:none}',
     '.ll-bar{position:fixed;z-index:79;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 18px;border:0;border-radius:9999px;background:linear-gradient(135deg,#EF3A42,#FF7A4D);color:#fff;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 16px 34px -12px rgba(239,58,66,.75);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}',
     '.ll-bar.on{opacity:1;transform:none;pointer-events:auto}',
@@ -56,6 +56,7 @@
     '.ll-bar:focus-visible{outline:3px solid #121726;outline-offset:3px}',
     '@media(min-width:641px){.ll-bar{right:auto;left:max(20px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));padding:0 24px}}',
     '@media(max-width:640px){html.ll-has-bar .aah{bottom:calc(76px + env(safe-area-inset-bottom))}}',
+    'html.ll-at-end .aah.on{opacity:0;transform:translateY(18px);pointer-events:none}',
     '@media(prefers-reduced-motion:reduce){.ll-bar{transition:none}}@media print{.ll-bar,.ll-ov{display:none!important}}'
   ].join('\n');
 
@@ -78,7 +79,7 @@
     '<div><label class="ll-box"><input type="checkbox" name="consent"><span>I agree to the processing of my personal information for education counselling and admission assistance, as described in the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>. *</span></label><p class="ll-err"></p></div>' +
     '<label class="ll-box ll-full"><input type="checkbox" name="marketing"><span>I would like to receive admission updates, educational opportunities and promotional communications from Admission Axis via WhatsApp, email, SMS or telephone. (Optional)</span></label>' +
     '<p class="ll-fine ll-full">Used only to reply to you. Manage your data any time in the <a href="/privacy-centre">Privacy Centre</a>.</p>' +
-    '<button type="submit" class="ll-sub-btn" id="ll-sub">Request a free call</button><button type="button" class="ll-later" id="ll-later" hidden>Not now</button><p class="ll-st" id="ll-st" role="status" aria-live="polite"></p>' +
+    '<button type="submit" class="ll-sub-btn" id="ll-sub">Request a free call</button><p class="ll-st" id="ll-st" role="status" aria-live="polite"></p>' +
     '</div></form></div></div>';
 
   var el, F, prev, t0, mode = 'full', BTN = 'Request a free call';
@@ -120,7 +121,6 @@
         window.AAConsent && AAConsent.suppressTracking && AAConsent.suppressTracking(true);
       }
     });
-    el.querySelector('#ll-later').addEventListener('click', close);
     el.addEventListener('wheel', function (e) {
       var c = el.querySelector('.ll-card');
       if (mode === 'timed' && c.scrollHeight <= c.clientHeight + 1) window.scrollBy(0, e.deltaY);
@@ -132,9 +132,8 @@
     mode = m;
     var timed = m === 'timed';
     el.classList.toggle('ll-compact', timed); el.classList.toggle('timed', timed);
-    el.querySelector('#ll-h').textContent = timed ? 'Want a free call back?' : 'Get a free counselling call';
-    el.querySelector('#ll-sb').textContent = timed ? 'Leave your details and a counsellor will call you. No fee is charged for this call.' : 'Tell us a little and we will call you. No fee is charged for this call.';
-    el.querySelector('#ll-later').hidden = !timed;
+    el.querySelector('#ll-h').textContent = timed ? 'Get a free call back' : 'Get a free counselling call';
+    el.querySelector('#ll-sb').textContent = timed ? 'Share your details and a counsellor will call you. No fee is charged for this call.' : 'Tell us a little and we will call you. No fee is charged for this call.';
     BTN = timed ? 'Request a call back' : 'Request a free call';
     el.querySelector('#ll-sub').textContent = BTN;
   }
@@ -205,7 +204,7 @@
   /* ---- Sticky "Talk to a counsellor" bar and a gentle timed prompt ---- */
   var path = location.pathname.replace(/\/+$/, ''), SKIP = /^\/(privacy-policy|privacy-centre|admin)/.test(path) || /404/.test(document.title);
   var DONE_KEY = 'aa_lead_done', N_KEY = 'aa_lead_prompts', FIRST = 15, SNOOZE = 300, MAXN = 3;
-  var bar, shown = 0, nextAt = FIRST;
+  var bar, shown = 0, nextAt = FIRST, atEnd = false;
   function store(k, v) { try { if (v === undefined) return window.localStorage.getItem(k); window.localStorage.setItem(k, v); } catch (e) {} }
   function sess(k, v) { try { if (v === undefined) return window.sessionStorage.getItem(k); window.sessionStorage.setItem(k, v); } catch (e) {} }
   function isDone() { var t = +store(DONE_KEY) || 0; return t && Date.now() - t < 30 * 864e5; }
@@ -213,7 +212,7 @@
   function snooze() { nextAt = shown + SNOOZE; }
   function syncBar() {
     if (!bar) return;
-    var on = (window.pageYOffset || document.documentElement.scrollTop) > 300 && !isOpen();
+    var on = (window.pageYOffset || document.documentElement.scrollTop) > 300 && !isOpen() && !atEnd;
     bar.classList.toggle('on', on);
     bar.tabIndex = on ? 0 : -1; bar.setAttribute('aria-hidden', on ? 'false' : 'true');
     document.documentElement.classList.toggle('ll-has-bar', on);
@@ -223,6 +222,10 @@
     bar.setAttribute('aria-hidden', 'true'); bar.tabIndex = -1;
     bar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Talk to a counsellor, free</span>';
     document.body.appendChild(bar);
+    var ft = document.querySelector('footer');
+    if (ft && 'IntersectionObserver' in window) new IntersectionObserver(function (en) {
+      atEnd = en[0].isIntersecting; document.documentElement.classList.toggle('ll-at-end', atEnd); syncBar();
+    }).observe(ft);
     var tick = false;
     window.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; syncBar(); }); }, { passive: true });
     syncBar();
