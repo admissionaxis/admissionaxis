@@ -333,6 +333,11 @@ def build_stream(pg):
     if sfaq:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage",
                    "mainEntity": [{"@type": "Question", "name": text_of(q), "acceptedAnswer": {"@type": "Answer", "text": text_of(a)}} for q, a, _ in sfaq]})
+    # Service markup: what this page offers, who provides it, where. No price is stated because none is published.
+    ld.append({"@context": "https://schema.org", "@type": "Service", "@id": DOMAIN + path + "#service",
+               "name": pg['name'] + " admission counselling", "serviceType": "Education and admission counselling",
+               "description": text_of(pg['desc']), "url": DOMAIN + path,
+               "provider": {"@id": DOMAIN + "/#organization"}, "areaServed": {"@type": "Country", "name": "India"}})
     out = head(pg['title'], pg['desc'], path, ld).replace('content="article"', 'content="website"')
     glance = ''.join('<div class="sp-g"><b>%s</b><span>%s</span></div>' % (a, b) for a, b in pg['glance'])
     sections = ''
