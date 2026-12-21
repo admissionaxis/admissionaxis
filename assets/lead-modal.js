@@ -36,6 +36,7 @@
     '.ll-st{margin:10px 0 0;font-size:.9rem;font-weight:600}.ll-st.bad{color:#B91C2C}',
     '.ll-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}',
     'body.ll-lock{overflow:hidden}',
+    '.ll-ov.timed .ll-x{display:none}',
     '.ll-ov.timed{background:rgba(18,23,38,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}',
     '.ll-card:focus{outline:none}',
     '.ll-ph{display:flex;align-items:stretch}.ll-ph .ll-f{border-radius:0 16px 16px 0}',
@@ -97,11 +98,11 @@
     css();
     var w = document.createElement('div'); w.innerHTML = HTML; el = w.firstElementChild; document.body.appendChild(el);
     F = el.querySelector('#ll-f');
-    el.querySelector('#ll-x').addEventListener('click', close);
-    el.addEventListener('click', function (e) { if (e.target === el) close(); });
+    el.querySelector('#ll-x').addEventListener('click', function () { close(false); });
+    el.addEventListener('click', function (e) { if (e.target === el) close(false); });
     document.addEventListener('keydown', function (e) {
       if (!el.classList.contains('on')) return;
-      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'Escape') { close(false); return; }
       if (e.key !== 'Tab') return;
       var f = [].filter.call(el.querySelectorAll('button,a[href],input:not([type=hidden]):not(.ll-hp),select'), function (n) { return n.offsetParent !== null && !n.disabled; });
       if (!f.length) return;
@@ -139,8 +140,10 @@
     else setTimeout(function () { el.querySelector('.ll-card').focus(); }, 60);
     syncBar();
   }
-  function close() {
+  function close(force) {
     if (!el || !isOpen()) return;
+    /* The timed prompt stays until the form is sent (or the visitor opens the Privacy Policy, where it never shows). */
+    if (mode === 'timed' && force !== true) return;
     var wasTimed = mode === 'timed';
     el.classList.remove('on'); document.body.classList.remove('ll-lock');
     prev && prev.focus && prev.focus();
@@ -174,7 +177,7 @@
       .then(function (r) {
         clearTimeout(to);
         if (r.ok) {
-          F.reset(); el.querySelector('#ll-minor').hidden = true; markDone(); close();
+          F.reset(); el.querySelector('#ll-minor').hidden = true; markDone(); close(true);
           if (window.AAThanks) AAThanks.show(minor); else document.dispatchEvent(new CustomEvent('aa-thanks', { detail: { minor: minor } }));
           window.AAConsent && AAConsent.track && AAConsent.track('generate_lead', { service: d.course });
         } else if (r.status === 429) say('bad', 'Too many requests. Please try again in a little while.');
@@ -241,5 +244,5 @@
     if (!isDone() && !navigator.webdriver && !/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) timer();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.AALead = { open: open, close: close };
+  window.AALead = { open: open, close: function () { close(false); } };
 })();
