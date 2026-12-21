@@ -3,19 +3,11 @@
   "exams": [
     {
       "name": "SNAP 2026",
-      "table_date": "13, 19 & 26 Dec",
-      "home_date": "13, 19 & 26 Dec",
+      "table_date": "26 Dec 2026 (last test; 13 & 19 Dec held)",
+      "home_date": "26 Dec (last test)",
       "anchor": "snap",
       "site_label": "snaptest.org",
       "site_url": "https://www.snaptest.org"
-    },
-    {
-      "name": "NMAT 2026",
-      "table_date": "Testing window till 20 Dec",
-      "home_date": "Window till 20 Dec",
-      "anchor": "nmat",
-      "site_label": "mba.com/exams/nmat",
-      "site_url": "https://www.mba.com/exams/nmat"
     },
     {
       "name": "XAT 2027",
@@ -32,6 +24,14 @@
       "anchor": "cmat",
       "site_label": "cmat.nta.nic.in",
       "site_url": "https://cmat.nta.nic.in"
+    },
+    {
+      "name": "NMAT 2026",
+      "table_date": "Testing window closed 20 Dec 2026",
+      "home_date": "Closed 20 Dec",
+      "anchor": "nmat",
+      "site_label": "mba.com/exams/nmat",
+      "site_url": "https://www.mba.com/exams/nmat"
     },
     {
       "name": "CAT 2026",
