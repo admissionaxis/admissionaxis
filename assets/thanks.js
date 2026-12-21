@@ -15,6 +15,7 @@
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && el.classList.contains('on')) hide(); });
   }
   function show(minor) {
+    try { localStorage.setItem('aa_lead_done', String(Date.now())); } catch (e) {}
     build();
     el.querySelector('#ty-s2').textContent = minor ? 'We call you, the parent or guardian, first' : 'A counsellor contacts you by phone, WhatsApp or email';
     prev = document.activeElement;

@@ -23,14 +23,7 @@
     '.ll-l{display:block;margin:0 0 5px;font-weight:600;font-size:.88rem;color:#121726}',
     '.ll-f{width:100%;box-sizing:border-box;min-height:48px;border:1px solid #D9DEE8;border-radius:16px;padding:12px 14px;font:inherit;font-size:16px;color:#121726;background:#fff}',
     '.ll-f:focus{outline:none;border-color:#EF3A42;box-shadow:0 0 0 3px rgba(239,58,66,.18)}',
-    '.ll-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}',
-    '.ll-opts.two{grid-template-columns:1fr 1fr}',
     '@media(max-width:380px){.ll-opts{grid-template-columns:1fr}}',
-    '.ll-opt{position:relative;display:block;margin:0}',
-    '.ll-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}',
-    '.ll-opt span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;border:1px solid #D9DEE8;border-radius:9999px;background:#fff;font-weight:600;font-size:.9rem;color:#121726;text-align:center}',
-    '.ll-opt input:checked+span{background:linear-gradient(135deg,#C92636,#D6303F);border-color:transparent;color:#fff}',
-    '.ll-opt input:focus-visible+span{outline:3px solid rgba(239,58,66,.45);outline-offset:2px}',
     '.ll-err{margin:4px 0 0;min-height:0;font-size:.82rem;color:#B91C2C}',
     '.ll-err:empty{display:none}',
     '.ll-box{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;line-height:1.45}',
@@ -44,12 +37,16 @@
     '.ll-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}',
     'body.ll-lock{overflow:hidden}',
     '.ll-ov.timed{background:rgba(18,23,38,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}',
-    '.ll-compact .ll-full{display:none!important}',
-    '.ll-compact .ll-g{gap:8px}.ll-compact .ll-card{padding-top:18px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}',
-    '.ll-compact .ll-f{min-height:44px;padding:9px 14px}.ll-compact .ll-opt span{min-height:40px;padding:6px 8px;font-size:.85rem}',
-    '.ll-compact .ll-l{margin-bottom:3px;font-size:.82rem}.ll-compact .ll-sub{margin-bottom:10px;font-size:.88rem}',
-    '.ll-compact .ll-box{font-size:.8rem;line-height:1.35}.ll-compact .ll-sub-btn{min-height:48px}',
     '.ll-card:focus{outline:none}',
+    '.ll-ph{display:flex;align-items:stretch}.ll-ph .ll-f{border-radius:0 16px 16px 0}',
+    '.ll-cc{display:flex;align-items:center;padding:0 14px;border:1px solid #D9DEE8;border-right:0;border-radius:16px 0 0 16px;background:#F6F8FC;color:#556377;font-size:16px;font-weight:600}',
+    'select.ll-f{background:#fff;color:#121726;-webkit-appearance:menulist;appearance:auto}',
+    '.ll-f::placeholder{color:#94A3B8}',
+    '.ll-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
+    '.ll-card{padding-top:18px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}.ll-g{gap:8px}',
+    '.ll-f{min-height:44px;padding:9px 14px}.ll-l{margin-bottom:3px;font-size:.84rem}',
+    '.ll-sub{margin-bottom:10px;font-size:.88rem;line-height:1.4}.ll-box{font-size:.8rem;line-height:1.35}.ll-sub-btn{min-height:48px}',
+    'body .ll-card h2{font-size:1.2rem}',
     '.ll-bar{position:fixed;z-index:79;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 18px;border:0;border-radius:9999px;background:linear-gradient(135deg,#EF3A42,#FF7A4D);color:#fff;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 16px 34px -12px rgba(239,58,66,.75);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}',
     '.ll-bar.on{opacity:1;transform:none;pointer-events:auto}',
     '.ll-bar svg{width:20px;height:20px;flex:none;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
@@ -60,35 +57,36 @@
     '@media(prefers-reduced-motion:reduce){.ll-bar{transition:none}}@media print{.ll-bar,.ll-ov{display:none!important}}'
   ].join('\n');
 
-  function opt(name, val, label) { return '<label class="ll-opt"><input type="radio" name="' + name + '" value="' + val + '"><span>' + label + '</span></label>'; }
+  var COURSES = ['MBA (CAT, XAT, SNAP…)', 'Engineering (JEE, MHT-CET)', 'Medical (NEET)', 'Law', 'Study abroad', 'Other'];
+  function sel(name, id, first, list) {
+    return '<select class="ll-f" id="' + id + '" name="' + name + '"><option value="">' + first + '</option>' + list.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select>';
+  }
   var HTML =
     '<div class="ll-ov" id="ll" role="dialog" aria-modal="true" aria-labelledby="ll-h"><div class="ll-card" tabindex="-1">' +
     '<button type="button" class="ll-x" id="ll-x" aria-label="Close">&times;</button>' +
-    '<h2 id="ll-h">Get a free counselling call</h2><p class="ll-sub" id="ll-sb">Tell us a little and we will call you. No fee is charged for this call.</p>' +
+    '<h2 id="ll-h">Get a free counselling call</h2><p class="ll-sub">Tell us your course and what you need help with. A counsellor will call you back. Free.</p>' +
     '<form id="ll-f" novalidate><div class="ll-g">' +
-    '<div class="ll-g ll-2"><div><label class="ll-l" for="ll-name">Full name *</label><input class="ll-f" id="ll-name" name="name" autocomplete="name" maxlength="100"><p class="ll-err"></p></div>' +
-    '<div><label class="ll-l" for="ll-phone">Phone number *</label><input class="ll-f" id="ll-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"><p class="ll-err"></p></div></div>' +
-    '<div><label class="ll-l" for="ll-email">Email address *</label><input class="ll-f" id="ll-email" name="email" type="email" autocomplete="email" maxlength="120"><p class="ll-err"></p></div>' +
-    '<div><span class="ll-l">I am a *</span><div class="ll-opts">' + opt('audience', 'Student', 'Student') + opt('audience', 'Parent', 'Parent') + opt('audience', 'Working Professional', 'Professional') + '</div><p class="ll-err"></p></div>' +
-    '<div><span class="ll-l">This enquiry is for someone who is *</span><div class="ll-opts two">' + opt('age_group', '18_or_above', '18 or above') + opt('age_group', 'under_18', 'Under 18') + '</div><p class="ll-err"></p></div>' +
+    '<div><label class="ll-l" for="ll-name">Your name *</label><input class="ll-f" id="ll-name" name="name" placeholder="Full name" autocomplete="name" maxlength="100"><p class="ll-err"></p></div>' +
+    '<div><label class="ll-l" for="ll-phone">Mobile number *</label><div class="ll-ph"><span class="ll-cc" aria-hidden="true">+91</span><input class="ll-f" id="ll-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel-national" maxlength="20"></div><p class="ll-err"></p></div>' +
+    '<div><label class="ll-l" for="ll-email">Email address *</label><input class="ll-f" id="ll-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120"><p class="ll-err"></p></div>' +
+    '<div class="ll-pair"><div><label class="ll-l" for="ll-aud">I am a *</label>' + sel('audience', 'll-aud', 'Choose', [['Student', 'Student'], ['Parent', 'Parent'], ['Working Professional', 'Professional']]) + '<p class="ll-err"></p></div>' +
+    '<div><label class="ll-l" for="ll-age">Student is *</label>' + sel('age_group', 'll-age', 'Choose', [['18_or_above', '18 or above'], ['under_18', 'Under 18']]) + '<p class="ll-err"></p></div></div>' +
     '<div class="ll-minor" id="ll-minor" hidden><strong>For students under 18, a parent or guardian must send this form.</strong> Enter your own name, phone and email. We do not collect a child’s phone or email here, and we will call you first.' +
     '<label class="ll-box" style="margin-top:8px"><input type="checkbox" name="guardian"><span>I am the parent or lawful guardian of this student.</span></label><p class="ll-err"></p></div>' +
-    '<div class="ll-g ll-2 ll-full"><div><label class="ll-l" for="ll-edu">Education level *</label><select class="ll-f" id="ll-edu" name="education"><option value="">Select</option><option>Class 10 or below</option><option>Class 11–12</option><option>Diploma</option><option>Undergraduate</option><option>Postgraduate</option><option>Working professional</option><option>Other</option></select><p class="ll-err"></p></div>' +
-    '<div><label class="ll-l" for="ll-svc">Help needed with *</label><select class="ll-f" id="ll-svc" name="service"><option value="">Select</option><option>Career Counselling</option><option>College Admissions</option><option>Both</option><option>Not sure yet</option></select><p class="ll-err"></p></div></div>' +
+    '<div><label class="ll-l" for="ll-course">Course you need help with *</label>' + sel('course', 'll-course', 'Choose a course', COURSES.map(function (c) { return [c, c]; })) + '<p class="ll-err"></p></div>' +
     '<input type="text" name="website" class="ll-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-    '<div><label class="ll-box"><input type="checkbox" name="consent"><span>I agree to the processing of my personal information for education counselling and admission assistance, as described in the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>. *</span></label><p class="ll-err"></p></div>' +
-    '<label class="ll-box ll-full"><input type="checkbox" name="marketing"><span>I would like to receive admission updates, educational opportunities and promotional communications from Admission Axis via WhatsApp, email, SMS or telephone. (Optional)</span></label>' +
-    '<p class="ll-fine ll-full">Used only to reply to you. Manage your data any time in the <a href="/privacy-centre">Privacy Centre</a>.</p>' +
-    '<button type="submit" class="ll-sub-btn" id="ll-sub">Request a free call</button><p class="ll-st" id="ll-st" role="status" aria-live="polite"></p>' +
+    '<div><label class="ll-box"><input type="checkbox" name="consent"><span>I agree to be contacted by Admission Axis about counselling, and to the processing of my personal information as described in the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>. *</span></label><p class="ll-err"></p></div>' +
+    '<label class="ll-box"><input type="checkbox" name="marketing"><span>Also send me admission updates and offers by WhatsApp, email, SMS or phone. (Optional)</span></label>' +
+    '<button type="submit" class="ll-sub-btn" id="ll-sub">Request a call back</button><p class="ll-st" id="ll-st" role="status" aria-live="polite"></p>' +
     '</div></form></div></div>';
 
-  var el, F, prev, t0, mode = 'full', BTN = 'Request a free call';
+  var el, F, prev, t0, mode = 'full';
   function err(node, m) {
     var box = node.closest('.ll-opts') ? node.closest('.ll-opts').parentNode : node.closest('div');
     var e = box && box.querySelector('.ll-err'); if (e) e.textContent = m || '';
     if (node.setAttribute) node.setAttribute('aria-invalid', m ? 'true' : 'false');
   }
-  function checked(n) { var r = F.querySelector('input[name=' + n + ']:checked'); return r ? r.value : ''; }
+  function checked(n) { return F.elements[n].value; }
   function say(cls, html) { var s = el.querySelector('#ll-st'); s.className = 'll-st ' + cls; s.innerHTML = html; }
 
   var cssDone = false;
@@ -110,14 +108,17 @@
       var a = f[0], z = f[f.length - 1];
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     });
-    F.addEventListener('input', function (e) { err(e.target, ''); });
+    F.addEventListener('input', function (e) {
+      err(e.target, '');
+      if (e.target.name === 'phone') e.target.value = e.target.value.replace(/[^0-9]/g, '').replace(/^(91|0)(?=[0-9]{10})/, '').slice(0, 10);
+    });
     F.addEventListener('change', function (e) {
       err(e.target, '');
       if (e.target.name !== 'age_group') return;
       var minor = e.target.value === 'under_18';
       el.querySelector('#ll-minor').hidden = !minor;
       if (minor) {
-        F.querySelector('input[name=audience][value=Parent]').checked = true;
+        F.elements.audience.value = 'Parent';
         window.AAConsent && AAConsent.suppressTracking && AAConsent.suppressTracking(true);
       }
     });
@@ -128,15 +129,7 @@
     F.addEventListener('submit', submit);
   }
 
-  function setMode(m) {
-    mode = m;
-    var timed = m === 'timed';
-    el.classList.toggle('ll-compact', timed); el.classList.toggle('timed', timed);
-    el.querySelector('#ll-h').textContent = timed ? 'Get a free call back' : 'Get a free counselling call';
-    el.querySelector('#ll-sb').textContent = timed ? 'Share your details and a counsellor will call you. No fee is charged for this call.' : 'Tell us a little and we will call you. No fee is charged for this call.';
-    BTN = timed ? 'Request a call back' : 'Request a free call';
-    el.querySelector('#ll-sub').textContent = BTN;
-  }
+  function setMode(m) { mode = m; el.classList.toggle('timed', m === 'timed'); }
   function isOpen() { return !!el && el.classList.contains('on'); }
   function open(m) {
     build(); setMode(m === 'timed' ? 'timed' : 'full');
@@ -160,14 +153,11 @@
     var f = F.elements, ok = true, first = null, minor = checked('age_group') === 'under_18';
     function bad(n, m) { err(n, m); ok = false; first = first || n; }
     f.name.value.trim().length >= 2 ? err(f.name) : bad(f.name, 'Please enter your full name.');
-    /^\+?[0-9\s-]{10,15}$/.test(f.phone.value.trim()) ? err(f.phone) : bad(f.phone, 'Enter a valid phone number.');
+    /^[6-9][0-9]{9}$/.test(f.phone.value.trim()) ? err(f.phone) : bad(f.phone, 'Enter a valid 10-digit mobile number.');
     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()) ? err(f.email) : bad(f.email, 'Enter a valid email address.');
-    var aud = F.querySelector('input[name=audience]'); checked('audience') ? err(aud) : bad(aud, 'Please choose one.');
-    var age = F.querySelector('input[name=age_group]'); checked('age_group') ? err(age) : bad(age, 'Please choose one.');
-    if (mode === 'full') {
-      f.education.value ? err(f.education) : bad(f.education, 'Please choose one.');
-      f.service.value ? err(f.service) : bad(f.service, 'Please choose one.');
-    }
+    var aud = f.audience; aud.value ? err(aud) : bad(aud, 'Please choose one.');
+    var age = f.age_group; age.value ? err(age) : bad(age, 'Please choose one.');
+    f.course.value ? err(f.course) : bad(f.course, 'Please choose a course.');
     if (minor) {
       if (checked('audience') !== 'Parent') bad(aud, 'For students under 18, a parent or guardian must send this form.');
       f.guardian.checked ? err(f.guardian) : bad(f.guardian, 'Please confirm you are the parent or guardian.');
@@ -176,8 +166,8 @@
     if (!ok) { first.focus(); return; }
 
     var SUB = el.querySelector('#ll-sub'); SUB.disabled = true; SUB.textContent = 'Sending…';
-    var d = { name: f.name.value, phone: f.phone.value, email: f.email.value, audience: checked('audience'), education: f.education.value || 'Other', service: f.service.value || 'Not sure yet',
-      course: '', message: mode === 'timed' ? 'Source: quick call-back pop-up (timed)' : 'Source: call-back pop-up (button)', website: f.website.value, consent: f.consent.checked, marketing: f.marketing.checked,
+    var d = { name: f.name.value, phone: '+91' + f.phone.value.trim(), email: f.email.value, audience: checked('audience'), education: 'Other', service: 'Not sure yet',
+      course: f.course.value, message: mode === 'timed' ? 'Source: call-back pop-up (shown after 20 seconds)' : 'Source: call-back pop-up (button)', website: f.website.value, consent: f.consent.checked, marketing: f.marketing.checked,
       age_group: checked('age_group'), guardian: f.guardian.checked, elapsed: Date.now() - t0 };
     var ac = new AbortController(), to = setTimeout(function () { ac.abort(); }, 12000);
     fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ac.signal })
@@ -186,13 +176,13 @@
         if (r.ok) {
           F.reset(); el.querySelector('#ll-minor').hidden = true; markDone(); close();
           if (window.AAThanks) AAThanks.show(minor); else document.dispatchEvent(new CustomEvent('aa-thanks', { detail: { minor: minor } }));
-          window.AAConsent && AAConsent.track && AAConsent.track('generate_lead', { service: d.service });
+          window.AAConsent && AAConsent.track && AAConsent.track('generate_lead', { service: d.course });
         } else if (r.status === 429) say('bad', 'Too many requests. Please try again in a little while.');
         else if (r.status === 400) say('bad', 'Please check the form and try again.');
         else throw new Error('x');
       })
       .catch(function () { clearTimeout(to); say('bad', 'We could not send your request. Please <a href="https://wa.me/919185159516">message us on WhatsApp</a> or try again.'); })
-      .then(function () { SUB.disabled = false; SUB.textContent = BTN; });
+      .then(function () { SUB.disabled = false; SUB.textContent = 'Request a call back'; });
   }
 
   document.addEventListener('click', function (e) {
@@ -203,11 +193,11 @@
 
   /* ---- Sticky "Talk to a counsellor" bar and a gentle timed prompt ---- */
   var path = location.pathname.replace(/\/+$/, ''), SKIP = /^\/(privacy-policy|privacy-centre|admin)/.test(path) || /404/.test(document.title);
-  var DONE_KEY = 'aa_lead_done', N_KEY = 'aa_lead_prompts', FIRST = 15, SNOOZE = 300, MAXN = 3;
+  var DONE_KEY = 'aa_lead_done', N_KEY = 'aa_lead_prompts', FIRST = 20, SNOOZE = 300, MAXN = 3;
   var bar, shown = 0, nextAt = FIRST, atEnd = false;
   function store(k, v) { try { if (v === undefined) return window.localStorage.getItem(k); window.localStorage.setItem(k, v); } catch (e) {} }
   function sess(k, v) { try { if (v === undefined) return window.sessionStorage.getItem(k); window.sessionStorage.setItem(k, v); } catch (e) {} }
-  function isDone() { var t = +store(DONE_KEY) || 0; return t && Date.now() - t < 30 * 864e5; }
+  function isDone() { var t = +store(DONE_KEY) || 0; return t && Date.now() - t < 365 * 864e5; }
   function markDone() { store(DONE_KEY, String(Date.now())); }
   function snooze() { nextAt = shown + SNOOZE; }
   function syncBar() {
