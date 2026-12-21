@@ -60,17 +60,21 @@ def head(title, desc, path, extra_ld, robots=None):
 <meta name="color-scheme" content="light only">
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 {FONTS_STYLE}
 <link rel="stylesheet" href="/guides/guide.css?v={ver('guides/guide.css')}">
 {ld}<!-- Consent manager: loads optional tools (incl. Vercel Speed Insights) only after the visitor allows them -->
 <script defer src="/assets/consent.js?v={ver('assets/consent.js')}"></script>
 <script defer src="/assets/helper.js?v={ver('assets/helper.js')}"></script>
+<script defer src="/assets/thanks.js?v={ver('assets/thanks.js')}"></script>
+<script defer src="/assets/lead-modal.js?v={ver('assets/lead-modal.js')}"></script>
 </head>
 <body id="top">
 <header class="top"><div class="wrap">
   <a href="/" aria-label="Admission Axis home"><img src="/assets/logo-header-124.webp" alt="Admission Axis" width="200" height="129"></a>
   <nav aria-label="Main"><a href="/">Home</a><a href="/#career">Career Counselling</a><a href="/#admissions">College Admissions</a><a href="/guides/">Guides</a><a href="/#contact">Contact</a></nav>
-  <a class="btn" href="/#contact">Book a consultation</a>
+  <a class="btn" href="/#contact" data-lead>Book a consultation</a>
 </div></header>
 '''
 
@@ -80,7 +84,7 @@ FOOT = f'''<footer><div class="wrap foot">
   <div><p class="foot-h">Streams</p><ul class="foot-2">{STREAM_LI}</ul></div>
   <div><p class="foot-h">Resources</p><ul><li><a href="/guides/">All guides</a></li><li><a href="/#contact">Contact Us</a></li></ul></div>
   <div><p class="foot-h">Legal</p><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/privacy-centre">Privacy Centre</a></li><li><a href="/privacy-centre#cookies" data-cookie-prefs>Cookie Preferences</a></li></ul></div>
-  <div><p class="foot-h">Contact</p><ul><li><a href="tel:+919185159516">+91 91851 59516</a></li><li><a href="mailto:contact.admissionaxis@gmail.com">contact.admissionaxis@gmail.com</a></li><li><a href="https://www.instagram.com/admission.axis/" target="_blank" rel="me noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="si"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Instagram</a></li><li><a href="https://www.linkedin.com/in/admissionaxis/" target="_blank" rel="me noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="si"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></svg>LinkedIn</a></li></ul></div>
+  <div><p class="foot-h">Contact</p><ul><li class="foot-addr">Admission Axis Office,<br>3rd Floor, Carrier Solution,<br>Dhananjay Plaza, Near Bakaji Corner,<br>Bavdhan, Pune, Maharashtra 411021</li><li><a href="tel:+919185159516">+91 91851 59516</a></li><li><a href="mailto:contact.admissionaxis@gmail.com">contact.admissionaxis@gmail.com</a></li><li><a href="https://www.instagram.com/admission.axis/" target="_blank" rel="me noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="si"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Instagram</a></li><li><a href="https://www.linkedin.com/in/admissionaxis/" target="_blank" rel="me noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="si"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></svg>LinkedIn</a></li></ul></div>
 </div>
 <div class="wrap foot-bot"><span>© 2026 Admission Axis. All rights reserved.</span></div>
 </footer>
@@ -143,7 +147,7 @@ def build_guide(g):
       <h2 id="faqs">Frequently asked questions</h2>
       <div class="faq">{faq_html}</div>
       {share_row(g['h1'], path)}
-      <section class="cta"><h2>Talk to an Admission Axis counsellor</h2><p>Get a realistic plan for your exam, colleges and counselling rounds. We guide, you decide.</p><div class="row"><a class="btn" href="/#contact">Book a consultation</a><a class="btn ghost" href="{PHONE_LINK}" target="_blank" rel="noopener">WhatsApp us</a></div></section>
+      <section class="cta"><h2>Talk to an Admission Axis counsellor</h2><p>Get a realistic plan for your exam, colleges and counselling rounds. We guide, you decide.</p><div class="row"><a class="btn" href="/#contact" data-lead>Book a consultation</a><a class="btn ghost" href="{PHONE_LINK}" target="_blank" rel="noopener">WhatsApp us</a></div></section>
       <h2 id="sources">Official sources</h2>
       <ul class="sources">{src}</ul>
       <p class="note">Dates, patterns and rules change every year. This guide reflects official notices as reported up to {g['updated']}. Always confirm on the official website before you register or pay.</p>
@@ -151,7 +155,7 @@ def build_guide(g):
       <ul class="related">{rel}</ul>
       {stream_box}
     </article>
-    <aside><div class="toc"><p>On this page</p><ol>{toc}</ol><a class="btn" href="/#contact">Get a counselling call</a></div></aside>
+    <aside><div class="toc"><p>On this page</p><ol>{toc}</ol><a class="btn" href="/#contact" data-lead>Get a counselling call</a></div></aside>
   </div>
 </main>
 '''
@@ -179,7 +183,7 @@ def build_hub():
   <h1>Exam and admission guides, in plain language</h1>
   <p class="lede">Dates, patterns, eligibility, results and counselling for India’s main entrance exams, checked against official notices. Last reviewed {REVIEWED}.</p>
   {blocks}
-  <section class="cta"><h2>Not sure which exam or college fits you?</h2><p>Share your scores and goals, and a counsellor will help you build a realistic plan.</p><div class="row"><a class="btn" href="/#contact">Book a consultation</a><a class="btn ghost" href="{PHONE_LINK}" target="_blank" rel="noopener">WhatsApp us</a></div></section>
+  <section class="cta"><h2>Not sure which exam or college fits you?</h2><p>Share your scores and goals, and a counsellor will help you build a realistic plan.</p><div class="row"><a class="btn" href="/#contact" data-lead>Book a consultation</a><a class="btn ghost" href="{PHONE_LINK}" target="_blank" rel="noopener">WhatsApp us</a></div></section>
 </main>
 '''
     out += FOOT
@@ -372,7 +376,7 @@ def build_stream(pg):
 <div class="wrap sp-body">{sections}
 <section class="sp-cta"><h2>Not sure where to start?</h2><p>Message us on WhatsApp or <a href="/#contact">use the full enquiry form</a>. We reply with honest, official-source guidance.</p><a class="btn" href="{PHONE_LINK}" target="_blank" rel="noopener">Chat on WhatsApp</a></section>
 </div></main>
-<script defer src="/assets/thanks.js?v={ver('assets/thanks.js')}"></script>
+
 <script defer src="/assets/stream-form.js?v={ver('assets/stream-form.js')}"></script>
 """
     out += FOOT
