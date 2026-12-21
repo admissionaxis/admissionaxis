@@ -41,14 +41,29 @@
     '.ll-sub-btn:disabled{opacity:.7;cursor:wait}',
     '.ll-st{margin:10px 0 0;font-size:.9rem;font-weight:600}.ll-st.bad{color:#B91C2C}',
     '.ll-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}',
-    'body.ll-lock{overflow:hidden}'
+    'body.ll-lock{overflow:hidden}',
+    '.ll-ov.timed{background:rgba(18,23,38,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}',
+    '.ll-compact .ll-full{display:none!important}',
+    '.ll-compact .ll-g{gap:8px}.ll-compact .ll-card{padding-top:18px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}',
+    '.ll-compact .ll-f{min-height:44px;padding:9px 14px}.ll-compact .ll-opt span{min-height:40px;padding:6px 8px;font-size:.85rem}',
+    '.ll-compact .ll-l{margin-bottom:3px;font-size:.82rem}.ll-compact .ll-sub{margin-bottom:10px;font-size:.88rem}',
+    '.ll-compact .ll-box{font-size:.8rem;line-height:1.35}.ll-compact .ll-sub-btn{min-height:48px}',
+    '.ll-later{display:block;width:100%;margin:8px 0 0;min-height:44px;border:0;background:none;color:#556377;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer;text-decoration:underline}',
+    '.ll-card:focus{outline:none}',
+    '.ll-bar{position:fixed;z-index:79;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 18px;border:0;border-radius:9999px;background:linear-gradient(135deg,#EF3A42,#FF7A4D);color:#fff;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 16px 34px -12px rgba(239,58,66,.75);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}',
+    '.ll-bar.on{opacity:1;transform:none;pointer-events:auto}',
+    '.ll-bar svg{width:20px;height:20px;flex:none;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+    '.ll-bar:focus-visible{outline:3px solid #121726;outline-offset:3px}',
+    '@media(min-width:641px){.ll-bar{right:auto;left:max(20px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));padding:0 24px}}',
+    '@media(max-width:640px){html.ll-has-bar .aah{bottom:calc(76px + env(safe-area-inset-bottom))}}',
+    '@media(prefers-reduced-motion:reduce){.ll-bar{transition:none}}@media print{.ll-bar,.ll-ov{display:none!important}}'
   ].join('\n');
 
   function opt(name, val, label) { return '<label class="ll-opt"><input type="radio" name="' + name + '" value="' + val + '"><span>' + label + '</span></label>'; }
   var HTML =
-    '<div class="ll-ov" id="ll" role="dialog" aria-modal="true" aria-labelledby="ll-h"><div class="ll-card">' +
+    '<div class="ll-ov" id="ll" role="dialog" aria-modal="true" aria-labelledby="ll-h"><div class="ll-card" tabindex="-1">' +
     '<button type="button" class="ll-x" id="ll-x" aria-label="Close">&times;</button>' +
-    '<h2 id="ll-h">Get a free counselling call</h2><p class="ll-sub">Tell us a little and we will call you. No fee is charged for this call.</p>' +
+    '<h2 id="ll-h">Get a free counselling call</h2><p class="ll-sub" id="ll-sb">Tell us a little and we will call you. No fee is charged for this call.</p>' +
     '<form id="ll-f" novalidate><div class="ll-g">' +
     '<div class="ll-g ll-2"><div><label class="ll-l" for="ll-name">Full name *</label><input class="ll-f" id="ll-name" name="name" autocomplete="name" maxlength="100"><p class="ll-err"></p></div>' +
     '<div><label class="ll-l" for="ll-phone">Phone number *</label><input class="ll-f" id="ll-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"><p class="ll-err"></p></div></div>' +
@@ -57,16 +72,16 @@
     '<div><span class="ll-l">This enquiry is for someone who is *</span><div class="ll-opts two">' + opt('age_group', '18_or_above', '18 or above') + opt('age_group', 'under_18', 'Under 18') + '</div><p class="ll-err"></p></div>' +
     '<div class="ll-minor" id="ll-minor" hidden><strong>For students under 18, a parent or guardian must send this form.</strong> Enter your own name, phone and email. We do not collect a child’s phone or email here, and we will call you first.' +
     '<label class="ll-box" style="margin-top:8px"><input type="checkbox" name="guardian"><span>I am the parent or lawful guardian of this student.</span></label><p class="ll-err"></p></div>' +
-    '<div class="ll-g ll-2"><div><label class="ll-l" for="ll-edu">Education level *</label><select class="ll-f" id="ll-edu" name="education"><option value="">Select</option><option>Class 10 or below</option><option>Class 11–12</option><option>Diploma</option><option>Undergraduate</option><option>Postgraduate</option><option>Working professional</option><option>Other</option></select><p class="ll-err"></p></div>' +
+    '<div class="ll-g ll-2 ll-full"><div><label class="ll-l" for="ll-edu">Education level *</label><select class="ll-f" id="ll-edu" name="education"><option value="">Select</option><option>Class 10 or below</option><option>Class 11–12</option><option>Diploma</option><option>Undergraduate</option><option>Postgraduate</option><option>Working professional</option><option>Other</option></select><p class="ll-err"></p></div>' +
     '<div><label class="ll-l" for="ll-svc">Help needed with *</label><select class="ll-f" id="ll-svc" name="service"><option value="">Select</option><option>Career Counselling</option><option>College Admissions</option><option>Both</option><option>Not sure yet</option></select><p class="ll-err"></p></div></div>' +
     '<input type="text" name="website" class="ll-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
     '<div><label class="ll-box"><input type="checkbox" name="consent"><span>I agree to the processing of my personal information for education counselling and admission assistance, as described in the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>. *</span></label><p class="ll-err"></p></div>' +
-    '<label class="ll-box"><input type="checkbox" name="marketing"><span>I would like to receive admission updates, educational opportunities and promotional communications from Admission Axis via WhatsApp, email, SMS or telephone. (Optional)</span></label>' +
-    '<p class="ll-fine">Used only to reply to you. Manage your data any time in the <a href="/privacy-centre">Privacy Centre</a>.</p>' +
-    '<button type="submit" class="ll-sub-btn" id="ll-sub">Request a free call</button><p class="ll-st" id="ll-st" role="status" aria-live="polite"></p>' +
+    '<label class="ll-box ll-full"><input type="checkbox" name="marketing"><span>I would like to receive admission updates, educational opportunities and promotional communications from Admission Axis via WhatsApp, email, SMS or telephone. (Optional)</span></label>' +
+    '<p class="ll-fine ll-full">Used only to reply to you. Manage your data any time in the <a href="/privacy-centre">Privacy Centre</a>.</p>' +
+    '<button type="submit" class="ll-sub-btn" id="ll-sub">Request a free call</button><button type="button" class="ll-later" id="ll-later" hidden>Not now</button><p class="ll-st" id="ll-st" role="status" aria-live="polite"></p>' +
     '</div></form></div></div>';
 
-  var el, F, prev, t0;
+  var el, F, prev, t0, mode = 'full', BTN = 'Request a free call';
   function err(node, m) {
     var box = node.closest('.ll-opts') ? node.closest('.ll-opts').parentNode : node.closest('div');
     var e = box && box.querySelector('.ll-err'); if (e) e.textContent = m || '';
@@ -75,9 +90,12 @@
   function checked(n) { var r = F.querySelector('input[name=' + n + ']:checked'); return r ? r.value : ''; }
   function say(cls, html) { var s = el.querySelector('#ll-st'); s.className = 'll-st ' + cls; s.innerHTML = html; }
 
+  var cssDone = false;
+  function css() { if (cssDone) return; cssDone = true; var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); }
+
   function build() {
     if (el) return;
-    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    css();
     var w = document.createElement('div'); w.innerHTML = HTML; el = w.firstElementChild; document.body.appendChild(el);
     F = el.querySelector('#ll-f');
     el.querySelector('#ll-x').addEventListener('click', close);
@@ -102,19 +120,40 @@
         window.AAConsent && AAConsent.suppressTracking && AAConsent.suppressTracking(true);
       }
     });
+    el.querySelector('#ll-later').addEventListener('click', close);
+    el.addEventListener('wheel', function (e) {
+      var c = el.querySelector('.ll-card');
+      if (mode === 'timed' && c.scrollHeight <= c.clientHeight + 1) window.scrollBy(0, e.deltaY);
+    }, { passive: true });
     F.addEventListener('submit', submit);
   }
 
-  function open(ev) {
-    build();
+  function setMode(m) {
+    mode = m;
+    var timed = m === 'timed';
+    el.classList.toggle('ll-compact', timed); el.classList.toggle('timed', timed);
+    el.querySelector('#ll-h').textContent = timed ? 'Want a free call back?' : 'Get a free counselling call';
+    el.querySelector('#ll-sb').textContent = timed ? 'Leave your details and a counsellor will call you. No fee is charged for this call.' : 'Tell us a little and we will call you. No fee is charged for this call.';
+    el.querySelector('#ll-later').hidden = !timed;
+    BTN = timed ? 'Request a call back' : 'Request a free call';
+    el.querySelector('#ll-sub').textContent = BTN;
+  }
+  function isOpen() { return !!el && el.classList.contains('on'); }
+  function open(m) {
+    build(); setMode(m === 'timed' ? 'timed' : 'full');
     prev = document.activeElement; t0 = Date.now();
-    el.classList.add('on'); document.body.classList.add('ll-lock');
-    setTimeout(function () { var n = F.elements.name; n && n.focus(); }, 60);
+    el.classList.add('on');
+    if (mode === 'full') { document.body.classList.add('ll-lock'); setTimeout(function () { var n = F.elements.name; n && n.focus(); }, 60); }
+    else setTimeout(function () { el.querySelector('.ll-card').focus(); }, 60);
+    syncBar();
   }
   function close() {
-    if (!el) return;
+    if (!el || !isOpen()) return;
+    var wasTimed = mode === 'timed';
     el.classList.remove('on'); document.body.classList.remove('ll-lock');
     prev && prev.focus && prev.focus();
+    if (wasTimed) snooze();
+    syncBar();
   }
 
   function submit(ev) {
@@ -126,8 +165,10 @@
     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()) ? err(f.email) : bad(f.email, 'Enter a valid email address.');
     var aud = F.querySelector('input[name=audience]'); checked('audience') ? err(aud) : bad(aud, 'Please choose one.');
     var age = F.querySelector('input[name=age_group]'); checked('age_group') ? err(age) : bad(age, 'Please choose one.');
-    f.education.value ? err(f.education) : bad(f.education, 'Please choose one.');
-    f.service.value ? err(f.service) : bad(f.service, 'Please choose one.');
+    if (mode === 'full') {
+      f.education.value ? err(f.education) : bad(f.education, 'Please choose one.');
+      f.service.value ? err(f.service) : bad(f.service, 'Please choose one.');
+    }
     if (minor) {
       if (checked('audience') !== 'Parent') bad(aud, 'For students under 18, a parent or guardian must send this form.');
       f.guardian.checked ? err(f.guardian) : bad(f.guardian, 'Please confirm you are the parent or guardian.');
@@ -136,15 +177,15 @@
     if (!ok) { first.focus(); return; }
 
     var SUB = el.querySelector('#ll-sub'); SUB.disabled = true; SUB.textContent = 'Sending…';
-    var d = { name: f.name.value, phone: f.phone.value, email: f.email.value, audience: checked('audience'), education: f.education.value, service: f.service.value,
-      course: '', message: '', website: f.website.value, consent: f.consent.checked, marketing: f.marketing.checked,
+    var d = { name: f.name.value, phone: f.phone.value, email: f.email.value, audience: checked('audience'), education: f.education.value || 'Other', service: f.service.value || 'Not sure yet',
+      course: '', message: mode === 'timed' ? 'Source: quick call-back pop-up (timed)' : 'Source: call-back pop-up (button)', website: f.website.value, consent: f.consent.checked, marketing: f.marketing.checked,
       age_group: checked('age_group'), guardian: f.guardian.checked, elapsed: Date.now() - t0 };
     var ac = new AbortController(), to = setTimeout(function () { ac.abort(); }, 12000);
     fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ac.signal })
       .then(function (r) {
         clearTimeout(to);
         if (r.ok) {
-          F.reset(); el.querySelector('#ll-minor').hidden = true; close();
+          F.reset(); el.querySelector('#ll-minor').hidden = true; markDone(); close();
           if (window.AAThanks) AAThanks.show(minor); else document.dispatchEvent(new CustomEvent('aa-thanks', { detail: { minor: minor } }));
           window.AAConsent && AAConsent.track && AAConsent.track('generate_lead', { service: d.service });
         } else if (r.status === 429) say('bad', 'Too many requests. Please try again in a little while.');
@@ -152,13 +193,60 @@
         else throw new Error('x');
       })
       .catch(function () { clearTimeout(to); say('bad', 'We could not send your request. Please <a href="https://wa.me/919185159516">message us on WhatsApp</a> or try again.'); })
-      .then(function () { SUB.disabled = false; SUB.textContent = 'Request a free call'; });
+      .then(function () { SUB.disabled = false; SUB.textContent = BTN; });
   }
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-lead]');
     if (!a || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault(); e.stopImmediatePropagation(); open();
+    e.preventDefault(); e.stopImmediatePropagation(); open('full');
   }, true);
+
+  /* ---- Sticky "Talk to a counsellor" bar and a gentle timed prompt ---- */
+  var path = location.pathname.replace(/\/+$/, ''), SKIP = /^\/(privacy-policy|privacy-centre|admin)/.test(path) || /404/.test(document.title);
+  var DONE_KEY = 'aa_lead_done', N_KEY = 'aa_lead_prompts', FIRST = 15, SNOOZE = 300, MAXN = 3;
+  var bar, shown = 0, nextAt = FIRST;
+  function store(k, v) { try { if (v === undefined) return window.localStorage.getItem(k); window.localStorage.setItem(k, v); } catch (e) {} }
+  function sess(k, v) { try { if (v === undefined) return window.sessionStorage.getItem(k); window.sessionStorage.setItem(k, v); } catch (e) {} }
+  function isDone() { var t = +store(DONE_KEY) || 0; return t && Date.now() - t < 30 * 864e5; }
+  function markDone() { store(DONE_KEY, String(Date.now())); }
+  function snooze() { nextAt = shown + SNOOZE; }
+  function syncBar() {
+    if (!bar) return;
+    var on = (window.pageYOffset || document.documentElement.scrollTop) > 300 && !isOpen();
+    bar.classList.toggle('on', on);
+    bar.tabIndex = on ? 0 : -1; bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    document.documentElement.classList.toggle('ll-has-bar', on);
+  }
+  function makeBar() {
+    bar = document.createElement('button'); bar.type = 'button'; bar.className = 'll-bar'; bar.setAttribute('data-lead', '');
+    bar.setAttribute('aria-hidden', 'true'); bar.tabIndex = -1;
+    bar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Talk to a counsellor, free</span>';
+    document.body.appendChild(bar);
+    var tick = false;
+    window.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; syncBar(); }); }, { passive: true });
+    syncBar();
+  }
+  function visible(n) { return !!n && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== 'hidden'; }
+  function blocked() {
+    var a = document.activeElement;
+    if (isOpen() || visible(document.getElementById('ty')) || visible(document.querySelector('.aac-bar')) || visible(document.querySelector('.aac-ov'))) return true;
+    return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+  }
+  function timer() {
+    setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      shown++;
+      if (shown < nextAt || (+sess(N_KEY) || 0) >= MAXN || isDone() || blocked()) return;
+      sess(N_KEY, String((+sess(N_KEY) || 0) + 1));
+      open('timed');
+    }, 1000);
+  }
+  function init() {
+    if (SKIP) return;
+    css(); makeBar();
+    if (!isDone() && !navigator.webdriver && !/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) timer();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.AALead = { open: open, close: close };
 })();
