@@ -95,7 +95,7 @@ body .s19{background:#6f8cff;--x:0;--y:-70px}
 body .s20{background:#EF3A42;--x:4px;--y:72px}
 body .s21{border:1.5px solid #121726;color:#121726;background:#fff}
 body .sr-none a{font-weight:600;color:#C8202B;text-decoration:underline}
-.pb-more{display:none}@media(min-width:641px){.pb-more{display:inline}}
+.nbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;background:#121726;color:#fff;font-size:.875rem;line-height:1.4;padding:9px max(14px,env(safe-area-inset-right,0px)) 9px max(14px,env(safe-area-inset-left,0px));text-align:center}.nbar p{margin:0}.nbar strong{font-weight:700}.nbar .nb-a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#121726;background:#fff;border-radius:999px;padding:5px 14px;text-decoration:none;white-space:nowrap}.nbar .nb-a.nb-g{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}.nbar .nb-a:hover{filter:brightness(.94)}.nbar .nb-a:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(max-width:640px){.nbar{font-size:.8125rem;padding-top:8px;padding-bottom:8px}.nbar .nb-a{padding:6px 12px}}.nbar .nb-t{display:inline}@media(max-width:640px){.nbar .nb-t{display:none}.nbar{gap:6px 8px}.nbar p{flex:0 0 100%}.nbar .nb-a{font-size:.8125rem;padding:6px 12px}}.pb-more{display:none}@media(min-width:641px){.pb-more{display:inline}}
 /* Section headings that were h1: keep the original large look while the page has a single h1 */
 body h2.vh1{font-size:clamp(2rem,4.6vw,3.4rem)!important;line-height:1.15!important;font-weight:700!important;letter-spacing:-.015em!important}
 @media(max-width:640px){body h2.vh1{font-size:clamp(1.9rem,9.5vw,2.55rem)!important;line-height:1.12!important}}
@@ -360,7 +360,7 @@ body #contact form#enq{color:#334155;background:#fff;border:0;box-shadow:0 24px 
 <svg aria-hidden="true" class="s2"><symbol id="sp" viewBox="0 0 24 24"><path d="M12 0l2.7 9.3L24 12l-9.3 2.7L12 24l-2.7-9.3L0 12l9.3-2.7z"/></symbol></svg>
 
 <div id="prog"></div>
-<div class="grad text-center text-white text-sm font-medium py-2 px-4">Now guiding students for the 2027 intake<span class="pb-more">: MBA, engineering, medical and study abroad</span>. <a href="#contact" data-lead class="underline font-semibold">Book a consultation →</a></div>
+<!--cms:notice--><div class="nbar" role="region" aria-label="Announcement"><p><strong>CAT 2026 result is out.</strong> <span class="nb-t">Check your scorecard on the official CAT website, then plan your next steps.</span></p><a class="nb-a" href="https://iimcat.ac.in" target="_blank" rel="noopener">Open iimcat.ac.in <span aria-hidden="true">↗</span></a><a class="nb-a nb-g" href="/guides/cat-result-2026-what-to-do/">What to do next <span aria-hidden="true">→</span></a></div><!--/cms-->
 
 <header class="sticky top-0 z-50 px-3 pt-3">
   <nav class="mx-auto max-w-6xl xl:max-w-7xl flex items-center justify-between gap-6 rounded-full bg-white/90 pl-5 pr-2 py-2" aria-label="Main">
@@ -952,7 +952,7 @@ const gUrl=q=>'https://www.google.com/search?q='+encodeURIComponent(q+' college 
 let SI=null,SIp=null,act=-1,seq=0;
 const STOP=new Set('a an the to of in on for and or is are am i me my we our you your how what when where which who why can do does should would will be it this that with about from at by get give tell show want need please'.split(' '));
 const SYN={iit:'jee advanced',iim:'cat',doctor:'neet mbbs',mbbs:'neet',lawyer:'law clat',abroad:'study abroad',overseas:'study abroad',cutoff:'cut-off',cutoffs:'cut-off',btech:'engineering jee',engineer:'engineering jee',mba:'mba cat',fee:'fees',syllabus:'pattern',date:'dates',dates:'date',result:'results',rank:'score',counselling:'counseling'};
-function loadSI(){return SIp||(SIp=fetch('/assets/search-index.json?v=54d0315e').then(r=>r.json()).then(j=>(SI=j)).catch(()=>(SI=[])))}
+function loadSI(){return SIp||(SIp=fetch('/assets/search-index.json?v=4defa83a').then(r=>r.json()).then(j=>(SI=j)).catch(()=>(SI=[])))}
 function rank(raw){
   const toks=[...new Set(raw.toLowerCase().split(/[^a-z0-9+]+/).filter(w=>w&&!STOP.has(w)))].slice(0,6);if(!toks.length||(toks.length===1&&toks[0].length<2))return[];
   const sets=toks.map(t=>[t].concat((SYN[t]||'').split(' ').filter(Boolean)));

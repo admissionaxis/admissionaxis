@@ -112,6 +112,19 @@ collections:
           - {label: "Help section heading", name: help_heading, widget: string}
           - {label: "Popular guides: heading", name: featured_heading, widget: string, required: false, hint: "Shown above the guide cards on the home page."}
           - {label: "Popular guides: which guides to show (up to 6)", name: featured_guides, widget: relation, collection: guides, search_fields: [title, short], value_field: slug, display_fields: [short], multiple: true, required: false, hint: "Pick the guides parents should see first. They appear in this order."}
+      - name: notice
+        label: "Announcement bar (top of every page)"
+        file: content/notice.json
+        format: json
+        description: "The dark bar at the very top. Switch it off when the news is old. Only mention things that are true and on an official website."
+        fields:
+          - {label: "Show the bar", name: enabled, widget: boolean, default: true}
+          - {label: "Bold label", name: label, widget: string, required: false, hint: "e.g. CAT 2026 result is out"}
+          - {label: "Message", name: text, widget: string}
+          - {label: "Official link: button text", name: official_label, widget: string, required: false}
+          - {label: "Official link: address", name: official_url, widget: string, required: false, pattern: ['^https://', "Must start with https://"]}
+          - {label: "Guide link: button text", name: guide_label, widget: string, required: false}
+          - {label: "Guide link: address", name: guide_url, widget: string, required: false, hint: "e.g. /guides/cat-result-2026-what-to-do/"}
       - name: exam_dates
         label: "Exam dates (Deadlines page and home page card)"
         file: content/exam-dates.json

@@ -71,6 +71,7 @@ def head(title, desc, path, extra_ld, robots=None):
 <script defer src="/assets/lead-modal.js?v={ver('assets/lead-modal.js')}"></script>
 </head>
 <body id="top">
+{CF.notice_html()}
 <header class="top"><div class="wrap">
   <a href="/" aria-label="Admission Axis home"><img src="/assets/logo-header-124.webp" alt="Admission Axis" width="200" height="129"></a>
   <nav aria-label="Main"><a href="/">Home</a><a href="/#career">Career Counselling</a><a href="/#admissions">College Admissions</a><a href="/guides/">Guides</a><a href="/#contact">Contact</a></nav>
