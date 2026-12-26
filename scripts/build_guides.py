@@ -68,6 +68,7 @@ def head(title, desc, path, extra_ld, robots=None):
 <!-- Consent manager: loads optional tools (incl. Vercel Speed Insights) only after the visitor allows them -->
 <script defer src="/assets/consent.js?v={ver('assets/consent.js')}"></script>
 <script defer src="/assets/helper.js?v={ver('assets/helper.js')}"></script>
+<script defer src="/assets/exam-dates.js?v={ver('assets/exam-dates.js')}"></script>
 <script defer src="/assets/thanks.js?v={ver('assets/thanks.js')}"></script>
 <script defer src="/assets/lead-modal.js?v={ver('assets/lead-modal.js')}"></script>
 </head>

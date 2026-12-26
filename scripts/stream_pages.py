@@ -82,7 +82,7 @@ PAGES = [
     ['NMAT 2026', 'Testing window till 20 Dec', '<a href="https://www.mba.com/exams/nmat" target="_blank" rel="noopener">mba.com/exams/nmat</a>'],
     ['XAT 2027', 'Sunday, 3 Jan 2027', '<a href="https://xatonline.in" target="_blank" rel="noopener">xatonline.in</a>'],
     ['CMAT 2027', '11 Feb 2027', '<a href="https://cmat.nta.nic.in" target="_blank" rel="noopener">cmat.nta.nic.in</a>'],
-    ['CAT 2026', 'Held 29 Nov 2026', '<a href="https://iimcat.ac.in" target="_blank" rel="noopener">iimcat.ac.in</a>']]),
+    ['CAT 2026', 'Held 29 Nov 2026. Result declared', '<a href="https://iimcat.ac.in" target="_blank" rel="noopener">iimcat.ac.in</a>']]),
   links=[], help=['Tell us which exams you are considering and we will map the dates against each other.', 'Keep registration, fee and document dates in one simple checklist.', 'Remind you before windows close, if you ask us to.'],
   guides=['cat', 'xat', 'snap', 'nmat', 'cmat', 'mah-mba-cet', 'jee-main', 'neet-ug']),
 ]
