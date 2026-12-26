@@ -480,6 +480,17 @@ paths.append(build_privacy_centre())
 for _pg in SP.PAGES:
     paths.append(build_stream(_pg))
 CF.fill_home(os.path.join(ROOT, 'index.html'), G)
+# llms.txt: a plain-text map of the site for AI tools (optional; no AI company has confirmed it affects results).
+_l = ['# Admission Axis', '',
+      '> Education and career counselling for students and parents in India: MBA (CAT, XAT, SNAP, NMAT, CMAT), engineering (JEE, MHT-CET), medical (NEET), law, study abroad and college admissions. Office in Bavdhan, Pune. Admission Axis guides and explains; seats, results and approvals are decided only by institutes and official authorities. Guides cite official websites and show when they were last checked.', '',
+      '## Stream pages']
+for _p in SP.PAGES:
+    _l.append('- [%s](%s/%s): %s' % (_p['title'].split(' | ')[0], DOMAIN, _p['slug'], text_of(_p['desc'])))
+_l += ['', '## Guides']
+for _g in G:
+    _l.append('- [%s](%s/guides/%s/): %s' % (_g['title'], DOMAIN, _g['slug'], text_of(_g['desc'])))
+_l += ['', '## Policies', '- [Privacy Policy](%s/privacy-policy)' % DOMAIN, '- [Privacy Centre](%s/privacy-centre)' % DOMAIN, '']
+open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(_l))
 # Inline the Tailwind stylesheet in the home page head so the first paint does not wait for a CSS request.
 _hp = os.path.join(ROOT, 'index.html')
 _h = open(_hp, encoding='utf-8').read()
