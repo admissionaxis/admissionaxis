@@ -1,0 +1,94 @@
+{
+  "order": 13,
+  "slug": "cat-percentile-and-scaled-score-explained",
+  "kind": "topic",
+  "group": "MBA",
+  "short": "CAT percentile",
+  "title": "CAT Percentile and Scaled Score Explained",
+  "h1": "CAT percentile and scaled score explained for the 2026 result",
+  "desc": "Understand your CAT 2026 scorecard: scaled score, overall and sectional percentile, why slots are normalised and how colleges use them.",
+  "updated": "2026-12-24",
+  "lede": "Many candidates open their CAT scorecard and cannot match it to the marks they expected. That is normal, because CAT reports scaled scores and percentiles instead of raw marks. This guide explains each number on your scorecard, what it can tell you and what it cannot.",
+  "facts": [
+    {
+      "label": "What you see",
+      "value": "Scaled score and percentile, overall and by section"
+    },
+    {
+      "label": "Sections",
+      "value": "VARC, DILR and QA"
+    },
+    {
+      "label": "Why scaled",
+      "value": "CAT is held in several slots, so scores are normalised"
+    },
+    {
+      "label": "Where to check",
+      "value": "iimcat.ac.in"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Why does my CAT scorecard not show my raw score?",
+      "body": "CAT is conducted in more than one slot, and the papers in different slots are not identical. To keep things fair, the raw score in each slot is converted to a **scaled score** on a common scale. The scaled score, and the percentile worked out from it, is what institutes see.\n\nThis is why your raw score is only a rough guide. Two candidates with the same raw score in different slots can end up with different scaled scores."
+    },
+    {
+      "heading": "What does a CAT percentile mean?",
+      "body": "Your percentile tells you what share of candidates scored **equal to or lower than you**. If your percentile is 90, about 90% of candidates scored the same as you or less.\n\nIt does not tell you what share of questions you got right. And because it compares you with everyone who took the test, the same score can give a different percentile in a different year."
+    },
+    {
+      "heading": "What are sectional percentiles and why do they matter?",
+      "body": "Your scorecard also gives a percentile for each section: Verbal Ability and Reading Comprehension (VARC), Data Interpretation and Logical Reasoning (DILR) and Quantitative Ability (QA). Many institutes set **minimum sectional percentiles** as well as an overall one. A strong overall result with one weak section can still miss a cutoff, so check each college’s rules for each section."
+    },
+    {
+      "heading": "How do colleges use my percentile?",
+      "body": "Percentile is usually the first filter. After that, institutes may combine it with your academics, work experience, gender or academic diversity and your performance in later rounds. Each institute publishes its own weightings, so you must read the policy on each institute’s official website. Do not assume that one percentile gives you the same chance everywhere."
+    },
+    {
+      "heading": "Can I trust percentile predictors and cutoff lists online?",
+      "body": "Treat them with care. Predictors guess your result from raw scores, and cutoff lists are often copied from other websites without a source. They can help you plan, but they are not official. Use official scorecards and the institutes’ own published criteria for any decision, and treat anything else as an estimate."
+    },
+    {
+      "heading": "What mistakes should I avoid when reading my result?",
+      "body": "- Comparing your raw score with a friend’s who took a different slot.\n- Ignoring the sectional percentiles.\n- Assuming a percentile alone decides a call.\n- Paying anyone who says they can change or guarantee your percentile.\n- Waiting for a perfect college list instead of tracking application deadlines."
+    },
+    {
+      "heading": "What should I do once I understand my percentile?",
+      "body": "Move to action: list the institutes you want, read their official criteria, note the deadlines, and decide whether you need another exam. Our guide [CAT result 2026: what to do after your scorecard](/guides/cat-result-2026-what-to-do/) gives a step-by-step plan."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the difference between a CAT scaled score and a percentile?",
+      "a": "The scaled score is your raw score adjusted across slots so everyone is compared fairly. The percentile shows the share of candidates who scored at or below your scaled score."
+    },
+    {
+      "q": "Why is my percentile different from what a predictor showed?",
+      "a": "Predictors estimate from raw scores and cannot know how slots will be normalised or how other candidates performed. Only the official scorecard is correct."
+    },
+    {
+      "q": "Do sectional percentiles matter for IIM calls?",
+      "a": "Many institutes set minimum sectional percentiles in addition to an overall one. Check the policy of each institute you are applying to."
+    },
+    {
+      "q": "Is a 99 percentile enough to get a call?",
+      "a": "It is a strong score, but each institute also considers other factors in its own policy. Read each institute’s official criteria."
+    },
+    {
+      "q": "Can the percentile change after the result?",
+      "a": "Your scorecard is the official record. If you believe there is an error, follow the official instructions on iimcat.ac.in."
+    }
+  ],
+  "sources": [
+    {
+      "name": "CAT official website (scorecard, notices)",
+      "url": "https://iimcat.ac.in"
+    }
+  ],
+  "related": [
+    "cat",
+    "cat-result-2026-what-to-do",
+    "mba-admissions",
+    "college-selection-checklist"
+  ]
+}

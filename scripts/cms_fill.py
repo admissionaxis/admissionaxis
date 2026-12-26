@@ -44,6 +44,24 @@ def home_exam_list():
         out.append('\n          <li><a href="%s" class="flex justify-between py-3 font-semibold hover:text-brand"><span>%s</span><span class="font-normal text-slate-600">%s →</span></a></li>' % (href, esc(e['name']), esc(e['home_date'])))
     return ''.join(out) + '\n        '
 
+# ---- announcement bar (content/notice.json); turn it off with enabled=false ----
+def notice_html():
+    n = _load('notice.json')
+    if not n.get('enabled') or not str(n.get('text', '')).strip():
+        return ''
+    a = ''
+    if n.get('official_url') and n.get('official_label'):
+        a += '<a class="nb-a" href="%s" target="_blank" rel="noopener">%s <span aria-hidden="true">\u2197</span></a>' % (esc(safe_url(n['official_url'])), esc(n['official_label']))
+    if n.get('guide_url') and n.get('guide_label'):
+        a += '<a class="nb-a nb-g" href="%s">%s <span aria-hidden="true">\u2192</span></a>' % (esc(safe_url(n['guide_url'])), esc(n['guide_label']))
+    lab = '<strong>%s.</strong> ' % esc(n['label']) if n.get('label') else ''
+    return '<div class="nbar" role="region" aria-label="Announcement"><p>%s<span class="nb-t">%s</span></p>%s</div>' % (lab, esc(n['text']), a)
+
+# ---- 20-second call-back prompt: can visitors close it? (content/lead-prompt.json) ----
+def lead_meta():
+    on = bool(_load('lead-prompt.json').get('dismissible'))
+    return '<meta name="aa-lead-dismiss" content="1">' if on else ''
+
 # ---- counsellors (shown on /counsellors only when real profiles exist) ----
 def counsellors_html():
     items = [c for c in _load('counsellors.json').get('counsellors', []) if c.get('name') and c.get('confirmed')]
@@ -102,6 +120,8 @@ def fill_home(path, guides=None):
     for k in HOME_KEYS:
         if k in home and str(home[k]).strip():
             s = _fill(s, k, html.escape(str(home[k]).strip(), quote=False))
+    s = _fill(s, 'notice', notice_html())
+    s = _fill(s, 'lead_dismiss', lead_meta())
     s = _fill(s, 'exams', home_exam_list())
     s = _fill(s, 'exams_checked', esc(exam_data()[1]))
     s = _fill(s, 'featured', featured_html(guides or [], home.get('featured_heading', 'Answers parents ask most'), home.get('featured_guides', [])))

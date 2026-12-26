@@ -7,7 +7,7 @@
   "title": "CAT 2026: Pattern, Eligibility, Result, Next Steps",
   "h1": "CAT 2026: exam pattern, eligibility, result and next steps",
   "desc": "CAT 2026 was held on 29 November 2026. Understand the pattern, marking, eligibility, result timeline and IIM shortlisting.",
-  "updated": "2026-12-08",
+  "updated": "2026-12-24",
   "lede": "The Common Admission Test is the main entrance exam for the IIMs and is accepted by many other B-schools. CAT 2026 was held on 29 November 2026. This guide covers the pattern, scoring, results and the steps that matter now.",
   "facts": [
     {
@@ -50,7 +50,7 @@
     },
     {
       "heading": "Answer key, result and scorecard",
-      "body": "1. **Response sheet and provisional key.** After the exam, the IIMs publish each candidate’s responses and a provisional answer key on iimcat.ac.in, with a short window to raise objections for a fee.\n2. **Final key and result.** The result is expected in early January 2027. Your scorecard shows section-wise and overall scaled scores and percentiles.\n3. **Download and save.** Keep a PDF of your scorecard; colleges ask for it during applications and verification."
+      "body": "1. **Response sheet and provisional key.** After the exam, the IIMs publish each candidate’s responses and a provisional answer key on iimcat.ac.in, with a short window to raise objections for a fee.\n2. **Final key and result.** The CAT 2026 result is out on iimcat.ac.in. Your scorecard shows section-wise and overall scaled scores and percentiles. See [what to do after the result](/guides/cat-result-2026-what-to-do/).\n3. **Download and save.** Keep a PDF of your scorecard; colleges ask for it during applications and verification."
     },
     {
       "heading": "How IIMs shortlist after CAT",
@@ -68,7 +68,7 @@
   "faq": [
     {
       "q": "When is the CAT 2026 result?",
-      "a": "The result is expected in early January 2027 on iimcat.ac.in. Watch the official website for the exact date."
+      "a": "The CAT 2026 result has been announced on iimcat.ac.in. Log in with your registration details to download your scorecard, then read our step-by-step guide on what to do next."
     },
     {
       "q": "Is there negative marking for TITA questions in CAT?",
@@ -94,6 +94,8 @@
     }
   ],
   "related": [
+    "cat-result-2026-what-to-do",
+    "cat-percentile-and-scaled-score-explained",
     "xat",
     "snap",
     "nmat",
