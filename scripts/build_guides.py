@@ -480,6 +480,13 @@ paths.append(build_privacy_centre())
 for _pg in SP.PAGES:
     paths.append(build_stream(_pg))
 CF.fill_home(os.path.join(ROOT, 'index.html'), G)
+# Inline the Tailwind stylesheet in the home page head so the first paint does not wait for a CSS request.
+_hp = os.path.join(ROOT, 'index.html')
+_h = open(_hp, encoding='utf-8').read()
+_css = open(os.path.join(ROOT, 'assets', 'tailwind.css'), encoding='utf-8').read().strip()
+assert '</style' not in _css
+_h = re.sub(r'<!--tw:start-->.*?<!--tw:end-->', lambda m: '<!--tw:start--><style>' + _css + '</style><!--tw:end-->', _h, flags=re.S)
+open(_hp, 'w', encoding='utf-8').write(_h)
 print('pages with stamped asset links:', stamp_assets())
 print('sitemap urls:', build_sitemap())
 print('search index entries:', build_search_index())
