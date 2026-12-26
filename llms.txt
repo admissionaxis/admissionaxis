@@ -1,0 +1,44 @@
+# Admission Axis
+
+> Education and career counselling for students and parents in India: MBA (CAT, XAT, SNAP, NMAT, CMAT), engineering (JEE, MHT-CET), medical (NEET), law, study abroad and college admissions. Office in Bavdhan, Pune. Admission Axis guides and explains; seats, results and approvals are decided only by institutes and official authorities. Guides cite official websites and show when they were last checked.
+
+## Stream pages
+- [MBA Admission Counselling: CAT, XAT](https://admissionaxis.com/mba): Plan your MBA with a free counselling call: choose exams, build a shortlist from official criteria and prepare for GD-PI. No admission guarantees.
+- [Engineering Admission Counselling: JEE](https://admissionaxis.com/engineering): Understand JEE Main, JEE Advanced, JoSAA and state CET counselling with a free call. Choose branches and colleges from official data. No seat guarantees.
+- [NEET UG Counselling and MBBS Admission](https://admissionaxis.com/medical): Free counselling call for NEET UG: MCC and state counselling explained, document checklists and official links. No seat guarantees, no paid seats.
+- [College Shortlisting and Comparison](https://admissionaxis.com/colleges): Learn how to compare colleges using official sources: accreditation, fees, curriculum and outcomes. Free counselling call, no rankings sold.
+- [Study Abroad Counselling and Visas](https://admissionaxis.com/study-abroad): Plan study abroad with a free counselling call: choose countries, exams (IELTS, TOEFL, GRE, GMAT) and read official visa pages. No guarantees.
+- [Book a Career Counselling Session](https://admissionaxis.com/counsellors): What a career counselling session with Admission Axis looks like, who it is for and how parents can take part. Book a free counselling call.
+- [Law Admission Counselling: CLAT, AILET](https://admissionaxis.com/law): Plan law admissions with a free counselling call: CLAT, AILET, university tests and the Bar Council rules, from official sources. No guarantees.
+- [Exam and Form Deadlines for Admissions](https://admissionaxis.com/deadlines): Upcoming entrance exam and admission form dates, with links to the official sites. Checked regularly. Always confirm on the official notice.
+
+## Guides
+- [CAT 2026: Pattern, Eligibility, Result, Next Steps](https://admissionaxis.com/guides/cat/): CAT 2026 was held on 29 November 2026. Understand the pattern, marking, eligibility, result timeline and IIM shortlisting.
+- [CAT Result 2026: What to Do After Your Scorecard](https://admissionaxis.com/guides/cat-result-2026-what-to-do/): CAT 2026 result is out. See how to check your scorecard, read your percentile, shortlist B-schools and prepare for WAT, GD and PI.
+- [CAT Percentile and Scaled Score Explained](https://admissionaxis.com/guides/cat-percentile-and-scaled-score-explained/): Understand your CAT 2026 scorecard: scaled score, overall and sectional percentile, why slots are normalised and how colleges use them.
+- [XAT 2027: Date, Pattern, Marking Scheme and Prep](https://admissionaxis.com/guides/xat/): XAT 2027 is on 3 January 2027. See the section-wise pattern, negative marking, colleges that accept XAT and a last-month prep plan.
+- [SNAP 2026: Test Dates, Pattern, Attempts and GE-PIWAT](https://admissionaxis.com/guides/snap/): SNAP 2026 runs on 13, 19 and 26 December 2026. Learn the 60-question pattern, multiple attempts, result date and Symbiosis selection.
+- [NMAT 2026: Testing Window, Pattern, Scores and Retakes](https://admissionaxis.com/guides/nmat/): NMAT 2026 runs until 20 December 2026. See the three-section pattern, scaled scores, retake rules and how NMIMS and other schools select.
+- [CMAT 2027: Exam Date, Pattern, Eligibility and Colleges](https://admissionaxis.com/guides/cmat/): CMAT 2027 is on 11 February 2027. Registration closes 20 December 2026. See the pattern, marking scheme and eligibility.
+- [MAH-MBA CET 2027: Dates, Attempts, Pattern, CAP](https://admissionaxis.com/guides/mah-mba-cet/): MAH-MBA CET 2027 attempts are on 28–30 January and 1–3 April. Learn how two attempts work, the pattern and how CAP rounds fill seats.
+- [JEE Main 2027: Dates, Pattern, Eligibility, JoSAA](https://admissionaxis.com/guides/jee-main/): JEE Main 2027 Session 1 is on 20–24 and 28 January, Session 2 on 2–7 April 2027. See the pattern, eligibility and JoSAA admission.
+- [JEE Advanced 2027: Date, Eligibility and IIT Admission](https://admissionaxis.com/guides/jee-advanced/): JEE Advanced 2027 is on 23 May 2027, organised by IIT Delhi. Check eligibility, attempt limits, the paper format and IIT seat allotment.
+- [MHT-CET 2027: Dates, PCM and PCB Pattern, CAP Rounds](https://admissionaxis.com/guides/mht-cet/): MHT-CET 2027: PCB on 8–13 April and PCM on 16–26 April 2027. See the pattern, marking scheme with no negative marking, and how CAP fills Maharashtra seats.
+- [NEET UG 2027: Date, Pattern, Eligibility, Counselling](https://admissionaxis.com/guides/neet-ug/): NEET UG 2027 is expected in early May 2027. Understand the 720-mark pattern, eligibility, and how MCC and state counselling fill seats.
+- [MBA Admissions 2027: Exams, Timeline and Interviews](https://admissionaxis.com/guides/mba-admissions/): Plan MBA admissions for 2027: which exams to take, the season timeline, how B-schools shortlist and how to prepare for WAT-GD-PI.
+- [Counselling Rounds: JoSAA, CSAB, MCC and State CAP](https://admissionaxis.com/guides/college-admissions/): How engineering and medical counselling works in India: registration, choice filling, seat allotment and rounds in JoSAA, CSAB, MCC and CAP.
+- [How to Choose a Stream and Career After Class 10 and 12](https://admissionaxis.com/guides/career-counselling/): A practical guide to choosing a stream after Class 10 and a course after Class 12: compare interests, options and outcomes.
+- [Study Abroad: Shortlist Countries and Universities](https://admissionaxis.com/guides/study-abroad/): A step-by-step guide to studying abroad: choosing a country, shortlisting universities, tests such as IELTS, GRE and GMAT, applications, funding and visas.
+- [Which Stream After Class 10? Science, Commerce or Arts](https://admissionaxis.com/guides/which-stream-after-class-10/): A calm guide to choosing between science, commerce and arts after Class 10: what each keeps open, common mistakes and questions to ask.
+- [How to Choose a College: Checklist Before You Pay](https://admissionaxis.com/guides/college-selection-checklist/): A checklist for students and parents: verify recognition, read placement claims carefully, add up the full cost and get refund terms in writing.
+- [Admission Scams: Warning Signs Every Parent Should Know](https://admissionaxis.com/guides/admission-scams-warning-signs/): How to spot fake admission guarantees, unofficial payment requests and phishing before you lose money, and where to report fraud in India.
+- [Documents Needed for College Admission: Checklist](https://admissionaxis.com/guides/admission-documents-checklist/): A checklist of documents usually needed for college admission and counselling in India, with tips to avoid last-minute problems.
+- [MBA vs PGDM: What Is the Difference?](https://admissionaxis.com/guides/mba-vs-pgdm/): MBA and PGDM are both management programmes in India. Learn how they differ in recognition and structure and how to choose.
+- [When Results Disappoint: Supporting Your Child](https://admissionaxis.com/guides/exam-result-stress-parents/): A gentle guide for parents on supporting a child after a disappointing exam or board result, what options remain open and when to seek professional help.
+- [Education Loans in India: What Parents Should Know](https://admissionaxis.com/guides/education-loan-basics-india/): How education loans work in India, what lenders ask for, questions to ask before you sign and the warning signs of loan scams.
+- [Scholarships in India: Where to Look and How to Apply](https://admissionaxis.com/guides/scholarships-for-students-india/): Where to find genuine scholarships in India, the documents you usually need, why deadlines matter and how to avoid scholarship scams.
+- [Gap Year After Class 12: Pros, Cons and a Plan](https://admissionaxis.com/guides/gap-year-after-class-12/): Thinking of a drop year after Class 12? Learn when it helps, what it costs, how to plan it and how to explain it to colleges.
+
+## Policies
+- [Privacy Policy](https://admissionaxis.com/privacy-policy)
+- [Privacy Centre](https://admissionaxis.com/privacy-centre)
