@@ -125,6 +125,13 @@ collections:
           - {label: "Official link: address", name: official_url, widget: string, required: false, pattern: ['^https://', "Must start with https://"]}
           - {label: "Guide link: button text", name: guide_label, widget: string, required: false}
           - {label: "Guide link: address", name: guide_url, widget: string, required: false, hint: "e.g. /guides/cat-result-2026-what-to-do/"}
+      - name: lead_prompt
+        label: "20-second call-back pop-up"
+        file: content/lead-prompt.json
+        format: json
+        description: "On (current): visitors see a close button (x) and can also press Esc. Turn this off to make the pop-up stay until the form is sent."
+        fields:
+          - {label: "Let visitors close the pop-up", name: dismissible, widget: boolean, default: true}
       - name: exam_dates
         label: "Exam dates (Deadlines page and home page card)"
         file: content/exam-dates.json

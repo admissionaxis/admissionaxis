@@ -57,6 +57,11 @@ def notice_html():
     lab = '<strong>%s.</strong> ' % esc(n['label']) if n.get('label') else ''
     return '<div class="nbar" role="region" aria-label="Announcement"><p>%s<span class="nb-t">%s</span></p>%s</div>' % (lab, esc(n['text']), a)
 
+# ---- 20-second call-back prompt: can visitors close it? (content/lead-prompt.json) ----
+def lead_meta():
+    on = bool(_load('lead-prompt.json').get('dismissible'))
+    return '<meta name="aa-lead-dismiss" content="1">' if on else ''
+
 # ---- counsellors (shown on /counsellors only when real profiles exist) ----
 def counsellors_html():
     items = [c for c in _load('counsellors.json').get('counsellors', []) if c.get('name') and c.get('confirmed')]
@@ -116,6 +121,7 @@ def fill_home(path, guides=None):
         if k in home and str(home[k]).strip():
             s = _fill(s, k, html.escape(str(home[k]).strip(), quote=False))
     s = _fill(s, 'notice', notice_html())
+    s = _fill(s, 'lead_dismiss', lead_meta())
     s = _fill(s, 'exams', home_exam_list())
     s = _fill(s, 'exams_checked', esc(exam_data()[1]))
     s = _fill(s, 'featured', featured_html(guides or [], home.get('featured_heading', 'Answers parents ask most'), home.get('featured_guides', [])))

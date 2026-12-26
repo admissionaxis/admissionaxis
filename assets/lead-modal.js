@@ -36,7 +36,7 @@
     '.ll-st{margin:10px 0 0;font-size:.9rem;font-weight:600}.ll-st.bad{color:#B91C2C}',
     '.ll-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}',
     'body.ll-lock{overflow:hidden}',
-    '.ll-ov.timed .ll-x{display:none}',
+    '.ll-ov.timed:not(.ll-ok) .ll-x{display:none}',
     '.ll-ov.timed{background:rgba(18,23,38,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}',
     '.ll-card:focus{outline:none}',
     '.ll-ph{display:flex;align-items:stretch}.ll-ph .ll-f{border-radius:0 16px 16px 0}',
@@ -82,6 +82,8 @@
     '</div></form></div></div>';
 
   var el, F, prev, t0, mode = 'full';
+  /* The 20-second prompt can be closed only if the site owner switches that on in the CMS (meta tag set at build time). */
+  var DISMISS = !!document.querySelector('meta[name="aa-lead-dismiss"][content="1"]');
   function err(node, m) {
     var box = node.closest('.ll-opts') ? node.closest('.ll-opts').parentNode : node.closest('div');
     var e = box && box.querySelector('.ll-err'); if (e) e.textContent = m || '';
@@ -130,7 +132,7 @@
     F.addEventListener('submit', submit);
   }
 
-  function setMode(m) { mode = m; el.classList.toggle('timed', m === 'timed'); }
+  function setMode(m) { mode = m; el.classList.toggle('timed', m === 'timed'); el.classList.toggle('ll-ok', DISMISS); }
   function isOpen() { return !!el && el.classList.contains('on'); }
   function open(m) {
     build(); setMode(m === 'timed' ? 'timed' : 'full');
@@ -143,7 +145,7 @@
   function close(force) {
     if (!el || !isOpen()) return;
     /* The timed prompt stays until the form is sent (or the visitor opens the Privacy Policy, where it never shows). */
-    if (mode === 'timed' && force !== true) return;
+    if (mode === 'timed' && force !== true && !DISMISS) return;
     var wasTimed = mode === 'timed';
     el.classList.remove('on'); document.body.classList.remove('ll-lock');
     prev && prev.focus && prev.focus();

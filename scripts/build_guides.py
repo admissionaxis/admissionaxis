@@ -64,7 +64,8 @@ def head(title, desc, path, extra_ld, robots=None):
 <link rel="preload" href="/assets/fonts/poppins-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 {FONTS_STYLE}
 <link rel="stylesheet" href="/guides/guide.css?v={ver('guides/guide.css')}">
-{ld}<!-- Consent manager: loads optional tools (incl. Vercel Speed Insights) only after the visitor allows them -->
+{ld}{CF.lead_meta()}
+<!-- Consent manager: loads optional tools (incl. Vercel Speed Insights) only after the visitor allows them -->
 <script defer src="/assets/consent.js?v={ver('assets/consent.js')}"></script>
 <script defer src="/assets/helper.js?v={ver('assets/helper.js')}"></script>
 <script defer src="/assets/thanks.js?v={ver('assets/thanks.js')}"></script>
