@@ -7,7 +7,10 @@
       "home_date": "26 Dec (last test)",
       "anchor": "snap",
       "site_label": "snaptest.org",
-      "site_url": "https://www.snaptest.org"
+      "site_url": "https://www.snaptest.org",
+      "event_date": "2026-12-26",
+      "home_after": "Held 26 Dec",
+      "table_after": "Last test held 26 Dec 2026"
     },
     {
       "name": "XAT 2027",
@@ -15,7 +18,10 @@
       "home_date": "Sun, 3 Jan",
       "anchor": "xat",
       "site_label": "xatonline.in",
-      "site_url": "https://xatonline.in"
+      "site_url": "https://xatonline.in",
+      "event_date": "2027-01-03",
+      "home_after": "Held 3 Jan",
+      "table_after": "Held 3 Jan 2027"
     },
     {
       "name": "CMAT 2027",
@@ -23,7 +29,10 @@
       "home_date": "11 Feb",
       "anchor": "cmat",
       "site_label": "cmat.nta.nic.in",
-      "site_url": "https://cmat.nta.nic.in"
+      "site_url": "https://cmat.nta.nic.in",
+      "event_date": "2027-02-11",
+      "home_after": "Held 11 Feb",
+      "table_after": "Held 11 Feb 2027"
     },
     {
       "name": "NMAT 2026",

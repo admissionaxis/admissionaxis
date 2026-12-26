@@ -28,9 +28,23 @@ def exam_data():
     d = _load('exam-dates.json')
     return d['exams'], nice_date(d['checked']), datetime.date.fromisoformat(str(d['checked'])[:10]).strftime('%-d %B %Y')
 
+def _ist_today():
+    return (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date().isoformat()
+
+def _after(e):
+    """True once the exam's last day (event_date, Indian time) has passed and an 'after' text is set."""
+    return bool(e.get('event_date')) and str(e['event_date'])[:10] < _ist_today()
+
+def _swap(e, key, after_key):
+    """Marks text that flips by itself on the event date (also done in the browser by assets/exam-dates.js)."""
+    cur = e[after_key] if _after(e) and e.get(after_key) else e[key]
+    if e.get('event_date') and e.get(after_key):
+        return '<span data-ed="%s" data-before="%s" data-after="%s">%s</span>' % (esc(str(e['event_date'])[:10]), esc(e[key]), esc(e[after_key]), esc(cur))
+    return esc(cur)
+
 def exams_table_rows():
     exams, _, _ = exam_data()
-    return [[esc(e['name']), esc(e['table_date']),
+    return [[esc(e['name']), _swap(e, 'table_date', 'table_after'),
              '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(safe_url(e['site_url'])), esc(e['site_label']))] for e in exams]
 
 def exams_checked_long():
@@ -41,7 +55,7 @@ def home_exam_list():
     out = []
     for e in exams:
         href = '#' + re.sub(r'[^a-z0-9-]', '', e.get('anchor', '')) if e.get('anchor') else '/deadlines'
-        out.append('\n          <li><a href="%s" class="flex justify-between py-3 font-semibold hover:text-brand"><span>%s</span><span class="font-normal text-slate-600">%s →</span></a></li>' % (href, esc(e['name']), esc(e['home_date'])))
+        out.append('\n          <li><a href="%s" class="flex justify-between py-3 font-semibold hover:text-brand"><span>%s</span><span class="font-normal text-slate-600">%s →</span></a></li>' % (href, esc(e['name']), _swap(e, 'home_date', 'home_after')))
     return ''.join(out) + '\n        '
 
 # ---- announcement bar (content/notice.json); turn it off with enabled=false ----
