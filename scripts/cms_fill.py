@@ -54,6 +54,8 @@ def home_exam_list():
     exams, _, _ = exam_data()
     out = []
     for e in exams:
+        if e.get('show_on_home') is False:
+            continue
         href = '#' + re.sub(r'[^a-z0-9-]', '', e.get('anchor', '')) if e.get('anchor') else '/deadlines'
         out.append('\n          <li><a href="%s" class="flex justify-between py-3 font-semibold hover:text-brand"><span>%s</span><span class="font-normal text-slate-600">%s →</span></a></li>' % (href, esc(e['name']), _swap(e, 'home_date', 'home_after')))
     return ''.join(out) + '\n        '
