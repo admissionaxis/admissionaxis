@@ -2,17 +2,6 @@
   "checked": "2026-12-08",
   "exams": [
     {
-      "name": "SNAP 2026",
-      "table_date": "26 Dec 2026 (last test; 13 & 19 Dec held)",
-      "home_date": "26 Dec (last test)",
-      "anchor": "snap",
-      "site_label": "snaptest.org",
-      "site_url": "https://www.snaptest.org",
-      "event_date": "2026-12-26",
-      "home_after": "Held 26 Dec",
-      "table_after": "Last test held 26 Dec 2026"
-    },
-    {
       "name": "XAT 2027",
       "table_date": "Sunday, 3 Jan 2027",
       "home_date": "Sun, 3 Jan",
@@ -22,6 +11,28 @@
       "event_date": "2027-01-03",
       "home_after": "Held 3 Jan",
       "table_after": "Held 3 Jan 2027"
+    },
+    {
+      "name": "JEE Main 2027",
+      "table_date": "Session 1: 20–24 and 28 Jan 2027 (Session 2: 2–7 Apr 2027)",
+      "home_date": "20–24 & 28 Jan",
+      "event_date": "2027-01-28",
+      "home_after": "Session 1 held",
+      "table_after": "Session 1 held. Session 2: 2–7 Apr 2027",
+      "anchor": "",
+      "site_label": "jeemain.nta.nic.in",
+      "site_url": "https://jeemain.nta.nic.in"
+    },
+    {
+      "name": "MAH-MBA CET 2027",
+      "table_date": "28–30 Jan 2027 (tentative; second attempt 1–3 Apr 2027)",
+      "home_date": "28–30 Jan (tentative)",
+      "event_date": "2027-01-30",
+      "home_after": "Attempt 1 held",
+      "table_after": "First attempt held. Second attempt 1–3 Apr 2027 (tentative)",
+      "anchor": "mahcet",
+      "site_label": "cetcell.mahacet.org",
+      "site_url": "https://cetcell.mahacet.org"
     },
     {
       "name": "CMAT 2027",
@@ -35,12 +46,32 @@
       "table_after": "Held 11 Feb 2027"
     },
     {
+      "name": "NEET UG 2027",
+      "table_date": "Expected early May 2027 (dates awaited)",
+      "home_date": "Early May (expected)",
+      "anchor": "",
+      "site_label": "neet.nta.nic.in",
+      "site_url": "https://neet.nta.nic.in"
+    },
+    {
+      "name": "SNAP 2026",
+      "table_date": "26 Dec 2026 (last test; 13 & 19 Dec held)",
+      "home_date": "26 Dec (last test)",
+      "anchor": "snap",
+      "site_label": "snaptest.org",
+      "site_url": "https://www.snaptest.org",
+      "event_date": "2026-12-26",
+      "home_after": "Held 26 Dec",
+      "table_after": "Last test held 26 Dec 2026"
+    },
+    {
       "name": "NMAT 2026",
       "table_date": "Testing window closed 20 Dec 2026",
       "home_date": "Closed 20 Dec",
       "anchor": "nmat",
       "site_label": "mba.com/exams/nmat",
-      "site_url": "https://www.mba.com/exams/nmat"
+      "site_url": "https://www.mba.com/exams/nmat",
+      "show_on_home": false
     },
     {
       "name": "CAT 2026",

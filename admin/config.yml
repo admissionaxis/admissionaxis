@@ -150,6 +150,7 @@ collections:
               - {label: "Exam name", name: name, widget: string, hint: "e.g. CAT 2026"}
               - {label: "Date, long form (Deadlines page)", name: table_date, widget: string, hint: "e.g. Sunday, 3 Jan 2027"}
               - {label: "Date, short form (home page card)", name: home_date, widget: string, hint: "e.g. Sun, 3 Jan"}
+              - {label: "Show on the home page card", name: show_on_home, widget: boolean, default: true, required: false, hint: "Turn off to keep an exam only on the Deadlines page."}
               - {label: "Last day of this exam (optional)", name: event_date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true, required: false, hint: "The site switches to the 'after' texts below by itself the day after this date (Indian time). If the exam is postponed, change this date."}
               - {label: "After that day: short text (home page card)", name: home_after, widget: string, required: false, hint: "e.g. Held 3 Jan"}
               - {label: "After that day: long text (Deadlines page)", name: table_after, widget: string, required: false, hint: "e.g. Held 3 Jan 2027"}
