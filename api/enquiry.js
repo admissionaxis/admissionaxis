@@ -8,6 +8,16 @@ const EDU = ['Class 10 or below', 'Class 11–12', 'Diploma', 'Undergraduate', '
 const AUD = ['Student', 'Parent', 'Working Professional'];
 const SVC = ['Career Counselling', 'College Admissions', 'Both', 'Not sure yet'];
 
+/* Spam filter for scripted submissions. Bots send random strings such as "MONjXYArwYNeHKMnaKO" in the name,
+   course and message, and use Gmail addresses padded with dots. Real names and sentences do not look like that. */
+const looksRandom = (v) => {
+  const t = String(v ?? '').trim();
+  if (t.length < 10 || /[\s.,'-]/.test(t)) return false;           // real text has spaces or punctuation
+  const innerCaps = (t.slice(1).match(/[A-Z]/g) || []).length;
+  return /^[A-Za-z]+$/.test(t) && innerCaps >= 3;                   // letters only, with 3+ capitals inside the word
+};
+const dotPaddedGmail = (e) => /@(gmail|googlemail)\.com$/i.test(e) && (String(e).split('@')[0].match(/\./g) || []).length >= 5;
+
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
 // Optional: email you when a lead arrives (set RESEND_API_KEY, NOTIFY_EMAIL, FROM_EMAIL).
@@ -41,6 +51,10 @@ module.exports = async (req, res) => {
   if (b.website) { console.warn('Enquiry not saved: honeypot field was filled'); return res.status(200).json({ ok: true }); }
   // Spam protection 2: submitted faster than a human can fill the form.
   if (!(Number(b.elapsed) >= 2500)) { console.warn('Enquiry rejected: submitted too fast'); return res.status(400).json({ error: 'Please try again.' }); }
+  // Spam protection 3: random-looking text or a dot-padded Gmail address. Pretend success so bots do not adapt.
+  if (looksRandom(b.name) || looksRandom(b.course) || looksRandom(b.message) || dotPaddedGmail(b.email)) {
+    console.warn('Enquiry not saved: looked like scripted spam'); return res.status(200).json({ ok: true });
+  }
   // The visitor must tick the consent box; we store that they did.
   if (b.consent !== true) { console.warn('Enquiry rejected: consent missing'); return res.status(400).json({ error: 'Please agree to be contacted.' }); }
 
@@ -92,7 +106,7 @@ module.exports = async (req, res) => {
   lead.ip_hash = crypto.createHash('sha256').update(ip + IP_SALT).digest('hex');
   lead.user_agent = clean(req.headers && req.headers['user-agent'], 200);
 
-  // Spam protection 3 (optional): Cloudflare Turnstile.
+  // Spam protection 4 (optional): Cloudflare Turnstile.
   if (TURNSTILE_SECRET) {
     try {
       const v = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {

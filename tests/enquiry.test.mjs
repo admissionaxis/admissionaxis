@@ -20,6 +20,17 @@ const ok = (count = 0) => ({ ok: true, status: 200, headers: { get: () => `*/${c
 
 test('rejects non-POST', async () => { const { res } = await run(good, { method: 'GET' }); assert.equal(res.code, 405); });
 test('honeypot pretends success and stores nothing', async () => { const { res, calls } = await run({ ...good, website: 'spam.com' }); assert.equal(res.code, 200); assert.equal(calls.length, 0); });
+test('random-looking bot text is dropped quietly and not stored', async () => {
+  const bot = { ...good, name: 'MONjXYArwYNeHKMnaKO', course: 'xOJUFfRXmPgWzjDEBgTclWX', message: 'ZRYspzxThZIxULmqbZx', email: 'noahc.r.aw.fo.rd.r.o.q.ak.zn.v2@gmail.com' };
+  const { res, calls } = await run(bot); assert.equal(res.code, 200); assert.equal(calls.length, 0);
+});
+test('a dot-padded Gmail address alone is dropped', async () => {
+  const { res, calls } = await run({ ...good, email: 'a.b.c.d.e.f.g@gmail.com' }); assert.equal(res.code, 200); assert.equal(calls.length, 0);
+});
+test('real names and messages with capitals still go through', async () => {
+  const names = ['Asha Patil', 'McDonald', 'Prathamesh', 'Rohit Jagtap', 'Anne-Marie DeSouza', 'PRathamesh'];
+  for (const name of names) { const { res, calls } = await run({ ...good, name, message: 'Please call me after 5 pm' }); assert.equal(res.code, 200, name); assert.ok(calls.length > 0, name + ' was dropped'); }
+});
 test('rejects forms submitted too fast', async () => { const { res } = await run({ ...good, elapsed: 500 }); assert.equal(res.code, 400); });
 test('rejects invalid email', async () => { const { res } = await run({ ...good, email: 'nope' }); assert.equal(res.code, 400); });
 test('rejects invalid phone', async () => { const { res } = await run({ ...good, phone: '123' }); assert.equal(res.code, 400); });
