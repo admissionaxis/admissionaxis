@@ -4,11 +4,11 @@
   "kind": "exam",
   "group": "MBA",
   "short": "SNAP",
-  "title": "SNAP 2026: Test Dates, Pattern, Attempts and GE-PIWAT",
-  "h1": "SNAP 2026: dates, pattern, attempts and the GE-PIWAT round",
-  "desc": "SNAP 2026 runs on 13, 19 and 26 December 2026. Learn the 60-question pattern, multiple attempts, result date and Symbiosis selection.",
-  "updated": "2026-12-08",
-  "lede": "The Symbiosis National Aptitude Test is the entrance exam for MBA programmes at Symbiosis International University’s institutes, including SIBM Pune, SCMHRD and SIIB.",
+  "title": "SNAP 2026: Exam Pattern, Eligibility, Fees, Result",
+  "h1": "SNAP 2026: exam pattern, eligibility, fees, preparation and result",
+  "desc": "SNAP 2026: 60 questions in four sections, eligibility of 50% in graduation, fees, result expected 12 January 2027, preparation tips and GE-PIWAT.",
+  "updated": "2026-12-30",
+  "lede": "SNAP is the entrance test for MBA programmes of Symbiosis International University. The 2026 paper has 60 questions in 60 minutes across four sections. The 2026 tests were held on 13, 19 and 26 December, and the result is expected on 12 January 2027.",
   "facts": [
     {
       "label": "Conducted by",
@@ -16,19 +16,19 @@
     },
     {
       "label": "Test dates",
-      "value": "13, 19 and 26 December 2026"
+      "value": "13, 19 and 26 December 2026 (held)"
     },
     {
-      "label": "Duration",
-      "value": "60 minutes"
+      "label": "Paper",
+      "value": "60 questions, 60 marks, 60 minutes"
     },
     {
-      "label": "Questions",
-      "value": "60"
+      "label": "Negative marking",
+      "value": "25% of the marks for a wrong answer"
     },
     {
-      "label": "Attempts",
-      "value": "Up to 3, best score counts"
+      "label": "Result",
+      "value": "Expected 12 January 2027"
     },
     {
       "label": "Official website",
@@ -42,15 +42,19 @@
     },
     {
       "heading": "What is the SNAP 2026 exam pattern?",
-      "body": "SNAP has 60 questions in 60 minutes, covering English, analytical and logical reasoning, and quantitative ability with data interpretation. There are no sectional time limits.\n\n- +1 for each correct answer\n- −0.25 for each wrong answer\n\n> Check the 2026 information bulletin on snaptest.org for the exact section split and any changes this year."
-    },
-    {
-      "heading": "How do multiple SNAP attempts work?",
-      "body": "You can register for one, two or all three test dates. If you take more than one, Symbiosis uses your best score for the final percentile. A second attempt is useful if the first did not go well, but each one costs a separate fee."
+      "body": "| Section | Questions | Marks |\n| --- | --- | --- |\n| General English | 10 | 10 |\n| Analytical and Logical Reasoning | 20 | 20 |\n| Quantitative, Data Interpretation and Data Sufficiency | 20 | 20 |\n| Ethics, Morality and Values | 10 | 10 |\n| **Total** | **60** | **60** |\n\n- A wrong answer loses 25% of the marks for that question (0.25)\n- No penalty for unanswered questions\n- You may attempt the sections in any order\n- Computer-based test, in English"
     },
     {
       "heading": "Who is eligible for SNAP?",
-      "body": "You need a bachelor’s degree with at least 50% marks (45% for SC and ST candidates) from a recognised university. Final-year students can apply."
+      "body": "You need a graduation degree from a recognised university or institution of national importance with at least **50% marks** or an equivalent grade (**45% for SC and ST** candidates). Some specialised programmes add their own conditions, such as an engineering degree or work experience, so read each programme’s page on snaptest.org."
+    },
+    {
+      "heading": "What were the SNAP 2026 fees?",
+      "body": "- Test registration: INR 2,550 per test, plus taxes.\n- Programme registration: INR 1,000 for each programme you apply to, plus taxes.\n\nPaying only the test fee does **not** apply you to any programme. Registration for the 2026 tests closed on 25 November 2026."
+    },
+    {
+      "heading": "How do multiple SNAP attempts work?",
+      "body": "You could register for one, two or all three test dates, with a separate fee for each. If you took more than one, your best score is used."
     },
     {
       "heading": "What are the SNAP result and GE-PIWAT stages?",
@@ -58,13 +62,17 @@
     },
     {
       "heading": "How should I prepare for SNAP?",
-      "body": "- Speed matters more than depth: aim to attempt most questions with good accuracy.\n- Practise 60-minute mocks to build pacing.\n- Brush up on vocabulary, grammar and quick arithmetic.\n- Shortlist Symbiosis programmes early by specialisation, fees and placement record."
+      "body": "- **Speed:** there is one minute per question, so practise full 60-minute mocks.\n- **Reasoning and quant:** together they are 40 of the 60 marks. Drill arrangements, puzzles, arithmetic, data interpretation and data sufficiency.\n- **English:** read daily and revise vocabulary and grammar.\n- **Ethics:** practise applying fairness and honesty to short everyday and workplace situations.\n- **Guessing:** remember the 0.25 penalty; skip questions you cannot narrow down.\n\nIf you have already taken the test, start GE-PIWAT preparation now: current affairs, timed short essays, group discussions and mock interviews."
+    },
+    {
+      "heading": "Which MBA admission pages should I read next?",
+      "body": "- [MBA admissions plan: exams, timeline and interviews](/guides/mba-admissions/)\n- [NMAT eligibility, pattern and retakes](/guides/nmat/)\n- [XAT guide](/guides/xat/) and [CMAT guide](/guides/cmat/)\n- [MBA vs PGDM](/guides/mba-vs-pgdm/)\n- [MBA admission counselling](/mba)"
     }
   ],
   "faq": [
     {
-      "q": "How many times can I take SNAP 2026?",
-      "a": "Up to three times, on 13, 19 and 26 December 2026. Your best score is used."
+      "q": "How many times could I take SNAP 2026?",
+      "a": "Up to three times, on 13, 19 and 26 December 2026. The best score is used."
     },
     {
       "q": "When is the SNAP 2026 result?",
@@ -72,7 +80,11 @@
     },
     {
       "q": "Is there negative marking in SNAP?",
-      "a": "Yes. Each wrong answer loses 0.25 marks."
+      "a": "Yes. A wrong answer loses 25% of the marks for that question."
+    },
+    {
+      "q": "How many sections are there in SNAP 2026?",
+      "a": "Four: General English, Analytical and Logical Reasoning, Quantitative with Data Interpretation and Data Sufficiency, and Ethics, Morality and Values."
     },
     {
       "q": "What is GE-PIWAT?",
@@ -82,7 +94,11 @@
   "sources": [
     {
       "name": "SNAP official website",
-      "url": "https://snaptest.org"
+      "url": "https://www.snaptest.org"
+    },
+    {
+      "name": "SNAP exam pattern and syllabus",
+      "url": "https://www.snaptest.org/snap-exam-syllabus"
     }
   ],
   "related": [
