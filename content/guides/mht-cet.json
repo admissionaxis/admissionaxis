@@ -4,7 +4,7 @@
   "kind": "exam",
   "group": "Engineering",
   "short": "MHT-CET",
-  "title": "MHT-CET 2027: Dates, PCM and PCB Pattern, CAP Rounds",
+  "title": "MHT-CET 2027: Exam Date, Pattern and CAP Rounds",
   "h1": "MHT-CET 2027: dates, PCM and PCB pattern, and CAP rounds",
   "desc": "MHT-CET 2027: PCB on 8–13 April and PCM on 16–26 April 2027. See the pattern, marking scheme with no negative marking, and how CAP fills Maharashtra seats.",
   "updated": "2026-12-08",
@@ -88,6 +88,7 @@
   "related": [
     "jee-main",
     "college-admissions",
-    "neet-ug"
+    "neet-ug",
+    "admission-documents-checklist"
   ]
 }
